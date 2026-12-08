@@ -1,0 +1,1552 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+}
+
+\lstset{
+    basicstyle=\ttfamily\small\color{black},
+    breaklines=true,
+    frame=single,
+    columns=fullflexible
+}
+
+\newcommand{\emtimg}[1]{%
+    \par\vspace{4pt}%
+    \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\centering\small\texttt{img/#1}}}%
+    \par\vspace{6pt}%
+}
+
+\title{\textbf{Penggunaan Software EMT untuk Plot 2D}}
+\author{Fawwaz Dhiya'ulhaq \\ NIM: 25030630077 \\ Yogyakarta}
+\date{4 Desember}
+
+\begin{document}
+
+\color{black}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Menggambar Grafik 2D dengan Euler}
+
+Notebook ini membahas secara lengkap berbagai teknik visualisasi grafik dua dimensi (2D) menggunakan Euler Math Toolbox (EMT), meliputi penggambaran fungsi eksplisit, fungsi implisit, kurva parametrik, koordinat kutub, sistem pertidaksamaan, diagram statistik, hingga aneka variasi grafik 2D lanjutan.
+
+\subsection{Pengenalan Fungsi Dasar \texttt{plot2d}}
+
+Fungsi utama untuk menggambar grafik 2D di Euler adalah \texttt{plot2d()}. Secara bawaan, \texttt{plot2d("f(x)")} menggambar grafik fungsi pada rentang $x \in [-2, 2]$ dan menyesuaikan sumbu $y$ secara otomatis.
+
+\begin{lstlisting}
+>plot2d("x^2"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-001.png}
+
+Menentukan rentang sumbu $x$ dan $y$ secara eksplisit menggunakan batas bawah dan batas atas:
+
+\begin{lstlisting}
+>plot2d("x^3-x",-1.5,1.5):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-002.png}
+
+\begin{lstlisting}
+>plot2d("sin(x)",0,2*pi):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-003.png}
+
+\begin{lstlisting}
+>plot2d("exp(-x^2)",-3,3,-0.2,1.2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-004.png}
+
+Kita dapat memplot fungsi yang telah didefinisikan sebelumnya dengan operator \texttt{:=} maupun ekspresi string langsung:
+
+\begin{lstlisting}
+>function f(x) := x*sin(1/x)
+>plot2d("f",-0.5,0.5,n=500):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-005.png}
+
+\begin{lstlisting}
+>plot2d("sqrt(x)",0,4):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-006.png}
+
+\begin{lstlisting}
+>plot2d("log(x)",0.01,5):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-007.png}
+
+\begin{lstlisting}
+>plot2d("tan(x)",-pi/2+0.05,pi/2-0.05,-10,10):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-008.png}
+
+Pengaturan kerapatan titik evaluasi menggunakan parameter \texttt{n} untuk menghindari gerigi pada fungsi berfrekuensi tinggi:
+
+\begin{lstlisting}
+>plot2d("sin(50*x)",0,2*pi,n=1000):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-009.png}
+
+\begin{lstlisting}
+>plot2d("abs(x^2-1)",-2,2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-010.png}
+
+\subsection{Gaya Garis, Warna, dan Titik}
+
+Parameter \texttt{color}, \texttt{thickness}, dan \texttt{style} mengatur warna, ketebalan, serta jenis garis atau penanda titik pada grafik 2D:
+
+\begin{lstlisting}
+>plot2d("sin(x)",0,2*pi,color=red,thickness=3):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-011.png}
+
+\begin{lstlisting}
+>plot2d("cos(x)",0,2*pi,color=blue,style="--",thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-012.png}
+
+\begin{lstlisting}
+>plot2d("exp(-x)",0,4,color=green,style=".",thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-013.png}
+
+\begin{lstlisting}
+>plot2d("x^2-2*x",-1,3,color=magenta,style="-.",thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-014.png}
+
+Menampilkan titik-titik diskrit pada kurva dengan parameter \texttt{>points} dan gaya penanda (\texttt{"o"}, \texttt{"*"}, \texttt{"+"}, \texttt{"x"}, \texttt{"[]"}, \texttt{"<>"}):
+
+\begin{lstlisting}
+>x=0:0.2:2*pi; plot2d(x,sin(x),>points,style="o",color=red):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-015.png}
+
+\begin{lstlisting}
+>x=-2:0.25:2; plot2d(x,x^3-x,>points,style="[]",color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-016.png}
+
+Menggabungkan garis kontinu dan penanda titik dengan parameter \texttt{>add}:
+
+\begin{lstlisting}
+>x=linspace(0,2*pi,25);
+>plot2d("sin(x)",0,2*pi,color=black);
+>plot2d(x,sin(x),>points,style="o",color=red,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-017.png}
+
+\begin{lstlisting}
+>plot2d("cos(x)",0,2*pi,color=blue);
+>plot2d(x,cos(x),>points,style="*",color=green,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-018.png}
+
+\section{Menggabungkan Beberapa Grafik dan Tata Letak Kanvas}
+
+\subsection{Menumpuk Beberapa Kurva dalam Satu Bidang}
+
+Beberapa fungsi dapat digambarkan bersamaan dengan meneruskan vektor string ekspresi atau menggunakan parameter \texttt{>add}:
+
+\begin{lstlisting}
+>plot2d(["sin(x)","cos(x)"],0,2*pi,color=[red,blue],thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-019.png}
+
+\begin{lstlisting}
+>plot2d(["x","x^2","x^3","x^4"],0,1.2,color=[black,red,green,blue]):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-020.png}
+
+\begin{lstlisting}
+>plot2d("exp(-x)*sin(5*x)",0,5,color=blue,thickness=2);
+>plot2d(["exp(-x)","-exp(-x)"],0,5,color=red,style="--",>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-021.png}
+
+\begin{lstlisting}
+>plot2d("x^2-4",-3,3,color=blue);
+>plot2d("2*x-1",-3,3,color=red,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-022.png}
+
+\begin{lstlisting}
+>plot2d("1/(1+x^2)",-4,4,color=blue,thickness=2);
+>plot2d("exp(-x^2)",-4,4,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-023.png}
+
+Menggambar keluarga kurva dengan variasi parameter:
+
+\begin{lstlisting}
+>a=(1:5)'; plot2d("sin(a*x)",0,pi):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-024.png}
+
+\begin{lstlisting}
+>c=(-2:2)'; plot2d("x^2+c",-2,2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-025.png}
+
+\begin{lstlisting}
+>k=(0.5:0.5:2.5)'; plot2d("exp(-k*x)",0,4):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-026.png}
+
+\subsection{Judul, Label Sumbu, Legenda, dan Grid}
+
+Pengaturan kelengkapan informasi grafik menggunakan \texttt{title}, \texttt{xl}, \texttt{yl}, \texttt{grid}, serta fungsi \texttt{labelbox}:
+
+\begin{lstlisting}
+>plot2d("x^2-2*x-3",-2,4,title="Grafik Parabola",xl="Sumbu X",yl="Sumbu Y",grid=3):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-027.png}
+
+\begin{lstlisting}
+>plot2d(["sin(x)","cos(x)"],0,2*pi,color=[red,blue],thickness=2);
+>labelbox(["sin(x)","cos(x)"],colors=[red,blue],x=0.8,y=0.9):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-028.png}
+
+\begin{lstlisting}
+>plot2d("x^3-3*x",-2.5,2.5,>vertical,grid=6):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-029.png}
+
+\begin{lstlisting}
+>plot2d("sin(x)/x",-15,15,grid=2,title="Fungsi Sinc"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-030.png}
+
+Menambahkan teks anotasi dan panah penunjuk menggunakan \texttt{label()} dan \texttt{arrow()}:
+
+\begin{lstlisting}
+>plot2d("x^2-4*x+3",0,4,color=blue,thickness=2);
+>plot2d(2,-1,>points,style="o",color=red,>add);
+>label("Titik Puncak (2,-1)",2,-0.7):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-031.png}
+
+\begin{lstlisting}
+>plot2d("sin(x)",0,2*pi);
+>arrow([pi/2,0.5],[pi/2,1],color=red);
+>label("Maksimum Lokal",pi/2,0.4):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-032.png}
+
+\subsection{Sub-Plot (Multi-Panel dalam Satu Kanvas)}
+
+Fungsi \texttt{figure(n)} membagi layar kanvas menjadi beberapa panel terpisah sehingga beberapa grafik dapat ditampilkan berdampingan:
+
+\begin{lstlisting}
+>figure(2,2);
+>figure(1); plot2d("sin(x)",0,2*pi,title="sin(x)");
+>figure(2); plot2d("cos(x)",0,2*pi,title="cos(x)");
+>figure(3); plot2d("tan(x)",-1.2,1.2,title="tan(x)");
+>figure(4); plot2d("exp(-x)",0,4,title="exp(-x)");
+>figure(0):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-033.png}
+
+\begin{lstlisting}
+>figure(1,2);
+>figure(1); plot2d("x^2",-2,2,color=red,title="Kuadratik");
+>figure(2); plot2d("x^3",-2,2,color=blue,title="Kubik");
+>figure(0):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-034.png}
+
+\begin{lstlisting}
+>figure(2,1);
+>figure(1); plot2d("sin(2*x)",0,2*pi,color=green);
+>figure(2); plot2d("sin(5*x)",0,2*pi,color=magenta);
+>figure(0):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-035.png}
+
+\section{Kurva Parametrik dan Koordinat Kutub}
+
+\subsection{Kurva Parametrik $(x(t), y(t))$}
+
+Untuk menggambar kurva parametrik $(x(t), y(t))$, vektor koordinat $x$ dan $y$ dievaluasi pada parameter $t$ lalu diteruskan ke \texttt{plot2d(x, y)}. Parameter \texttt{r} menjaga skala sumbu $x$ dan $y$ tetap proporsional ($1:1$):
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,200);
+>plot2d(cos(t),sin(t),r=1.2,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-036.png}
+
+Menggambar elips dengan sumbu semi-mayor $a=3$ dan sumbu semi-minor $b=1.5$:
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,200);
+>plot2d(3*cos(t),1.5*sin(t),r=3.5,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-037.png}
+
+Kurva Lissajous dan kurva sikloid:
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,500);
+>plot2d(sin(3*t),sin(4*t),r=1.2,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-038.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,600);
+>plot2d(sin(5*t),cos(7*t),r=1.2,color=magenta):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-039.png}
+
+\begin{lstlisting}
+>t=linspace(0,6*pi,400);
+>plot2d(t-sin(t),1-cos(t),xmin=0,xmax=6*pi,ymin=-0.5,ymax=2.5,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-040.png}
+
+Kurva astroid dan hiposikloid:
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,300);
+>plot2d(cos(t)^3,sin(t)^3,r=1.2,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-041.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,500);
+>plot2d(2*cos(t)+cos(2*t),2*sin(t)-sin(2*t),r=3.5,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-042.png}
+
+\begin{lstlisting}
+>t=linspace(0,10*pi,1000);
+>plot2d((3+cos(5*t))*cos(t),(3+cos(5*t))*sin(t),r=4.5,color=red):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-043-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-043.png}
+
+\begin{lstlisting}
+>t=linspace(0,12*pi,1200);
+>plot2d(5*cos(t)-2*cos(2.5*t),5*sin(t)-2*sin(2.5*t),r=8,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-044.png}
+
+\subsection{Koordinat Kutub (Polar Plot)}
+
+Persamaan kutub $r = f(\theta)$ digambarkan dengan mengonversi $x = r \cos(\theta)$ dan $y = r \sin(\theta)$ atau melalui fungsi \texttt{polarplot}:
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,300); r=1+cos(t);
+>plot2d(r*cos(t),r*sin(t),r=2.2,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-045-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-045.png}
+
+Kurva mawar (*rose curve*) dengan kelopak bervariasi:
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,500); r=cos(3*t);
+>plot2d(r*cos(t),r*sin(t),r=1.2,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-046.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,500); r=sin(4*t);
+>plot2d(r*cos(t),r*sin(t),r=1.2,color=magenta,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-047.png}
+
+Spiral Archimedes dan spiral logaritmik:
+
+\begin{lstlisting}
+>t=linspace(0,6*pi,500); r=0.2*t;
+>plot2d(r*cos(t),r*sin(t),r=4,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-048.png}
+
+\begin{lstlisting}
+>t=linspace(0,4*pi,500); r=exp(0.15*t);
+>plot2d(r*cos(t),r*sin(t),r=7,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-049.png}
+
+Lemniskat Bernoulli dan limaçon:
+
+\begin{lstlisting}
+>t=linspace(-pi/4,pi/4,300); r=sqrt(cos(2*t));
+>plot2d(r*cos(t),r*sin(t),r=1.2,color=blue,thickness=2);
+>plot2d(-r*cos(t),-r*sin(t),color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-050.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,400); r=1+2*cos(t);
+>plot2d(r*cos(t),r*sin(t),r=3.2,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-051.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,400); r=2+sin(t);
+>plot2d(r*cos(t),r*sin(t),r=3.2,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-052.png}
+
+\section{Plot Implisit, Kontur, dan Kepadatan 2D}
+
+\subsection{Kurva Implisit $F(x,y) = 0$}
+
+Untuk menggambar kurva implisit $F(x,y) = 0$, gunakan parameter \texttt{level=0} atau \texttt{>implicit}:
+
+\begin{lstlisting}
+>plot2d("x^2+y^2-1",r=1.5,level=0,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-053.png}
+
+\begin{lstlisting}
+>plot2d("x^2/4+y^2-1",r=2.5,level=0,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-054.png}
+
+\begin{lstlisting}
+>plot2d("x^2-y^2-1",r=3,level=0,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-055.png}
+
+Kurva kubik eliptik dan folium Descartes:
+
+\begin{lstlisting}
+>plot2d("y^2-x^3+x",r=2.5,level=0,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-056.png}
+
+\begin{lstlisting}
+>plot2d("x^3+y^3-3*x*y",r=2.5,level=0,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-057.png}
+
+Kurva implisit trigonometri dan bentuk hati (*heart curve*):
+
+\begin{lstlisting}
+>plot2d("sin(x)+cos(y)-0.5",r=2*pi,level=0,color=magenta,n=100):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-058.png}
+
+\begin{lstlisting}
+>plot2d("(x^2+y^2-1)^3-x^2*y^3",r=1.5,level=0,color=red,thickness=2,n=120):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-059.png}
+
+\begin{lstlisting}
+>plot2d("(x^2+y^2)^2-2*(x^2-y^2)",r=2,level=0,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-060.png}
+
+\subsection{Garis Kontur dan Peta Kepadatan (\texttt{>hue}, \texttt{>contour})}
+
+Parameter \texttt{level} memplot garis-garis ketinggian konstan $f(x,y) = c$, sedangkan \texttt{>hue} menghasilkan peta warna kepadatan 2D:
+
+\begin{lstlisting}
+>plot2d("x^2+y^2",r=2,level=0.2:0.2:4):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-061.png}
+
+\begin{lstlisting}
+>plot2d("x^2-y^2",r=2,level=-3:0.5:3,>hue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-062.png}
+
+\begin{lstlisting}
+>plot2d("sin(x)*cos(y)",r=pi,>hue,>spectral,level=-0.8:0.2:0.8):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-063.png}
+
+\begin{lstlisting}
+>plot2d("exp(-(x^2+y^2))*cos(3*x)",r=2,>hue,n=100):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-064.png}
+
+\begin{lstlisting}
+>plot2d("x*y*exp(-x^2-y^2)",r=2,>hue,>spectral,level=-0.15:0.03:0.15):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-065.png}
+
+\begin{lstlisting}
+>plot2d("sin(x^2+y^2)",r=2.5,>hue,n=120):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-066.png}
+
+\section{Arsiran Daerah, Poligon, dan Visualisasi Pertidaksamaan}
+
+\subsection{Arsiran di Bawah Kurva dan Antar Dua Kurva}
+
+Fungsi \texttt{plot2d(..., >filled)} atau pengisian poligon \texttt{fill()} digunakan untuk mengarsir luas daerah integral maupun irisan dua fungsi:
+
+\begin{lstlisting}
+>x=linspace(0,pi,200);
+>plot2d(x,sin(x),>filled,fillcolor=rgb(0.8,0.9,1)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-067.png}
+
+Mengarsir daerah di antara kurva $y = x$ dan $y = x^2$ pada interval $[0, 1]$:
+
+\begin{lstlisting}
+>x=linspace(0,1,100);
+>plot2d([x,fliplr(x)],[x,fliplr(x^2)],>filled,fillcolor=rgb(1,0.85,0.85)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-068.png}
+
+\begin{lstlisting}
+>x=linspace(-1,2,150);
+>plot2d([x,fliplr(x)],[x+2,fliplr(x^2)],>filled,fillcolor=rgb(0.85,1,0.85));
+>plot2d(["x+2","x^2"],-1.5,2.5,color=[red,blue],thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-069.png}
+
+\begin{lstlisting}
+>x=linspace(-2,2,200);
+>plot2d(x,exp(-x^2),>filled,fillcolor=cyan);
+>plot2d("exp(-x^2)",-3,3,color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-070.png}
+
+\subsection{Daerah Himpunan Penyelesaian Sistem Pertidaksamaan}
+
+Menggambar poligon daerah layak program linear dan pertidaksamaan:
+
+\begin{lstlisting}
+>px=[0,4,3,0]; py=[0,0,2,5];
+>plot2d(px,py,>filled,fillcolor=rgb(0.9,0.95,0.8),xmin=-0.5,xmax=5,ymin=-0.5,ymax=6);
+>plot2d([px,px[1]],[py,py[1]],color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-071.png}
+
+\begin{lstlisting}
+>plot2d("x^2+y^2<=4 && y>=x",r=2.5,>filled):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-072.png}
+
+\begin{lstlisting}
+>plot2d("abs(x)+abs(y)<=2",r=2.5,>filled,fillcolor=rgb(1,0.9,0.7)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-073.png}
+
+\begin{lstlisting}
+>plot2d("y>=x^2-1 && y<=1-x^2",r=2,>filled):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-074.png}
+
+\section{Diagram Statistik, Batang, dan Histogram}
+
+Euler menyediakan dukungan grafik statistik seperti diagram batang (\texttt{>bar}), histogram (\texttt{histo}), serta diagram pencar dan garis regresi.
+
+\subsection{Diagram Batang dan Histogram}
+
+\begin{lstlisting}
+>y=[12,25,18,30,22,15];
+>plot2d(1:6,y,>bar,fillcolor=rgb(0.4,0.6,0.9),xmin=0,xmax=7,ymin=0,ymax=35):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-075.png}
+
+\begin{lstlisting}
+>x=normal(1,500);
+>plot2d(x,>histo,n=20,fillcolor=rgb(0.7,0.85,0.7)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-076.png}
+
+\begin{lstlisting}
+>x=random(1,1000);
+>plot2d(x,>histo,n=15,fillcolor=orange):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-077.png}
+
+\begin{lstlisting}
+>x=normal(1,1000);
+>plot2d(x,>histo,n=25,fillcolor=rgb(0.8,0.9,1));
+>plot2d("exp(-x^2/2)/sqrt(2*pi)",-4,4,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-078.png}
+
+\subsection{Diagram Pencar dan Regresi Linier}
+
+\begin{lstlisting}
+>x=1:15; y=2.3*x+1.5+normal(1,15)*2;
+>plot2d(x,y,>points,style="o",color=blue,xmin=0,xmax=16,ymin=0,ymax=40);
+>p=polyfit(x,y,1);
+>plot2d("p[1]+p[2]*x",0,16,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-079.png}
+
+Regresi polinomial derajat dua (kuadratik) pada data sebaran:
+
+\begin{lstlisting}
+>x=linspace(-3,3,30); y=x^2-2*x+1+normal(1,30)*0.8;
+>plot2d(x,y,>points,style="[]",color=blue);
+>p=polyfit(x,y,2);
+>plot2d("p[1]+p[2]*x+p[3]*x^2",-3,3,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-080.png}
+
+\section{Medan Arah Persamaan Diferensial dan Medan Vektor}
+
+Fungsi \texttt{vectorfield()} menggambar medan vektor $(u(x,y), v(x,y))$ dan medan gradien dalam bidang 2D:
+
+\begin{lstlisting}
+>vectorfield("-y","x",-2,2,-2,2,n=15):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-081.png}
+
+\begin{lstlisting}
+>vectorfield("x","-y",-2,2,-2,2,n=15):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-082.png}
+
+Medan arah persamaan diferensial biasa $y' = x - y$ beserta kurva solusinya:
+
+\begin{lstlisting}
+>vectorfield("1","x-y",-2,3,-2,3,n=16,color=gray);
+>plot2d("x-1+2*exp(-x)",-2,3,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-083.png}
+
+\begin{lstlisting}
+>vectorfield("1","sin(x)*cos(y)",-pi,pi,-pi,pi,n=18,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-084.png}
+
+\begin{lstlisting}
+>vectorfield("x-y","x+y",-2,2,-2,2,n=16,color=darkgreen):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-085.png}
+
+\section{Geometri Bidang dan Konstruksi Kurva Khusus}
+
+\subsection{Segitiga, Lingkaran Dalam, dan Lingkaran Luar}
+
+Menggambar bangun datar geometri menggunakan koordinat titik sudut:
+
+\begin{lstlisting}
+>A=[0,0]; B=[4,0]; C=[1.5,3];
+>plot2d([A[1],B[1],C[1],A[1]],[A[2],B[2],C[2],A[2]],r=4.5,color=blue,thickness=2);
+>plot2d([A[1],B[1],C[1]],[A[2],B[2],C[2]],>points,style="o",color=red,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-086.png}
+
+Poligon beraturan segi-$n$:
+
+\begin{lstlisting}
+>n=6; t=linspace(0,2*pi,n+1);
+>plot2d(cos(t),sin(t),r=1.3,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-087.png}
+
+\begin{lstlisting}
+>n=8; t=linspace(0,2*pi,n+1);
+>plot2d(cos(t),sin(t),r=1.3,>filled,fillcolor=rgb(0.85,0.92,1)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-088.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,6);
+>plot2d(cos(t),sin(t),r=1.3,color=red,thickness=2);
+>t2=linspace(0,2*pi,200);
+>plot2d(cos(t2),sin(t2),color=blue,style="--",>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-089.png}
+
+\subsection{Irisan Kerucut (Parabola, Elips, dan Hiperbola)}
+
+\begin{lstlisting}
+>plot2d("y^2-4*x",xmin=-1,xmax=5,ymin=-4,ymax=4,level=0,color=red,thickness=2);
+>plot2d(1,0,>points,style="o",color=blue,>add);
+>label("Fokus (1,0)",1.2,0.3):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-090.png}
+
+\begin{lstlisting}
+>plot2d("x^2/9+y^2/4-1",r=3.5,level=0,color=blue,thickness=2);
+>c=sqrt(9-4);
+>plot2d([-c,c],[0,0],>points,style="o",color=red,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-091.png}
+
+\begin{lstlisting}
+>plot2d("x^2/4-y^2/9-1",r=5,level=0,color=green,thickness=2);
+>plot2d(["3/2*x","-3/2*x"],-5,5,color=gray,style="--",>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-092.png}
+
+\section{Eksplorasi dan Variasi Grafik 2D Lanjutan}
+
+Bagian ini menyajikan rangkaian eksplorasi lengkap grafik 2D untuk berbagai fungsi aljabar, transenden, rasional, fungsi tangga, kurva parametrik kompleks, fraktal sederhana, dan simulasi gelombang:
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-93
+>plot2d("x^4-4*x^2+1",-2.2,2.2,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-093.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-94
+>plot2d("(x^2-1)/(x^2+1)",-5,5,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-094-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-094.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-95
+>plot2d("x/(x^2-4)",-5,5,-5,5,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-095.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-96
+>plot2d("(x^2-4)/(x-1)",-5,6,-10,10,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-096.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-97
+>plot2d("floor(x)",-3,3,-3.5,3.5,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-097-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-097.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-98
+>plot2d("ceil(x)",-3,3,-3.5,3.5,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-098.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-99
+>plot2d("x-floor(x)",-2,3,-0.2,1.2,color=magenta,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-099.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-100
+>plot2d("sign(x)",-3,3,-1.5,1.5,color=black,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-100.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-101
+>plot2d("sinh(x)",-3,3,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-101-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-101.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-102
+>plot2d("cosh(x)",-3,3,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-102-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-102.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-103
+>plot2d("tanh(x)",-4,4,-1.3,1.3,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-103.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-104
+>plot2d(["sinh(x)","cosh(x)","tanh(x)"],-2.5,2.5,-4,4,color=[blue,red,green]):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-104.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-105
+>plot2d("asin(x)",-1,1,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-105.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-106
+>plot2d("acos(x)",-1,1,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-106.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-107
+>plot2d("atan(x)",-6,6,-2,2,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-107-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-107.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-108
+>plot2d("sin(x)+sin(2*x)/2+sin(3*x)/3",0,4*pi,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-108.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-109
+>plot2d("sin(x)+sin(3*x)/3+sin(5*x)/5+sin(7*x)/7",0,4*pi,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-109.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-110
+>plot2d("cos(x)+cos(3*x)/9+cos(5*x)/25",0,4*pi,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-110.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-111
+>plot2d("sin(10*x)*sin(x)",0,2*pi,n=600,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-111.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-112
+>plot2d("cos(20*x)*exp(-0.5*x^2)",-3,3,n=800,color=red):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-112.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-113
+>plot2d("x^2*sin(1/x)",-0.4,0.4,n=600,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-113.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-114
+>plot2d("abs(sin(x))",0,3*pi,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-114.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-115
+>plot2d("sqrt(abs(x))",-4,4,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-115.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-116
+>plot2d("x^(1/3)",-8,8,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-116.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-117
+>plot2d("x^(2/3)",-4,4,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-117.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-118
+>plot2d("2^(-x^2)",-3,3,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-118.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-119
+>plot2d("x*exp(-x)",0,6,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-119.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-120
+>plot2d("x^2*exp(-x)",0,8,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-120.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-121
+>plot2d("log(1+x^2)",-4,4,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-121.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-122
+>plot2d("x*log(x)",0.01,3,color=magenta,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-122.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-123
+>plot2d("1/(1+exp(-x))",-6,6,-0.1,1.1,color=blue,thickness=2,title="Fungsi Sigmoid"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-123.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-124
+>plot2d("max(0,x)",-3,3,-0.5,3.5,color=red,thickness=2,title="Fungsi ReLU"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-124.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-125
+>plot2d("log(1+exp(x))",-4,4,color=green,thickness=2,title="Fungsi Softplus"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-125.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-126
+>t=linspace(0,2*pi,400);
+>plot2d(2*cos(t)+sin(2*t),2*sin(t)+cos(2*t),r=3.2,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-126.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-127
+>t=linspace(0,2*pi,500);
+>plot2d(cos(t)+0.5*cos(7*t),sin(t)+0.5*sin(7*t),r=1.8,color=red):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-127.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-128
+>t=linspace(0,2*pi,600);
+>plot2d(cos(t)+0.4*cos(12*t),sin(t)+0.4*sin(12*t),r=1.6,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-128.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-129
+>t=linspace(0,2*pi,600);
+>plot2d(cos(t)-0.4*cos(12*t),sin(t)+0.4*sin(12*t),r=1.6,color=green):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-129.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-130
+>t=linspace(0,12*pi,1500);
+>r=exp(cos(t))-2*cos(4*t)+sin(t/12)^5;
+>plot2d(r*cos(t),r*sin(t),r=4.5,color=magenta):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-130.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-131
+>t=linspace(0,2*pi,400); r=2*cos(2*t);
+>plot2d(r*cos(t),r*sin(t),r=2.2,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-131.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-132
+>t=linspace(0,2*pi,400); r=2*sin(3*t);
+>plot2d(r*cos(t),r*sin(t),r=2.2,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-132-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-132.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-133
+>t=linspace(0,4*pi,500); r=sin(5*t/2);
+>plot2d(r*cos(t),r*sin(t),r=1.2,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-133.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-134
+>t=linspace(0,2*pi,400); r=1.5+cos(5*t);
+>plot2d(r*cos(t),r*sin(t),r=2.8,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-134.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-135
+>t=linspace(0,2*pi,500); r=1+0.5*sin(8*t);
+>plot2d(r*cos(t),r*sin(t),r=1.8,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-135.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-136
+>t=linspace(0,2*pi,400); r=2/(1+0.5*cos(t));
+>plot2d(r*cos(t),r*sin(t),r=4.5,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-136.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-137
+>t=linspace(-2.2,2.2,400); r=2/(1+cos(t));
+>plot2d(r*cos(t),r*sin(t),xmin=-4,xmax=4,ymin=-5,ymax=5,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-137.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-138
+>t=linspace(0,2*pi,500); r=1/(1+1.5*cos(t));
+>plot2d(r*cos(t),r*sin(t),r=5,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-138.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-139
+>plot2d("x^2+y^2-2*x",r=2.5,level=0,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-139.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-140
+>plot2d("x^2+y^2+4*y",r=4.5,level=0,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-140.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-141
+>plot2d("(x-1)^2/4+(y+1)^2/9-1",r=4.5,level=0,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-141.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-142
+>plot2d("x^4+y^4-1",r=1.3,level=0,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-142.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-143
+>plot2d("abs(x)^(1/2)+abs(y)^(1/2)-1",r=1.3,level=0,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-143.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-144
+>plot2d("sin(x)*sin(y)-0.2",r=2*pi,level=0,color=blue,n=100):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-144-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-144.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-145
+>plot2d("cos(x^2+y^2)-0.5",r=3,level=0,color=red,n=120):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-145.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-146
+>plot2d("x^2*y-y^3",r=2,level=0,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-146.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-147
+>plot2d("x^2+x*y+y^2-3",r=2.5,level=0,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-147.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-148
+>plot2d("x^2-4*x*y+y^2-1",r=3,level=0,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-148.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-149
+>plot2d("x^2+2*x*y+y^2-4",r=3,level=0,color=magenta,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-149.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-150
+>plot2d("x^3-3*x*y^2",r=2,>hue,>spectral):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-150-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-150.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-151
+>plot2d("3*x^2*y-y^3",r=2,>hue,>spectral):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-151.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-152
+>plot2d("atan2(y,x)",r=2,>hue,>spectral):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-152-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-152.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-153
+>plot2d("log(sqrt(x^2+y^2)+0.1)",r=2,>hue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-153.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-154
+>plot2d("cos(3*x)+cos(3*y)",r=2,>hue,n=100):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-154.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-155
+>plot2d("sin(x+y)*cos(x-y)",r=pi,>hue,>spectral):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-155.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-156
+>plot2d("exp(-((x-1)^2+y^2))-exp(-((x+1)^2+y^2))",r=2.5,>hue,>spectral):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-156.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-157
+>plot2d("1/sqrt((x-1)^2+y^2+0.1)+1/sqrt((x+1)^2+y^2+0.1)",r=2.5,>hue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-157.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-158
+>plot2d("1/sqrt((x-1)^2+y^2+0.1)-1/sqrt((x+1)^2+y^2+0.1)",r=2.5,>hue,>spectral):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-158.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-159
+>x=linspace(-2,2,200);
+>plot2d(x,4-x^2,>filled,fillcolor=rgb(0.85,0.92,1));
+>plot2d("4-x^2",-2.5,2.5,color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-159.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-160
+>x=linspace(0,2*pi,300);
+>plot2d(x,sin(x)^2,>filled,fillcolor=rgb(1,0.88,0.88)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-160.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-161
+>x=linspace(-pi/2,pi/2,200);
+>plot2d(x,cos(x),>filled,fillcolor=rgb(0.88,1,0.88)):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-161.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-162
+>x=linspace(1,4,150);
+>plot2d([x,fliplr(x)],[1/x,zeros(size(x))],>filled,fillcolor=cyan);
+>plot2d("1/x",0.5,4.5,color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-162.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-163
+>t=linspace(0,2*pi,200);
+>plot2d(cos(t),sin(t),>filled,fillcolor=yellow,r=1.3):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-163-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-163.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-164
+>t=linspace(0,2*pi,200);
+>plot2d(2*cos(t),sin(t),>filled,fillcolor=orange,r=2.3):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-164-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-164.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-165
+>px=[-2,2,0]; py=[-1,-1,2];
+>plot2d(px,py,>filled,fillcolor=rgb(0.8,0.8,1),r=2.5):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-165.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-166
+>px=[-1,1,1,-1]; py=[-1,-1,1,1];
+>plot2d(px,py,>filled,fillcolor=rgb(1,0.8,0.8),r=1.5):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-166-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-166.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-167
+>t=linspace(0,2*pi,11); r=1+0.5*(-1)^(0:10);
+>plot2d(r*cos(t),r*sin(t),>filled,fillcolor=gold,r=1.8):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-167.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-168
+>x=1:10; y=[4,7,9,6,11,14,12,16,19,17];
+>plot2d(x,y,>bar,fillcolor=steelblue,xmin=0,xmax=11,ymin=0,ymax=22):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-168-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-168.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-169
+>x=1:8; y=[20,15,25,30,18,22,28,35];
+>plot2d(x,y,>bar,fillcolor=seagreen,xmin=0,xmax=9,ymin=0,ymax=40):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-169-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-169.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-170
+>x=exponential(1,800);
+>plot2d(x,>histo,n=20,fillcolor=salmon):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-170-large.png}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-170.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-171
+>x=uniform(1,1000);
+>plot2d(x,>histo,n=10,fillcolor=skyblue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-171.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-172
+>x=normal(1,200); y=0.7*x+0.5*normal(1,200);
+>plot2d(x,y,>points,style="o",color=blue,r=3.5):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-172.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-173
+>x=linspace(0,5,25); y=2*exp(0.4*x)+normal(1,25)*0.5;
+>plot2d(x,y,>points,style="*",color=red);
+>plot2d("2*exp(0.4*x)",0,5,color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-173.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-174
+>x=linspace(0,2*pi,30); y=3*sin(x)+normal(1,30)*0.3;
+>plot2d(x,y,>points,style="o",color=darkgreen);
+>plot2d("3*sin(x)",0,2*pi,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-174.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-175
+>vectorfield("y","-sin(x)",-4,4,-2.5,2.5,n=18,color=blue):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-175.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-176
+>vectorfield("y","x-x^3",-2,2,-2,2,n=18,color=red):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-176.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-177
+>vectorfield("x*(1-y)","y*(x-1)",0,2.5,0,2.5,n=16,color=darkgreen):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-177.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-178
+>vectorfield("-x-y","x-y",-2,2,-2,2,n=16,color=purple):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-178.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-179
+>vectorfield("x+y","x-y",-2,2,-2,2,n=16,color=navy):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-179.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-180
+>vectorfield("1","y*(1-y)",0,5,-0.2,1.4,n=16,color=gray);
+>plot2d("1/(1+4*exp(-x))",0,5,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-180.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-181
+>vectorfield("1","-2*y+exp(-x)",0,3,-1,2,n=16,color=gray);
+>plot2d("exp(-x)-exp(-2*x)",0,3,color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-181.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-182
+>plot2d("x^3-6*x^2+11*x-6",0.5,3.5,color=blue,thickness=2);
+>plot2d([1,2,3],[0,0,0],>points,style="o",color=red,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-182.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-183
+>plot2d("x^4-5*x^2+4",-2.5,2.5,color=red,thickness=2);
+>plot2d([-2,-1,1,2],[0,0,0,0],>points,style="o",color=blue,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-183.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-184
+>plot2d("x^2+2*x-3",-4,2,color=blue,thickness=2);
+>plot2d("2*x+1",-4,2,color=red,thickness=2,>add);
+>plot2d([-2,2],[ -3,5],>points,style="o",color=black,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-184.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-185
+>plot2d("sin(x)",-2*pi,2*pi,color=blue,thickness=2);
+>plot2d("x-x^3/6",-2.5,2.5,color=red,style="--",thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-185.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-186
+>plot2d("cos(x)",-2*pi,2*pi,color=blue,thickness=2);
+>plot2d("1-x^2/2+x^4/24",-3,3,color=green,style="--",thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-186.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-187
+>plot2d("exp(x)",-2,2,color=blue,thickness=2);
+>plot2d(["1+x","1+x+x^2/2","1+x+x^2/2+x^3/6"],-2,2,style="--",>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-187.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-188
+>plot2d("log(1+x)",-0.9,2,color=blue,thickness=2);
+>plot2d(["x","x-x^2/2","x-x^2/2+x^3/3"],-0.9,2,style="--",>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-188.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-189
+>plot2d("1/(1-x)",-2,0.8,color=blue,thickness=2);
+>plot2d("1+x+x^2+x^3+x^4",-2,0.8,color=red,style="--",thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-189.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-190
+>plot2d("sqrt(1+x)",-1,3,color=blue,thickness=2);
+>plot2d("1+x/2-x^2/8",-1,3,color=green,style="--",thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-190.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-191
+>plot2d("x^3-3*x+1",-2.2,2.2,color=blue,thickness=2);
+>plot2d("3*x^2-3",-2.2,2.2,color=red,style="--",>add);
+>plot2d("6*x",-2.2,2.2,color=green,style=".",>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-191.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-192
+>plot2d("sin(x^2)",0,4,n=400,color=blue,thickness=2,title="Integral Fresnel"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-192.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-193
+>plot2d("cos(x^2)",0,4,n=400,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-193.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-194
+>plot2d("besselj(0,x)",0,15,color=blue,thickness=2,title="Fungsi Bessel J0"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-194.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-195
+>plot2d(["besselj(0,x)","besselj(1,x)","besselj(2,x)"],0,15,color=[blue,red,green]):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-195.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-196
+>plot2d("gamma(x)",0.2,4.5,color=magenta,thickness=2,title="Fungsi Gamma"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-196.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-197
+>plot2d("erf(x)",-3,3,-1.2,1.2,color=blue,thickness=2,title="Fungsi Galat (erf)"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-197.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-198
+>plot2d("erfc(x)",-3,3,-0.2,2.2,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-198.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-199
+>plot2d("exp(-x)*cos(4*x)",0,5,color=blue,thickness=2,title="Osilasi Teredam"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-199.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-200
+>plot2d("sin(10*x)+sin(11*x)",0,4*pi,n=800,color=red,title="Fenomena Layangan"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-200.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-201
+>plot2d("(1+0.5*cos(2*x))*cos(20*x)",0,2*pi,n=1000,color=blue,title="Modulasi Amplitudo"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-201.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-202
+>plot2d("cos(15*x+3*sin(2*x))",0,2*pi,n=1000,color=green,title="Modulasi Frekuensi"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-202.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-203
+>t=linspace(0,2*pi,300);
+>plot2d(cos(t),sin(t),r=2,color=blue,thickness=2);
+>plot2d(0.5*cos(t),0.5*sin(t),color=red,thickness=2,>add);
+>plot2d(1.5*cos(t),1.5*sin(t),color=green,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-203.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-204
+>t=linspace(-2,2,200);
+>plot2d(cosh(t),sinh(t),r=4,color=blue,thickness=2);
+>plot2d(-cosh(t),sinh(t),color=blue,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-204.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-205
+>t=linspace(0,2*pi,400);
+>plot2d(2*cos(t)-cos(2*t),2*sin(t)-sin(2*t),r=3.5,color=red,thickness=2,title="Kardioid"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-205.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-206
+>t=linspace(0,2*pi,400);
+>plot2d(3*cos(t)+cos(3*t),3*sin(t)-sin(3*t),r=4.5,color=blue,thickness=2,title="Deltoid"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-206.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-207
+>t=linspace(0,2*pi,400);
+>plot2d(4*cos(t)+cos(4*t),4*sin(t)-sin(4*t),r=5.5,color=green,thickness=2,title="Nefroid"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-207.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-208
+>t=linspace(-3,3,400);
+>plot2d(3*t/(1+t^3),3*t^2/(1+t^3),r=2.5,color=magenta,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-208.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-209
+>t=linspace(-2,2,400);
+>plot2d(t^2-1,t*(t^2-1),r=3.5,color=blue,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-209.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-210
+>t=linspace(-1.5,1.5,400);
+>plot2d(t^2,t^3,r=2.5,color=red,thickness=2,title="Parabola Semikubik"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-210.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-211
+>t=linspace(0.1,4*pi,500);
+>plot2d(2*(cos(t)+t*sin(t)),2*(sin(t)-t*cos(t)),r=25,color=blue,thickness=2,title="Involute Lingkaran"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-211.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-212
+>t=linspace(-2*pi,2*pi,400);
+>plot2d(2*t-sin(t),2-cos(t),xmin=-12,xmax=12,ymin=-1,ymax=4,color=green,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-212.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-213
+>t=linspace(-2*pi,2*pi,400);
+>plot2d(t-2*sin(t),1-2*cos(t),xmin=-8,xmax=8,ymin=-2,ymax=4,color=red,thickness=2):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-213.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-214
+>plot2d("x^2+y^2-1",r=1.5,level=0,color=blue,thickness=2);
+>plot2d("y-x^2+0.5",r=1.5,level=0,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-214.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-215
+>plot2d("sin(x)-y",xmin=-2*pi,xmax=2*pi,ymin=-2,ymax=2,level=0,color=blue,thickness=2);
+>plot2d("cos(x)-y",xmin=-2*pi,xmax=2*pi,ymin=-2,ymax=2,level=0,color=red,thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-215.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-216
+>x=linspace(0,2,200);
+>plot2d([x,fliplr(x)],[sqrt(x),fliplr(x^2)],>filled,fillcolor=rgb(0.85,0.9,1));
+>plot2d(["sqrt(x)","x^2"],-0.2,1.5,color=[blue,red],thickness=2,>add):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-216.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-217
+>figure(2,2);
+>figure(1); t=linspace(0,2*pi,200); plot2d(cos(t),sin(t),r=1.2,color=blue,title="Lingkaran");
+>figure(2); plot2d(2*cos(t),sin(t),r=2.2,color=red,title="Elips");
+>figure(3); plot2d(cos(t)^3,sin(t)^3,r=1.2,color=green,title="Astroid");
+>figure(4); plot2d((1+cos(t))*cos(t),(1+cos(t))*sin(t),r=2.2,color=magenta,title="Kardioid");
+>figure(0):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-217.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-218
+>plot2d("sin(x)*exp(-0.2*x)",0,8*pi,n=500,color=blue,thickness=2,grid=3,title="Gelombang Teredam Eksponensial",xl="Waktu (t)",yl="Amplitudo"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-218.png}
+
+\begin{lstlisting}
+// Variasi Plot 2D ke-219
+>plot2d(["sin(x)","sin(x)+sin(2*x)/2","sin(x)+sin(2*x)/2+sin(3*x)/3"],0,2*pi,color=[blue,red,green],thickness=2,title="Aproksimasi Deret Fourier"):
+\end{lstlisting}
+\emtimg{Penggunaan Software EMT untuk Plot 2D-219.png}
+
+\section{Daftar Pustaka}
+\begin{itemize}
+    \item Grothmann, R. (2024). \textit{Euler Math Toolbox (EMT) Documentation and Tutorials: 2D Graphics and Plotting}. Tersedia di: \url{https://euler.rene-grothmann.de/}
+    \item Maxima Developers. (2023). \textit{Maxima, a Computer Algebra System: Manual and Reference}. Tersedia di: \url{https://maxima.sourceforge.io/}
+\end{itemize}
+
+\end{document}

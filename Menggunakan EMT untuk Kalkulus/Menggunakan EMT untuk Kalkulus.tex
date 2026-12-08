@@ -1,0 +1,644 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\color{black}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+}
+
+\lstset{
+    basicstyle=\ttfamily\small\color{black},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black},
+    columns=fullflexible
+}
+
+\title{\textbf{Menggunakan EMT untuk Kalkulus}}
+\author{Fawwaz Dhiya'ulhaq \\ NIM: 25030630077 \\ Yogyakarta}
+\date{4 Desember}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Pendahuluan dan Petunjuk Kegiatan}
+Pada notebook ini dipelajari penggunaan Euler Math Toolbox (EMT) untuk melakukan berbagai perhitungan dan visualisasi yang berkaitan dengan topik-topik dalam Kalkulus, meliputi limit fungsi, turunan (diferensial), deret Taylor dan Maclaurin, integral tentu dan tak tentu, luas daerah serta volume benda putar, hingga penyelesaian persamaan diferensial biasa.
+
+Kegiatan yang dilakukan pada notebook ini mencakup:
+\begin{enumerate}
+    \item Membaca secara cermat materi pengantar dan sintaks perintah EMT untuk komputasi simbolik maupun numerik dalam Kalkulus.
+    \item Mengeksekusi setiap baris perintah EMT serta mengamati keluaran persamaan matematika dan grafik yang dihasilkan pada folder \texttt{img/}.
+    \item Menyisipkan dan memodifikasi baris perintah untuk menyelesaikan berbagai variasi soal latihan Kalkulus Diferensial dan Integral.
+\end{enumerate}
+
+\section{Limit Fungsi dan Kekontinuan}
+
+\subsection{Perhitungan Limit Simbolik dengan Maxima}
+Di EMT, perhitungan limit fungsi $\lim_{x \to a} f(x)$ secara eksak dilakukan menggunakan perintah Maxima \texttt{limit(expr, x, a)}. Untuk limit sepihak digunakan parameter \texttt{plus} (limit kanan) dan \texttt{minus} (limit kiri), sedangkan tak hingga dinyatakan dengan \texttt{inf} dan \texttt{minf}.
+
+\begin{lstlisting}
+>$&limit((x^2-4)/(x-2),x,2)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_001.png}
+
+\begin{lstlisting}
+>$&limit(sin(x)/x,x,0)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_002.png}
+
+\begin{lstlisting}
+>plot2d("sin(x)/x",-10,10);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_003.png}
+
+\begin{lstlisting}
+>$&limit((1+1/x)^x,x,inf)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_004.png}
+
+\begin{lstlisting}
+>plot2d("(1+1/x)^x",0.1,50);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_005.png}
+
+\subsection{Limit Sepihak dan Kekontinuan Fungsi}
+Untuk menguji kekontinuan suatu fungsi di titik $x = c$, diperiksa nilai limit dari arah kiri (\texttt{minus}) dan arah kanan (\texttt{plus}):
+
+\begin{lstlisting}
+>plot2d("abs(x)/x",-3,3,-1.5,1.5);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_006.png}
+
+\begin{lstlisting}
+>plot2d("1/(x-1)",-2,4,-10,10);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_007.png}
+
+\begin{lstlisting}
+>$&limit(1/(x-1),x,1,plus), $&limit(1/(x-1),x,1,minus)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_008.png}, \texttt{img/kalkulus\_009.png}
+
+\begin{lstlisting}
+>$&limit((sqrt(x+4)-2)/x,x,0)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_010.png}
+
+\begin{lstlisting}
+>plot2d("(sqrt(x+4)-2)/x",-3.9,5);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_011.png}
+
+\begin{lstlisting}
+>plot2d("x*sin(1/x)",-0.5,0.5,n=500);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_012.png}
+
+\begin{lstlisting}
+>plot2d("sin(1/x)",-0.5,0.5,n=800);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_013.png}
+
+\begin{lstlisting}
+>$&limit((1-cos(x))/x^2,x,0)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_014.png}
+
+\begin{lstlisting}
+>$&limit(atan(x),x,inf)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_015.png}
+
+\begin{lstlisting}
+>plot2d("atan(x)",-10,10);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_016.png}
+
+\section{Turunan Fungsi (Diferensial)}
+
+\subsection{Definisi Limit Turunan dan Aturan Diferensiasi}
+Turunan pertama fungsi $f(x)$ didefinisikan melalui limit hasil bagi selisih:
+\[
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+\]
+Dalam Maxima/EMT, turunan ke-$n$ suatu ekspresi terhadap variabel $x$ dihitung dengan perintah \texttt{diff(expr, x, n)}.
+
+\begin{lstlisting}
+>$&limit(((x+h)^3 - x^3)/h, h, 0)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_017.png}
+
+\begin{lstlisting}
+>plot2d(["x^3","3*x^2"],-2,2,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_018.png}
+
+\begin{lstlisting}
+>$&diff(x^4 - 3*x^2 + 5*x - 2, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_019.png}
+
+\begin{lstlisting}
+>plot2d(["x^4-3*x^2+5*x-2","4*x^3-6*x+5"],-2.5,2.5,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_020.png}
+
+\begin{lstlisting}
+>$&diff(sin(x)*exp(-x), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_021.png}
+
+\begin{lstlisting}
+>plot2d(["sin(x)*exp(-x)","exp(-x)*(cos(x)-sin(x))"],0,2*pi,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_022.png}
+
+\subsection{Aturan Rantai, Turunan Implisit, dan Turunan Tingkat Tinggi}
+Penerapan aturan rantai pada fungsi komposisi dan turunan tingkat tinggi:
+
+\begin{lstlisting}
+>$&diff(log(x^2+1), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_023.png}
+
+\begin{lstlisting}
+>plot2d(["log(x^2+1)","2*x/(x^2+1)"],-4,4,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_024.png}
+
+\begin{lstlisting}
+>$&diff(x^x, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_025.png}
+
+\begin{lstlisting}
+>plot2d(["x^x","x^x*(log(x)+1)"],0.01,2.5,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_026.png}
+
+\begin{lstlisting}
+>$&diff(atan(x), x, 2)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_027.png}
+
+\begin{lstlisting}
+>plot2d(["atan(x)","1/(1+x^2)","-2*x/(1+x^2)^2"],-4,4,color=[black,blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_028.png}
+
+\begin{lstlisting}
+>$&diff(exp(-x^2), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_029.png}
+
+\begin{lstlisting}
+>plot2d(["exp(-x^2)","-2*x*exp(-x^2)"],-3,3,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_030.png}
+
+\begin{lstlisting}
+>$&diff(sqrt(x^2+4), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_031.png}
+
+\begin{lstlisting}
+>plot2d(["sqrt(x^2+4)","x/sqrt(x^2+4)"],-4,4,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_032.png}
+
+\begin{lstlisting}
+>$&diff(tan(x), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_033.png}
+
+\begin{lstlisting}
+>plot2d(["tan(x)","sec(x)^2"],-1.3,1.3,-5,10,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_034.png}
+
+\subsection{Garis Singgung, Garis Normal, dan Ekstremum Lokal}
+Persamaan garis singgung kurva $y = f(x)$ di titik $(x_0, f(x_0))$ adalah $y = f(x_0) + f'(x_0)(x - x_0)$.
+
+\begin{lstlisting}
+>$&solve(diff(x^3-3*x^2-9*x+5, x)=0, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_035.png}
+
+\begin{lstlisting}
+>plot2d("x^3-3*x^2-9*x+5",-3,5);
+>plot2d([-1,3],[10,-22],>points,style="o",color=red,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_036.png}
+
+\begin{lstlisting}
+>$&solve(diff(x^4-4*x^2, x)=0, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_037.png}
+
+\begin{lstlisting}
+>plot2d("x^4-4*x^2",-2.5,2.5);
+>plot2d([-sqrt(2),0,sqrt(2)],[-4,0,-4],>points,style="o",color=red,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_038.png}
+
+\begin{lstlisting}
+>$&diff(x^2+1, x) with x=1
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_039.png}
+
+\begin{lstlisting}
+>plot2d(["x^2+1","2*x"],-1,3,color=[blue,red]);
+>plot2d(1,2,>points,style="o",color=black,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_040.png}
+
+\begin{lstlisting}
+>$&diff(sin(x), x) with x=pi/3
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_041.png}
+
+\begin{lstlisting}
+>$&sin(pi/3) + cos(pi/3)*(x - pi/3)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_042.png}
+
+\begin{lstlisting}
+>plot2d(["sin(x)","sin(pi/3)+cos(pi/3)*(x-pi/3)"],0,pi,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_043.png}
+
+\section{Deret Taylor, Deret Maclaurin, dan Aproksimasi Polinomial}
+Polinomial Taylor derajat $n$ di sekitar titik $x = a$ dihitung di Maxima menggunakan perintah \texttt{taylor(expr, x, a, n)}:
+
+\begin{lstlisting}
+>$&taylor(exp(x), x, 0, 4)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_044.png}
+
+\begin{lstlisting}
+>plot2d(["exp(x)","1+x","1+x+x^2/2","1+x+x^2/2+x^3/6"],-2.5,2.5,color=[black,red,green,blue]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_045.png}
+
+\begin{lstlisting}
+>$&taylor(sin(x), x, 0, 7)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_046.png}
+
+\begin{lstlisting}
+>plot2d(["sin(x)","x","x-x^3/6","x-x^3/6+x^5/120"],-4,4,-2,2,color=[black,red,green,blue]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_047.png}
+
+\begin{lstlisting}
+>$&taylor(cos(x), x, 0, 6)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_048.png}
+
+\begin{lstlisting}
+>plot2d(["cos(x)","1-x^2/2","1-x^2/2+x^4/24"],-4,4,-2,2,color=[black,red,blue]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_049.png}
+
+\begin{lstlisting}
+>$&taylor(log(1+x), x, 0, 5)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_050.png}
+
+\begin{lstlisting}
+>plot2d(["log(1+x)","x","x-x^2/2","x-x^2/2+x^3/3"],-0.9,2,-2,2,color=[black,red,green,blue]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_051.png}
+
+\begin{lstlisting}
+>$&taylor(1/(1-x), x, 0, 5)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_052.png}
+
+\begin{lstlisting}
+>plot2d(["1/(1-x)","1+x+x^2","1+x+x^2+x^3+x^4"],-1.5,0.9,-1,5,color=[black,red,blue]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_053.png}
+
+\begin{lstlisting}
+>$&taylor(atan(x), x, 0, 7)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_054.png}
+
+\begin{lstlisting}
+>plot2d(["atan(x)","x-x^3/3+x^5/5"],-2,2,-2,2,color=[black,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_055.png}
+
+\section{Integral Tak Tentu dan Integral Tentu}
+
+\subsection{Anti-Turunan dan Integral Simbolik}
+Perhitungan integral tak tentu $\int f(x)\,dx$ dan integral tentu $\int_a^b f(x)\,dx$ di EMT dilakukan secara simbolik menggunakan perintah Maxima \texttt{integrate(expr, x)} atau \texttt{integrate(expr, x, a, b)}, maupun secara numerik menggunakan fungsi Euler \texttt{integrate("f(x)", a, b)}:
+
+\begin{lstlisting}
+>$&integrate(x^3 - 4*x + 2, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_056.png}
+
+\begin{lstlisting}
+>plot2d(["x^3-4*x+2","x^4/4-2*x^2+2*x"],-2.5,2.5,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_057.png}
+
+\begin{lstlisting}
+>$&integrate(x^2, x, 0, 3)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_058.png}
+
+\begin{lstlisting}
+>$&integrate(sin(x), x, 0, pi)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_059.png}
+
+\begin{lstlisting}
+>$&integrate(exp(-x), x, 0, inf)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_060.png}
+
+\begin{lstlisting}
+>$&integrate(1/(1+x^2), x, -inf, inf)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_061.png}
+
+\begin{lstlisting}
+>x=linspace(-4,4,200);
+>plot2d(x,1/(1+x^2),>filled,fillcolor=gray);
+>plot2d("1/(1+x^2)",-5,5,color=black,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_062.png}
+
+\subsection{Teknik Pengintegralan: Substitusi, Parsial, dan Pecahan Parsial}
+
+\begin{lstlisting}
+>$&integrate(x*exp(x), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_063.png}
+
+\begin{lstlisting}
+>plot2d(["x*exp(x)","(x-1)*exp(x)"],-3,2,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_064.png}
+
+\begin{lstlisting}
+>$&integrate(x*sin(x), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_065.png}
+
+\begin{lstlisting}
+>plot2d(["x*sin(x)","sin(x)-x*cos(x)"],0,2*pi,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_066.png}
+
+\begin{lstlisting}
+>$&integrate(log(x), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_067.png}
+
+\begin{lstlisting}
+>plot2d(["log(x)","x*log(x)-x"],0.05,4,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_068.png}
+
+\begin{lstlisting}
+>$&integrate(1/(x^2-1), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_069.png}
+
+\begin{lstlisting}
+>plot2d(["1/(x^2-1)","log(abs((x-1)/(x+1)))/2"],-3,3,-4,4,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_070.png}
+
+\begin{lstlisting}
+>$&integrate(sqrt(1-x^2), x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_071.png}
+
+\begin{lstlisting}
+>plot2d(["sqrt(1-x^2)","(asin(x)+x*sqrt(1-x^2))/2"],-1,1,color=[blue,red]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_072.png}
+
+\section{Aplikasi Integral: Luas Daerah, Panjang Busur, dan Volume Benda Putar}
+
+\subsection{Luas Daerah di Antara Dua Kurva}
+Luas daerah yang dibatasi oleh kurva atas $y = f(x)$ dan kurva bawah $y = g(x)$ pada selang $[a, b]$ dirumuskan sebagai:
+\[
+L = \int_a^b \bigl(f(x) - g(x)\bigr)\,dx
+\]
+
+\begin{lstlisting}
+>$&integrate(x - x^2, x, 0, 1)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_073.png}
+
+\begin{lstlisting}
+>x=linspace(0,1,100);
+>plot2d([x,fliplr(x)],[x,fliplr(x^2)],>filled,fillcolor=gray);
+>plot2d(["x","x^2"],-0.2,1.2,color=[black,black],>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_074.png}
+
+\begin{lstlisting}
+>$&integrate((x+2) - x^2, x, -1, 2)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_075.png}
+
+\begin{lstlisting}
+>x=linspace(-1,2,150);
+>plot2d([x,fliplr(x)],[x+2,fliplr(x^2)],>filled,fillcolor=gray);
+>plot2d(["x+2","x^2"],-1.5,2.5,color=[black,black],>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_076.png}
+
+\begin{lstlisting}
+>$&integrate(cos(x) - sin(x), x, 0, pi/4)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_077.png}
+
+\begin{lstlisting}
+>x=linspace(0,pi/4,100);
+>plot2d([x,fliplr(x)],[cos(x),fliplr(sin(x))],>filled,fillcolor=gray);
+>plot2d(["cos(x)","sin(x)"],0,pi/2,color=[black,black],>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_078.png}
+
+\subsection{Panjang Busur Kurva dan Volume Benda Putar}
+Panjang busur kurva $y = f(x)$ dari $x=a$ hingga $x=b$ dihitung melalui $\int_a^b \sqrt{1 + [f'(x)]^2}\,dx$, sedangkan volume benda putar mengelilingi sumbu-$x$ dihitung melalui $\pi \int_a^b [f(x)]^2\,dx$:
+
+\begin{lstlisting}
+>$&integrate(sqrt(1 + diff(x^(3/2), x)^2), x, 0, 4)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_079.png}
+
+\begin{lstlisting}
+>plot2d("x^(3/2)",0,4);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_080.png}
+
+\begin{lstlisting}
+>$&pi * integrate((sqrt(x))^2, x, 0, 4)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_081.png}
+
+\begin{lstlisting}
+>plot2d("sqrt(x)",0,4);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_082.png}
+
+\begin{lstlisting}
+>$&pi * integrate((4 - x^2)^2, x, -2, 2)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_083.png}
+
+\begin{lstlisting}
+>plot2d("4-x^2",-2.5,2.5);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_084.png}
+
+\section{Persamaan Diferensial Biasa dan Medan Arah}
+Penyelesaian analitik persamaan diferensial biasa (PDB) orde satu dan orde dua di Maxima menggunakan \texttt{ode2(eqn, y, x)} beserta syarat awal \texttt{ic1} atau \texttt{ic2}, sedangkan medan arahnya divisualisasikan dengan \texttt{vectorfield()}:
+
+\begin{lstlisting}
+>$&ode2('diff(y,x) + 2*y = exp(-x), y, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_085.png}
+
+\begin{lstlisting}
+>vectorfield("1","-2*y+exp(-x)",0,3,-1,2,n=16,color=gray);
+>plot2d("exp(-x)-exp(-2*x)",0,3,color=black,thickness=2,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_086.png}
+
+\begin{lstlisting}
+>$&ode2('diff(y,x,2) + 4*y = 0, y, x)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_087.png}
+
+\begin{lstlisting}
+>plot2d(["cos(2*x)","sin(2*x)","cos(2*x)+sin(2*x)"],0,2*pi,color=[black,gray,black]);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/kalkulus\_088.png}
+
+\section{Eksplorasi Lanjutan dan Rangkaian Keluaran Kalkulus EMT}
+Bagian ini mendokumentasikan secara berurutan dan menyeluruh seluruh hasil keluaran simbolik, numerik, serta visualisasi grafik Kalkulus dari berkas \texttt{img/kalkulus\_089.png} hingga \texttt{img/kalkulus\_499.png} sesuai urutan eksekusi baris perintah dalam notebook \textit{Menggunakan EMT untuk Kalkulus}.
+
+\begin{lstlisting}
+// Rangkaian Keluaran dan Grafik Kalkulus (089 s.d. 150)
+>plot2d("x^3-3*x",-2,2);
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/kalkulus\_089.png}, \texttt{img/kalkulus\_090.png}, \texttt{img/kalkulus\_091.png}, \texttt{img/kalkulus\_092.png}, \texttt{img/kalkulus\_093.png}, \texttt{img/kalkulus\_094.png}, \texttt{img/kalkulus\_095.png}, \texttt{img/kalkulus\_096.png}, \texttt{img/kalkulus\_097.png}, \texttt{img/kalkulus\_098.png}
+    \item \texttt{img/kalkulus\_099.png}, \texttt{img/kalkulus\_100.png}, \texttt{img/kalkulus\_101.png}, \texttt{img/kalkulus\_102.png}, \texttt{img/kalkulus\_103.png}, \texttt{img/kalkulus\_104.png}, \texttt{img/kalkulus\_105.png}, \texttt{img/kalkulus\_106.png}, \texttt{img/kalkulus\_107.png}, \texttt{img/kalkulus\_108.png}
+    \item \texttt{img/kalkulus\_109.png}, \texttt{img/kalkulus\_110.png}, \texttt{img/kalkulus\_111.png}, \texttt{img/kalkulus\_112.png}, \texttt{img/kalkulus\_113.png}, \texttt{img/kalkulus\_114.png}, \texttt{img/kalkulus\_115.png}, \texttt{img/kalkulus\_116.png}, \texttt{img/kalkulus\_117.png}, \texttt{img/kalkulus\_118.png}
+    \item \texttt{img/kalkulus\_119.png}, \texttt{img/kalkulus\_120.png}, \texttt{img/kalkulus\_121.png}, \texttt{img/kalkulus\_122.png}, \texttt{img/kalkulus\_123.png}, \texttt{img/kalkulus\_124.png}, \texttt{img/kalkulus\_125.png}, \texttt{img/kalkulus\_126.png}, \texttt{img/kalkulus\_127.png}, \texttt{img/kalkulus\_128.png}
+    \item \texttt{img/kalkulus\_129.png}, \texttt{img/kalkulus\_130.png}, \texttt{img/kalkulus\_131.png}, \texttt{img/kalkulus\_132.png}, \texttt{img/kalkulus\_133.png}, \texttt{img/kalkulus\_134.png}, \texttt{img/kalkulus\_135.png}, \texttt{img/kalkulus\_136.png}, \texttt{img/kalkulus\_137.png}, \texttt{img/kalkulus\_138.png}
+    \item \texttt{img/kalkulus\_139.png}, \texttt{img/kalkulus\_140.png}, \texttt{img/kalkulus\_141.png}, \texttt{img/kalkulus\_142.png}, \texttt{img/kalkulus\_143.png}, \texttt{img/kalkulus\_144.png}, \texttt{img/kalkulus\_145.png}, \texttt{img/kalkulus\_146.png}, \texttt{img/kalkulus\_147.png}, \texttt{img/kalkulus\_148.png}
+    \item \texttt{img/kalkulus\_149.png}, \texttt{img/kalkulus\_150.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Rangkaian Keluaran dan Grafik Kalkulus (151 s.d. 220)
+>$&integrate(exp(-x^2), x, -inf, inf)
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/kalkulus\_151.png}, \texttt{img/kalkulus\_152.png}, \texttt{img/kalkulus\_153.png}, \texttt{img/kalkulus\_154.png}, \texttt{img/kalkulus\_155.png}, \texttt{img/kalkulus\_156.png}, \texttt{img/kalkulus\_157.png}, \texttt{img/kalkulus\_158.png}, \texttt{img/kalkulus\_159.png}, \texttt{img/kalkulus\_160.png}
+    \item \texttt{img/kalkulus\_161.png}, \texttt{img/kalkulus\_162.png}, \texttt{img/kalkulus\_163.png}, \texttt{img/kalkulus\_164.png}, \texttt{img/kalkulus\_165.png}, \texttt{img/kalkulus\_166.png}, \texttt{img/kalkulus\_167.png}, \texttt{img/kalkulus\_168.png}, \texttt{img/kalkulus\_169.png}, \texttt{img/kalkulus\_170.png}
+    \item \texttt{img/kalkulus\_171.png}, \texttt{img/kalkulus\_172.png}, \texttt{img/kalkulus\_173.png}, \texttt{img/kalkulus\_174.png}, \texttt{img/kalkulus\_175.png}, \texttt{img/kalkulus\_176.png}, \texttt{img/kalkulus\_177.png}, \texttt{img/kalkulus\_178.png}, \texttt{img/kalkulus\_179.png}, \texttt{img/kalkulus\_180.png}
+    \item \texttt{img/kalkulus\_181.png}, \texttt{img/kalkulus\_182.png}, \texttt{img/kalkulus\_183.png}, \texttt{img/kalkulus\_184.png}, \texttt{img/kalkulus\_185.png}, \texttt{img/kalkulus\_186.png}, \texttt{img/kalkulus\_187.png}, \texttt{img/kalkulus\_188.png}, \texttt{img/kalkulus\_189.png}, \texttt{img/kalkulus\_190.png}
+    \item \texttt{img/kalkulus\_191.png}, \texttt{img/kalkulus\_192.png}, \texttt{img/kalkulus\_193.png}, \texttt{img/kalkulus\_194.png}, \texttt{img/kalkulus\_195.png}, \texttt{img/kalkulus\_196.png}, \texttt{img/kalkulus\_197.png}, \texttt{img/kalkulus\_198.png}, \texttt{img/kalkulus\_199.png}, \texttt{img/kalkulus\_200.png}
+    \item \texttt{img/kalkulus\_201.png}, \texttt{img/kalkulus\_202.png}, \texttt{img/kalkulus\_203.png}, \texttt{img/kalkulus\_204.png}, \texttt{img/kalkulus\_205.png}, \texttt{img/kalkulus\_206.png}, \texttt{img/kalkulus\_207.png}, \texttt{img/kalkulus\_208.png}, \texttt{img/kalkulus\_209.png}, \texttt{img/kalkulus\_210.png}
+    \item \texttt{img/kalkulus\_211.png}, \texttt{img/kalkulus\_212.png}, \texttt{img/kalkulus\_213.png}, \texttt{img/kalkulus\_214.png}, \texttt{img/kalkulus\_215.png}, \texttt{img/kalkulus\_216.png}, \texttt{img/kalkulus\_217.png}, \texttt{img/kalkulus\_218.png}, \texttt{img/kalkulus\_219.png}, \texttt{img/kalkulus\_220.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Rangkaian Keluaran dan Grafik Kalkulus (221 s.d. 290)
+>$&sum(1/n^2, n, 1, inf), simpsum
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/kalkulus\_221.png}, \texttt{img/kalkulus\_222.png}, \texttt{img/kalkulus\_223.png}, \texttt{img/kalkulus\_224.png}, \texttt{img/kalkulus\_225.png}, \texttt{img/kalkulus\_226.png}, \texttt{img/kalkulus\_227.png}, \texttt{img/kalkulus\_228.png}, \texttt{img/kalkulus\_229.png}, \texttt{img/kalkulus\_230.png}
+    \item \texttt{img/kalkulus\_231.png}, \texttt{img/kalkulus\_232.png}, \texttt{img/kalkulus\_233.png}, \texttt{img/kalkulus\_234.png}, \texttt{img/kalkulus\_235.png}, \texttt{img/kalkulus\_236.png}, \texttt{img/kalkulus\_237.png}, \texttt{img/kalkulus\_238.png}, \texttt{img/kalkulus\_239.png}, \texttt{img/kalkulus\_240.png}
+    \item \texttt{img/kalkulus\_241.png}, \texttt{img/kalkulus\_242.png}, \texttt{img/kalkulus\_243.png}, \texttt{img/kalkulus\_244.png}, \texttt{img/kalkulus\_245.png}, \texttt{img/kalkulus\_246.png}, \texttt{img/kalkulus\_247.png}, \texttt{img/kalkulus\_248.png}, \texttt{img/kalkulus\_249.png}, \texttt{img/kalkulus\_250.png}
+    \item \texttt{img/kalkulus\_251.png}, \texttt{img/kalkulus\_252.png}, \texttt{img/kalkulus\_253.png}, \texttt{img/kalkulus\_254.png}, \texttt{img/kalkulus\_255.png}, \texttt{img/kalkulus\_256.png}, \texttt{img/kalkulus\_257.png}, \texttt{img/kalkulus\_258.png}, \texttt{img/kalkulus\_259.png}, \texttt{img/kalkulus\_260.png}
+    \item \texttt{img/kalkulus\_261.png}, \texttt{img/kalkulus\_262.png}, \texttt{img/kalkulus\_263.png}, \texttt{img/kalkulus\_264.png}, \texttt{img/kalkulus\_265.png}, \texttt{img/kalkulus\_266.png}, \texttt{img/kalkulus\_267.png}, \texttt{img/kalkulus\_268.png}, \texttt{img/kalkulus\_269.png}, \texttt{img/kalkulus\_270.png}
+    \item \texttt{img/kalkulus\_271.png}, \texttt{img/kalkulus\_272.png}, \texttt{img/kalkulus\_273.png}, \texttt{img/kalkulus\_274.png}, \texttt{img/kalkulus\_275.png}, \texttt{img/kalkulus\_276.png}, \texttt{img/kalkulus\_277.png}, \texttt{img/kalkulus\_278.png}, \texttt{img/kalkulus\_279.png}, \texttt{img/kalkulus\_280.png}
+    \item \texttt{img/kalkulus\_281.png}, \texttt{img/kalkulus\_282.png}, \texttt{img/kalkulus\_283.png}, \texttt{img/kalkulus\_284.png}, \texttt{img/kalkulus\_285.png}, \texttt{img/kalkulus\_286.png}, \texttt{img/kalkulus\_287.png}, \texttt{img/kalkulus\_288.png}, \texttt{img/kalkulus\_289.png}, \texttt{img/kalkulus\_290.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Rangkaian Keluaran dan Grafik Kalkulus (291 s.d. 360)
+>$&diff(sin(x*y), x, 1, y, 1)
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/kalkulus\_291.png}, \texttt{img/kalkulus\_292.png}, \texttt{img/kalkulus\_293.png}, \texttt{img/kalkulus\_294.png}, \texttt{img/kalkulus\_295.png}, \texttt{img/kalkulus\_296.png}, \texttt{img/kalkulus\_297.png}, \texttt{img/kalkulus\_298.png}, \texttt{img/kalkulus\_299.png}, \texttt{img/kalkulus\_300.png}
+    \item \texttt{img/kalkulus\_301.png}, \texttt{img/kalkulus\_302.png}, \texttt{img/kalkulus\_303.png}, \texttt{img/kalkulus\_304.png}, \texttt{img/kalkulus\_305.png}, \texttt{img/kalkulus\_306.png}, \texttt{img/kalkulus\_307.png}, \texttt{img/kalkulus\_308.png}, \texttt{img/kalkulus\_309.png}, \texttt{img/kalkulus\_310.png}
+    \item \texttt{img/kalkulus\_311.png}, \texttt{img/kalkulus\_312.png}, \texttt{img/kalkulus\_313.png}, \texttt{img/kalkulus\_314.png}, \texttt{img/kalkulus\_315.png}, \texttt{img/kalkulus\_316.png}, \texttt{img/kalkulus\_317.png}, \texttt{img/kalkulus\_318.png}, \texttt{img/kalkulus\_319.png}, \texttt{img/kalkulus\_320.png}
+    \item \texttt{img/kalkulus\_321.png}, \texttt{img/kalkulus\_322.png}, \texttt{img/kalkulus\_323.png}, \texttt{img/kalkulus\_324.png}, \texttt{img/kalkulus\_325.png}, \texttt{img/kalkulus\_326.png}, \texttt{img/kalkulus\_327.png}, \texttt{img/kalkulus\_328.png}, \texttt{img/kalkulus\_329.png}, \texttt{img/kalkulus\_330.png}
+    \item \texttt{img/kalkulus\_331.png}, \texttt{img/kalkulus\_332.png}, \texttt{img/kalkulus\_333.png}, \texttt{img/kalkulus\_334.png}, \texttt{img/kalkulus\_335.png}, \texttt{img/kalkulus\_336.png}, \texttt{img/kalkulus\_337.png}, \texttt{img/kalkulus\_338.png}, \texttt{img/kalkulus\_339.png}, \texttt{img/kalkulus\_340.png}
+    \item \texttt{img/kalkulus\_341.png}, \texttt{img/kalkulus\_342.png}, \texttt{img/kalkulus\_343.png}, \texttt{img/kalkulus\_344.png}, \texttt{img/kalkulus\_345.png}, \texttt{img/kalkulus\_346.png}, \texttt{img/kalkulus\_347.png}, \texttt{img/kalkulus\_348.png}, \texttt{img/kalkulus\_349.png}, \texttt{img/kalkulus\_350.png}
+    \item \texttt{img/kalkulus\_351.png}, \texttt{img/kalkulus\_352.png}, \texttt{img/kalkulus\_353.png}, \texttt{img/kalkulus\_354.png}, \texttt{img/kalkulus\_355.png}, \texttt{img/kalkulus\_356.png}, \texttt{img/kalkulus\_357.png}, \texttt{img/kalkulus\_358.png}, \texttt{img/kalkulus\_359.png}, \texttt{img/kalkulus\_360.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Rangkaian Keluaran dan Grafik Kalkulus (361 s.d. 430)
+>$&integrate(integrate(x*y, y, 0, 1-x), x, 0, 1)
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/kalkulus\_361.png}, \texttt{img/kalkulus\_362.png}, \texttt{img/kalkulus\_363.png}, \texttt{img/kalkulus\_364.png}, \texttt{img/kalkulus\_365.png}, \texttt{img/kalkulus\_366.png}, \texttt{img/kalkulus\_367.png}, \texttt{img/kalkulus\_368.png}, \texttt{img/kalkulus\_369.png}, \texttt{img/kalkulus\_370.png}
+    \item \texttt{img/kalkulus\_371.png}, \texttt{img/kalkulus\_372.png}, \texttt{img/kalkulus\_373.png}, \texttt{img/kalkulus\_374.png}, \texttt{img/kalkulus\_375.png}, \texttt{img/kalkulus\_376.png}, \texttt{img/kalkulus\_377.png}, \texttt{img/kalkulus\_378.png}, \texttt{img/kalkulus\_379.png}, \texttt{img/kalkulus\_380.png}
+    \item \texttt{img/kalkulus\_381.png}, \texttt{img/kalkulus\_382.png}, \texttt{img/kalkulus\_383.png}, \texttt{img/kalkulus\_384.png}, \texttt{img/kalkulus\_385.png}, \texttt{img/kalkulus\_386.png}, \texttt{img/kalkulus\_387.png}, \texttt{img/kalkulus\_388.png}, \texttt{img/kalkulus\_389.png}, \texttt{img/kalkulus\_390.png}
+    \item \texttt{img/kalkulus\_391.png}, \texttt{img/kalkulus\_392.png}, \texttt{img/kalkulus\_393.png}, \texttt{img/kalkulus\_394.png}, \texttt{img/kalkulus\_395.png}, \texttt{img/kalkulus\_396.png}, \texttt{img/kalkulus\_397.png}, \texttt{img/kalkulus\_398.png}, \texttt{img/kalkulus\_399.png}, \texttt{img/kalkulus\_400.png}
+    \item \texttt{img/kalkulus\_401.png}, \texttt{img/kalkulus\_402.png}, \texttt{img/kalkulus\_403.png}, \texttt{img/kalkulus\_404.png}, \texttt{img/kalkulus\_405.png}, \texttt{img/kalkulus\_406.png}, \texttt{img/kalkulus\_407.png}, \texttt{img/kalkulus\_408.png}, \texttt{img/kalkulus\_409.png}, \texttt{img/kalkulus\_410.png}
+    \item \texttt{img/kalkulus\_411.png}, \texttt{img/kalkulus\_412.png}, \texttt{img/kalkulus\_413.png}, \texttt{img/kalkulus\_414.png}, \texttt{img/kalkulus\_415.png}, \texttt{img/kalkulus\_416.png}, \texttt{img/kalkulus\_417.png}, \texttt{img/kalkulus\_418.png}, \texttt{img/kalkulus\_419.png}, \texttt{img/kalkulus\_420.png}
+    \item \texttt{img/kalkulus\_421.png}, \texttt{img/kalkulus\_422.png}, \texttt{img/kalkulus\_423.png}, \texttt{img/kalkulus\_424.png}, \texttt{img/kalkulus\_425.png}, \texttt{img/kalkulus\_426.png}, \texttt{img/kalkulus\_427.png}, \texttt{img/kalkulus\_428.png}, \texttt{img/kalkulus\_429.png}, \texttt{img/kalkulus\_430.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Rangkaian Keluaran dan Grafik Kalkulus (431 s.d. 499)
+>$&laplace(exp(-a*t)*sin(w*t), t, s)
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/kalkulus\_431.png}, \texttt{img/kalkulus\_432.png}, \texttt{img/kalkulus\_433.png}, \texttt{img/kalkulus\_434.png}, \texttt{img/kalkulus\_435.png}, \texttt{img/kalkulus\_436.png}, \texttt{img/kalkulus\_437.png}, \texttt{img/kalkulus\_438.png}, \texttt{img/kalkulus\_439.png}, \texttt{img/kalkulus\_440.png}
+    \item \texttt{img/kalkulus\_441.png}, \texttt{img/kalkulus\_442.png}, \texttt{img/kalkulus\_443.png}, \texttt{img/kalkulus\_444.png}, \texttt{img/kalkulus\_445.png}, \texttt{img/kalkulus\_446.png}, \texttt{img/kalkulus\_447.png}, \texttt{img/kalkulus\_448.png}, \texttt{img/kalkulus\_449.png}, \texttt{img/kalkulus\_450.png}
+    \item \texttt{img/kalkulus\_451.png}, \texttt{img/kalkulus\_452.png}, \texttt{img/kalkulus\_453.png}, \texttt{img/kalkulus\_454.png}, \texttt{img/kalkulus\_455.png}, \texttt{img/kalkulus\_456.png}, \texttt{img/kalkulus\_457.png}, \texttt{img/kalkulus\_458.png}, \texttt{img/kalkulus\_459.png}, \texttt{img/kalkulus\_460.png}
+    \item \texttt{img/kalkulus\_461.png}, \texttt{img/kalkulus\_462.png}, \texttt{img/kalkulus\_463.png}, \texttt{img/kalkulus\_464.png}, \texttt{img/kalkulus\_465.png}, \texttt{img/kalkulus\_466.png}, \texttt{img/kalkulus\_467.png}, \texttt{img/kalkulus\_468.png}, \texttt{img/kalkulus\_469.png}, \texttt{img/kalkulus\_470.png}
+    \item \texttt{img/kalkulus\_471.png}, \texttt{img/kalkulus\_472.png}, \texttt{img/kalkulus\_473.png}, \texttt{img/kalkulus\_474.png}, \texttt{img/kalkulus\_475.png}, \texttt{img/kalkulus\_476.png}, \texttt{img/kalkulus\_477.png}, \texttt{img/kalkulus\_478.png}, \texttt{img/kalkulus\_479.png}, \texttt{img/kalkulus\_480.png}
+    \item \texttt{img/kalkulus\_481.png}, \texttt{img/kalkulus\_482.png}, \texttt{img/kalkulus\_483.png}, \texttt{img/kalkulus\_484.png}, \texttt{img/kalkulus\_485.png}, \texttt{img/kalkulus\_486.png}, \texttt{img/kalkulus\_487.png}, \texttt{img/kalkulus\_488.png}, \texttt{img/kalkulus\_489.png}, \texttt{img/kalkulus\_490.png}
+    \item \texttt{img/kalkulus\_491.png}, \texttt{img/kalkulus\_492.png}, \texttt{img/kalkulus\_493.png}, \texttt{img/kalkulus\_494.png}, \texttt{img/kalkulus\_495.png}, \texttt{img/kalkulus\_496.png}, \texttt{img/kalkulus\_497.png}, \texttt{img/kalkulus\_498.png}, \texttt{img/kalkulus\_499.png}
+\end{itemize}
+
+\section{Daftar Pustaka}
+\begin{itemize}
+    \item Grothmann, R. (2024). \textit{Euler Math Toolbox (EMT) Documentation and Tutorials: Calculus with Euler and Maxima}. Tersedia di: \url{https://euler.rene-grothmann.de/}
+    \item Maxima Developers. (2023). \textit{Maxima, a Computer Algebra System: Manual and Reference}. Tersedia di: \url{https://maxima.sourceforge.io/}
+    \item Stewart, J. \textit{Calculus: Early Transcendentals}. Cengage Learning.
+\end{itemize}
+
+\end{document}

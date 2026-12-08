@@ -1,0 +1,119 @@
+﻿% * Pengenalan Software-software Matematika
+% 
+% Nama : Fawwaz Dhiya'ulhaq NIM  : 25030630077 Kota : Yogyakarta
+% 
+% Menelusuri Jejak Sejarah, Ekosistem Software, dan Relevansinya bagi
+% Riset Matematika Murni
+% 
+% * Software di Matematika Murni
+% 
+% Prompt (Instruksi) 1: "carikan materi matematik software untuk
+% menunjang mata kuliah aplikasi komputer prodi matematika murni"
+% 
+% 
+% Ekosistem komputasi matematika terbagi ke dalam beberapa kuadran
+% fungsional karena komputer tidak memproses semua cabang matematika
+% dengan cara yang sama. Terdapat empat pilar utama yang krusial untuk
+% menunjang perkuliahan matematika murni:
+% 
+% ** 1. Sistem Aljabar Komputer (CAS - Computer Algebra System)
+% Kalkulator biasa dan bahasa pemrograman standar memproses angka
+% menggunakan sistem floating-point (desimal). Jika kita menghitung 1/3,
+% komputer biasa menghasilkan 0.333333. Bagi matematika murni,
+% pembulatan tersebut merupakan galat (error) yang fatal. Sistem Aljabar
+% Komputer (seperti Mathematica, Maple, Maxima di dalam EMT, dan
+% SageMath) dirancang untuk memanipulasi simbol secara eksak sehingga
+% tetap menghasilkan bentuk pecahan:
+% 
+% latex: \frac{1}{3}
+% %image% Pengenalan Software-software Matematika-001.png
+% // latex: \frac{1}{3}
+% 
+% Lebih jauh lagi, CAS memanipulasi variabel abstrak (seperti x dan y)
+% untuk menyelesaikan integral lipat, diferensial parsial, dan merender
+% topologi ruang.
+% 
+% ** 2. Komputasi Numerik dan Statistika Ketika berhadapan dengan
+% analisis probabilitas, teori graf terapan, atau model regresi skala
+% besar, solusi eksak terkadang tidak dapat dirumuskan secara tertutup.
+% Di sinilah perangkat lunak komputasi numerik dan statistika seperti
+% Python, R, dan Euler Math Toolbox (EMT) berperan menggunakan
+% pendekatan algoritmik untuk melakukan iterasi pencarian akar fungsi
+% maupun menguji hipotesis statistika dari ribuan titik data.
+% 
+% ** 3. Aljabar Abstrak dan Matematika Diskrit Perangkat lunak seperti
+% GAP (Groups, Algorithms, Programming) dirancang khusus untuk meneliti
+% teori grup, gelanggang (ring), dan lapangan (field), di mana fokus
+% utamanya bukan pada nilai numerik melainkan relasi dan sifat simetri
+% suatu himpunan.
+% 
+% ** 4. Sistem Tata Letak Tipografi Ilmiah (LaTeX) Menulis pembuktian
+% matematika yang kompleks menggunakan pengolah kata biasa kurang
+% efisien dan tidak standar. LaTeX digunakan sebagai bahasa markah
+% (markup) standar internasional untuk menghasilkan dokumen ilmiah dan
+% notasi matematika berpresisi tinggi.
+% 
+% Sumber Rujukan (Bagian 1): - Abelson, H., & Sussman, G. J. (1996).
+% Structure and Interpretation of Computer Programs. - Dokumentasi Resmi
+% The Sage Manual (sagemath.org).
+% 
+% * Menelusuri Sejarah: Evolusi Komputasi Matematika
+% 
+% Prompt (Instruksi) 2: "review sejarah software matematika dari era
+% sebelum ada sampai sekarang dengan berbagai peristiwa, kejadian serta
+% fase perkembangannya"
+% 
+% ** Fase 1: Era Pra-Digital dan Mekanika (Abad ke-19) Jauh sebelum
+% layar monitor ditemukan, komputasi dilakukan secara manual oleh tenaga
+% hitung manusia untuk menyusun tabel logaritma dan lintasan balistik.
+% Revolusi mekanik pertama dicetuskan oleh Charles Babbage melalui
+% rancangan Analytical Engine. Ada Lovelace menyadari bahwa mesin yang
+% mampu memanipulasi angka juga dapat memanipulasi simbol matematika
+% melalui logika yang tepat, sehingga ia menyusun algoritma pertama yang
+% meletakkan dasar sains komputasi.
+% 
+% ** Fase 2: Bahasa Mesin dan Lahirnya Numerik (1940-an - 1950-an) Pada
+% era Perang Dunia II, komputer tabung hampa seperti ENIAC mulai
+% beroperasi dengan pemrograman kabel fisik dan kode biner. Transisi
+% krusial terjadi pada tahun 1957 saat IBM meluncurkan FORTRAN (Formula
+% Translation) yang memungkinkan ilmuwan menuliskan rumus ke dalam
+% komputer, meskipun terbatas pada pengolahan angka dan logika
+% sekuensial (belum mampu memanipulasi simbol aljabar).
+% 
+% ** Fase 3: Transisi Menuju Manipulasi Simbolik (1960-an - 1970-an)
+% Matematikawan mulai membutuhkan komputer yang dapat memecahkan
+% polinomial abstrak. Menggunakan bahasa LISP, para peneliti di MIT
+% membangun MACSYMA sebagai pionir Computer Algebra System (CAS) pertama
+% yang memahami struktur pohon sintaksis fungsi aljabar, melakukan
+% faktorisasi persamaan derajat tinggi, serta mencari integral simbolik
+% tanpa mengubahnya ke bentuk desimal.
+% 
+% ** Fase 4: Krisis Tipografi dan Komersialisasi Massal (1980-an) Ketika
+% komputasi bergeser ke komputer pribadi (PC), kualitas cetak jurnal
+% matematika masih sangat rendah. Pada tahun 1978, Donald Knuth
+% menciptakan TeX dengan konsep tata letak "kotak dan lem" (boxes and
+% glue) berpresisi tinggi untuk simbol integral, matriks, dan batas
+% persamaan, yang kemudian disempurnakan oleh Leslie Lamport menjadi
+% LaTeX pada tahun 1984. Secara bersamaan, perangkat lunak komersial
+% seperti MATLAB (1984) untuk komputasi matriks dan Mathematica (1988)
+% dengan antarmuka buku catatan interaktif mulai berkembang pesat.
+% 
+% ** Fase 5: Demokratisasi Open Source dan Asisten Pembuktian (1990-an -
+% Sekarang) Tingginya biaya lisensi perangkat lunak komersial mendorong
+% lahirnya ekosistem sumber terbuka (open source), seperti bahasa R
+% (1993) untuk statistika, serta ekosistem Python dengan pustaka SymPy
+% dan SageMath untuk komputasi simbolik dan numerik gratis. Pada era
+% modern, berkembang pula perangkat lunak verifikasi formal seperti Lean
+% Theorem Prover untuk memeriksa kebenaran logika pembuktian teorema
+% matematika secara ketat.
+% 
+% Sumber Rujukan (Bagian 2): - Knuth, D. E. (1984). The TeXbook.
+% Addison-Wesley. - Moses, J. (2012). "Macsyma: A Personal History".
+% Journal of Symbolic Computation. - Lovelace, A. (1843). Sketch of The
+% Analytical Engine, with notes.
+% 
+% * Korelasi Sejarah Software Matematika dengan Mata Kuliah Aplikasi
+% Komputer
+% 
+% Prompt (Instruksi)
+>

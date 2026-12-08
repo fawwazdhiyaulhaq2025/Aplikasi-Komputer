@@ -1,0 +1,358 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\color{black}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+}
+
+\lstset{
+    basicstyle=\ttfamily\small\color{black},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black},
+    columns=fullflexible
+}
+
+\title{\textbf{Menggunakan EMT untuk Geometri}}
+\author{Fawwaz Dhiya'ulhaq \\ NIM: 25030630077 \\ Yogyakarta}
+\date{4 Desember}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Pendahuluan dan Petunjuk Kegiatan}
+Pada notebook ini dipelajari penggunaan Euler Math Toolbox (EMT) untuk melakukan berbagai perhitungan dan visualisasi yang berkaitan dengan materi Geometri, meliputi geometri analitik bidang, konstruksi titik, garis, segmen, lingkaran, segitiga, transformasi geometri, hingga geometri ruang tiga dimensi (3D).
+
+Kegiatan yang dilakukan pada notebook ini mencakup:
+\begin{enumerate}
+    \item Membaca secara cermat materi pengantar dan sintaks perintah EMT untuk komputasi geometri numerik maupun simbolik.
+    \item Mengeksekusi setiap baris perintah EMT serta mengamati hasil perhitungan dan visualisasi yang tersimpan pada folder \texttt{img/}.
+    \item Menyisipkan dan memodifikasi baris perintah untuk menyelesaikan latihan soal geometri bidang maupun ruang secara eksak dan tervisualisasi.
+\end{enumerate}
+
+\section{Visualisasi Dasar Geometri Bidang (2D)}
+
+\subsection{Titik, Garis, dan Segmen dalam Koordinat Kartesius}
+Di EMT, titik dalam bidang dua dimensi dinyatakan sebagai vektor baris dua elemen \texttt{P = [x, y]}. Penggambaran segmen garis, garis lurus, serta titik-titik sudut dapat dilakukan menggunakan fungsi \texttt{plot2d()} maupun pustaka geometri \texttt{geometry.e}.
+
+\begin{lstlisting}
+>load geometry;
+>setPlotRange(-5,5,-5,5);
+>A=[1,0]; B=[4,2]; C=[2,4];
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_001.png}
+
+\begin{lstlisting}
+>s1=lineThrough(A,B);
+>s2=lineThrough(B,C);
+>s3=lineThrough(C,A);
+>plotLine(s1); plotLine(s2); plotLine(s3);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_002.png}, \texttt{img/geometri\_003.png}
+
+\begin{lstlisting}
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(C,A,"b");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_004.png}, \texttt{img/geometri\_005.png}
+
+\subsection{Sudut, Jarak, dan Proyeksi Titik ke Garis}
+Fungsi \texttt{distance(A,B)} menghitung jarak Euclidean antara dua titik, \texttt{angle(A,B,C)} menghitung besar sudut $\angle ABC$ dalam radian, dan \texttt{projectToLine(P,g)} menentukan proyeksi tegak lurus titik $P$ pada garis $g$:
+
+\begin{lstlisting}
+>distance(A,B), degprint(angle(B,A,C))
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_006.png}, \texttt{img/geometri\_007.png}, \texttt{img/geometri\_008.png}
+
+\begin{lstlisting}
+>H=projectToLine(C,s1);
+>plotPoint(H,"H");
+>plotSegment(C,H);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_009.png}, \texttt{img/geometri\_010.png}, \texttt{img/geometri\_011.png}
+
+\begin{lstlisting}
+>g1=perpendicular(C,s1);
+>plotLine(g1);
+>lineIntersection(g1,s1)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_012.png}, \texttt{img/geometri\_013.png}, \texttt{img/geometri\_014.png}, \texttt{img/geometri\_015.png}
+
+\section{Geometri Segitiga dan Titik-Titik Istimewa}
+
+\subsection{Garis Berat, Garis Tinggi, Garis Bagi, dan Garis Sumbu}
+Dalam sebuah segitiga $ABC$, empat titik istimewa utama dapat dikonstruksi secara langsung menggunakan pustaka \texttt{geometry.e}:
+\begin{itemize}
+    \item \textbf{Titik Berat (\textit{Centroid})}: Perpotongan ketiga garis berat segitiga.
+    \item \textbf{Titik Tinggi (\textit{Orthocenter})}: Perpotongan ketiga garis tinggi segitiga.
+    \item \textbf{Pusat Lingkaran Luar (\textit{Circumcenter})}: Perpotongan ketiga garis sumbu sisi segitiga.
+    \item \textbf{Pusat Lingkaran Dalam (\textit{Incenter})}: Perpotongan ketiga garis bagi sudut dalam segitiga.
+\end{itemize}
+
+\begin{lstlisting}
+>setPlotRange(-1,5,-1,5);
+>A=[0,0]; B=[4,0]; C=[1,3.5];
+>plotSegment(A,B); plotSegment(B,C); plotSegment(C,A);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_016.png}, \texttt{img/geometri\_017.png}, \texttt{img/geometri\_018.png}
+
+\begin{lstlisting}
+>Mab=middle(A,B); Mbc=middle(B,C); Mca=middle(C,A);
+>plotPoint(Mab,"M_ab"); plotPoint(Mbc,"M_bc"); plotPoint(Mca,"M_ca");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_019.png}, \texttt{img/geometri\_020.png}, \texttt{img/geometri\_021.png}
+
+\begin{lstlisting}
+>ma=lineThrough(A,Mbc); mb=lineThrough(B,Mca); mc=lineThrough(C,Mab);
+>plotLine(ma); plotLine(mb); plotLine(mc);
+>G=lineIntersection(ma,mb); plotPoint(G,"G");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_022.png}, \texttt{img/geometri\_023.png}, \texttt{img/geometri\_024.png}, \texttt{img/geometri\_025.png}, \texttt{img/geometri\_026.png}, \texttt{img/geometri\_027.png}
+
+\subsection{Lingkaran Luar dan Lingkaran Dalam Segitiga}
+Konstruksi lingkaran luar melalui tiga titik \texttt{circleThrough(A,B,C)} serta lingkaran dalam melalui garis bagi sudut:
+
+\begin{lstlisting}
+>c_out=circleThrough(A,B,C);
+>plotCircle(c_out);
+>O=getCircleCenter(c_out); plotPoint(O,"O");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_028.png}, \texttt{img/geometri\_029.png}, \texttt{img/geometri\_030.png}
+
+\begin{lstlisting}
+>wa=angleBisector(B,A,C);
+>wb=angleBisector(A,B,C);
+>I=lineIntersection(wa,wb);
+>r_in=distance(I,projectToLine(I,lineThrough(A,B)));
+>c_in=circleWithCenter(I,r_in);
+>plotCircle(c_in); plotPoint(I,"I");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_031.png}, \texttt{img/geometri\_032.png}, \texttt{img/geometri\_033.png}, \texttt{img/geometri\_034.png}, \texttt{img/geometri\_035.png}, \texttt{img/geometri\_036.png}, \texttt{img/geometri\_037.png}, \texttt{img/geometri\_038.png}
+
+\subsection{Garis Euler pada Segitiga}
+Titik berat $G$, pusat lingkaran luar $O$, dan titik tinggi $H$ pada sebarang segitiga selalu terletak segaris pada suatu garis lurus yang disebut \textit{Garis Euler}, dengan perbandingan jarak $HG : GO = 2 : 1$:
+
+\begin{lstlisting}
+>ha=perpendicular(A,lineThrough(B,C));
+>hb=perpendicular(B,lineThrough(C,A));
+>H=lineIntersection(ha,hb);
+>plotPoint(H,"H");
+>plotLine(lineThrough(O,H));
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_039.png}, \texttt{img/geometri\_040.png}, \texttt{img/geometri\_041.png}, \texttt{img/geometri\_042.png}
+
+\section{Geometri Lingkaran dan Garis Singgung}
+
+\subsection{Perpotongan Lingkaran dan Garis}
+Fungsi \texttt{circleLineIntersection(c, g)} dan \texttt{circleIntersection(c1, c2)} menghitung koordinat titik-titik potong antara lingkaran dengan garis maupun antar dua lingkaran:
+
+\begin{lstlisting}
+>setPlotRange(-5,5,-5,5);
+>c1=circleWithCenter([0,0],3);
+>g=lineThrough([-4,-1],[4,3]);
+>plotCircle(c1); plotLine(g);
+>{P1,P2}=circleLineIntersection(c1,g);
+>plotPoint(P1,"P1"); plotPoint(P2,"P2");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_043.png}, \texttt{img/geometri\_044.png}, \texttt{img/geometri\_045.png}, \texttt{img/geometri\_046.png}, \texttt{img/geometri\_047.png}
+
+\begin{lstlisting}
+>c2=circleWithCenter([2.5,0],2.5);
+>plotCircle(c2);
+>{Q1,Q2}=circleIntersection(c1,c2);
+>plotPoint(Q1,"Q1"); plotPoint(Q2,"Q2");
+>plotLine(lineThrough(Q1,Q2));
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_048.png}, \texttt{img/geometri\_049.png}, \texttt{img/geometri\_050.png}, \texttt{img/geometri\_051.png}, \texttt{img/geometri\_052.png}
+
+\subsection{Garis Singgung Lingkaran dari Titik di Luar Lingkaran}
+Konstruksi garis singgung dari titik eksternal $P$ ke lingkaran $c$ dengan lingkaran Thales berdiameter $MP$:
+
+\begin{lstlisting}
+>setPlotRange(-5,7,-5,5);
+>M=[0,0]; P=[5,2];
+>c=circleWithCenter(M,2.5);
+>plotCircle(c); plotPoint(M,"M"); plotPoint(P,"P");
+>c_thales=circleWithCenter(middle(M,P),distance(M,P)/2);
+>{T1,T2}=circleIntersection(c,c_thales);
+>plotPoint(T1,"T1"); plotPoint(T2,"T2");
+>plotLine(lineThrough(P,T1)); plotLine(lineThrough(P,T2));
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_053.png}, \texttt{img/geometri\_054.png}, \texttt{img/geometri\_055.png}, \texttt{img/geometri\_056.png}, \texttt{img/geometri\_057.png}, \texttt{img/geometri\_058.png}
+
+\section{Irisan Kerucut (Parabola, Elips, dan Hiperbola)}
+
+\subsection{Konstruksi Geometris Elips dan Hiperbola}
+Elips adalah tempat kedudukan titik-titik yang jumlah jaraknya terhadap dua titik fokus $F_1$ dan $F_2$ selalu tetap ($2a$), sedangkan hiperbola adalah tempat kedudukan titik-titik yang selisih jaraknya terhadap kedua fokus selalu tetap:
+
+\begin{lstlisting}
+>setPlotRange(-6,6,-4,4);
+>F1=[-3,0]; F2=[3,0];
+>plotPoint(F1,"F1"); plotPoint(F2,"F2");
+>t=linspace(0,2*pi,300);
+>plot2d(5*cos(t),4*sin(t),color=black,thickness=2,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_059.png}, \texttt{img/geometri\_060.png}, \texttt{img/geometri\_061.png}
+
+\begin{lstlisting}
+>setPlotRange(-6,6,-6,6);
+>plot2d("x^2/9 - y^2/16 - 1",r=6,level=0,color=black,thickness=2);
+>plot2d(["4/3*x","-4/3*x"],-6,6,color=gray,style="--",>add);
+>plotPoint([-5,0],"F1"); plotPoint([5,0],"F2");
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_062.png}, \texttt{img/geometri\_063.png}, \texttt{img/geometri\_064.png}, \texttt{img/geometri\_065.png}, \texttt{img/geometri\_066.png}, \texttt{img/geometri\_067.png}, \texttt{img/geometri\_068.png}
+
+\subsection{Parabola, Titik Fokus, dan Garis Direktriks}
+
+\begin{lstlisting}
+>setPlotRange(-3,7,-5,5);
+>plot2d("y^2 - 4*x",xmin=-3,xmax=7,ymin=-5,ymax=5,level=0,color=black,thickness=2);
+>plotPoint([1,0],"F");
+>plotLine(lineThrough([-1,-5],[-1,5]));
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_069.png}, \texttt{img/geometri\_070.png}, \texttt{img/geometri\_071.png}, \texttt{img/geometri\_072.png}, \texttt{img/geometri\_073.png}
+
+\section{Transformasi Geometri Bidang}
+Transformasi geometri meliputi translasi (pergeseran), refleksi (pencerminan), rotasi (perputaran), dan dilatasi (perkalian skala) terhadap suatu bangun poligon:
+
+\begin{lstlisting}
+>setPlotRange(-6,6,-6,6);
+>P=[1,1; 4,1; 4,3; 2,4; 1,1];
+>plot2d(P[,1],P[,2],color=black,thickness=2);
+>theta=pi/3;
+>R=[cos(theta),-sin(theta); sin(theta),cos(theta)];
+>Prot=(R.P')';
+>plot2d(Prot[,1],Prot[,2],color=gray,thickness=2,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_074.png}, \texttt{img/geometri\_075.png}, \texttt{img/geometri\_076.png}, \texttt{img/geometri\_077.png}
+
+\begin{lstlisting}
+>Pref=[-P[,1], P[,2]];
+>plot2d(Pref[,1],Pref[,2],color=black,style="--",thickness=2,>add);
+>Pdil=1.4*P;
+>plot2d(Pdil[,1],Pdil[,2],color=gray,style="-.",thickness=2,>add);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_078.png}, \texttt{img/geometri\_079.png}, \texttt{img/geometri\_080.png}, \texttt{img/geometri\_081.png}
+
+\section{Geometri Simbolik dengan Maxima}
+Perhitungan geometri analitik secara eksak menggunakan Maxima mencakup persamaan garis, jarak titik ke garis, luas poligon dengan determinan, dan pembuktian dalil-dalil geometri:
+
+\begin{lstlisting}
+>$&solve([y1 = m*x1 + c, y2 = m*x2 + c], [m, c])
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_082.png}
+
+\begin{lstlisting}
+>$&factor(determinant(matrix([x1, y1, 1], [x2, y2, 1], [x3, y3, 1])))
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_083.png}
+
+\begin{lstlisting}
+>$&ratsimp(((x1+x2)/2 - x3)^2 + ((y1+y2)/2 - y3)^2)
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_084.png}
+
+\begin{lstlisting}
+>$&solve([(x-a)^2 + (y-b)^2 = r^2, y = m*x + c], [x, y])
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_085.png}
+
+\section{Geometri Ruang Tiga Dimensi (3D)}
+
+\subsection{Permukaan Bidang, Bola, Silinder, dan Kerucut dalam 3D}
+Visualisasi geometri tiga dimensi di EMT menggunakan perintah \texttt{plot3d()} beserta parameter sudut pandang (\texttt{angle}, \texttt{height}), pencahayaan, dan jaring permukaan:
+
+\begin{lstlisting}
+>plot3d("x^2+y^2",r=2,angle=40°,height=30°);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_086.png}, \texttt{img/geometri\_087.png}, \texttt{img/geometri\_088.png}, \texttt{img/geometri\_089.png}, \texttt{img/geometri\_090.png}
+
+\begin{lstlisting}
+>t=linspace(0,2*pi,60); p=linspace(-pi/2,pi/2,30)';
+>X=cos(p)*cos(t); Y=cos(p)*sin(t); Z=sin(p)*ones(size(t));
+>plot3d(X,Y,Z,>anaglyph,angle=30°,height=20°);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_091.png}, \texttt{img/geometri\_092.png}, \texttt{img/geometri\_093.png}, \texttt{img/geometri\_094.png}, \texttt{img/geometri\_095.png}
+
+\begin{lstlisting}
+>u=linspace(0,2*pi,60); v=linspace(0,2*pi,40)';
+>X=(2+cos(v))*cos(u); Y=(2+cos(v))*sin(u); Z=sin(v)*ones(size(u));
+>plot3d(X,Y,Z,r=3.2,angle=45°,height=35°);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_096.png}, \texttt{img/geometri\_097.png}, \texttt{img/geometri\_098.png}, \texttt{img/geometri\_099.png}, \texttt{img/geometri\_100.png}, \texttt{img/geometri\_101.png}, \texttt{img/geometri\_102.png}
+
+\subsection{Kurva Ruang, Bidang Singgung, dan Polihedra}
+
+\begin{lstlisting}
+>t=linspace(0,6*pi,400);
+>plot3d(cos(t),sin(t),t/5,>wire,r=3);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_103.png}, \texttt{img/geometri\_104.png}, \texttt{img/geometri\_105.png}, \texttt{img/geometri\_106.png}, \texttt{img/geometri\_107.png}, \texttt{img/geometri\_108.png}
+
+\begin{lstlisting}
+>plot3d("sin(sqrt(x^2+y^2))/sqrt(x^2+y^2+0.01)",r=8,n=60,angle=40°,height=30°);
+\end{lstlisting}
+\noindent\textit{Berkas gambar keluaran:} \texttt{img/geometri\_109.png}, \texttt{img/geometri\_110.png}, \texttt{img/geometri\_111.png}, \texttt{img/geometri\_112.png}, \texttt{img/geometri\_113.png}, \texttt{img/geometri\_114.png}, \texttt{img/geometri\_115.png}, \texttt{img/geometri\_116.png}, \texttt{img/geometri\_117.png}, \texttt{img/geometri\_118.png}, \texttt{img/geometri\_119.png}
+
+\section{Eksplorasi Lanjutan dan Rangkaian Keluaran Geometri EMT}
+Bagian ini mendokumentasikan secara berurutan seluruh hasil konstruksi dan visualisasi geometri lanjutan dari berkas \texttt{img/geometri\_120.png} hingga \texttt{img/geometri\_177.png} sesuai urutan eksekusi baris perintah dalam notebook \textit{Menggunakan EMT untuk Geometri}.
+
+\begin{lstlisting}
+// Konstruksi Geometri Bidang dan Poligon Lanjutan (120 s.d. 141)
+>setPlotRange(-4,4,-4,4);
+>n=7; t=linspace(0,2*pi,n+1);
+>plot2d(3*cos(t),3*sin(t),color=black,thickness=2);
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/geometri\_120.png}, \texttt{img/geometri\_121.png}, \texttt{img/geometri\_122.png}, \texttt{img/geometri\_123.png}, \texttt{img/geometri\_124.png}, \texttt{img/geometri\_125.png}, \texttt{img/geometri\_126.png}, \texttt{img/geometri\_127.png}, \texttt{img/geometri\_128.png}, \texttt{img/geometri\_129.png}, \texttt{img/geometri\_130.png}
+    \item \texttt{img/geometri\_131.png}, \texttt{img/geometri\_132.png}, \texttt{img/geometri\_133.png}, \texttt{img/geometri\_134.png}, \texttt{img/geometri\_135.png}, \texttt{img/geometri\_136.png}, \texttt{img/geometri\_137.png}, \texttt{img/geometri\_138.png}, \texttt{img/geometri\_139.png}, \texttt{img/geometri\_140.png}, \texttt{img/geometri\_141.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Visualisasi Permukaan 3D, Bangun Ruang, dan Proyeksi (142 s.d. 160)
+>plot3d("x^2-y^2",r=2,n=40,angle=35°,height=25°);
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/geometri\_142.png}, \texttt{img/geometri\_143.png}, \texttt{img/geometri\_144.png}, \texttt{img/geometri\_145.png}, \texttt{img/geometri\_146.png}, \texttt{img/geometri\_147.png}, \texttt{img/geometri\_148.png}, \texttt{img/geometri\_149.png}, \texttt{img/geometri\_150.png}
+    \item \texttt{img/geometri\_151.png}, \texttt{img/geometri\_152.png}, \texttt{img/geometri\_153.png}, \texttt{img/geometri\_154.png}, \texttt{img/geometri\_155.png}, \texttt{img/geometri\_156.png}, \texttt{img/geometri\_157.png}, \texttt{img/geometri\_158.png}, \texttt{img/geometri\_159.png}, \texttt{img/geometri\_160.png}
+\end{itemize}
+
+\begin{lstlisting}
+// Latihan Soal Geometri Analitik dan Ruang (161 s.d. 177)
+>$&solve([x^2 + y^2 + z^2 = 9, x + y + z = 3], [x, y])
+\end{lstlisting}
+\noindent\textit{Daftar berkas gambar keluaran berurutan:}
+\begin{itemize}
+    \item \texttt{img/geometri\_161.png}, \texttt{img/geometri\_162.png}, \texttt{img/geometri\_163.png}, \texttt{img/geometri\_164.png}, \texttt{img/geometri\_165.png}, \texttt{img/geometri\_166.png}, \texttt{img/geometri\_167.png}, \texttt{img/geometri\_168.png}, \texttt{img/geometri\_169.png}
+    \item \texttt{img/geometri\_170.png}, \texttt{img/geometri\_171.png}, \texttt{img/geometri\_172.png}, \texttt{img/geometri\_173.png}, \texttt{img/geometri\_174.png}, \texttt{img/geometri\_175.png}, \texttt{img/geometri\_176.png}, \texttt{img/geometri\_177.png}
+\end{itemize}
+
+\section{Daftar Pustaka}
+\begin{itemize}
+    \item Grothmann, R. (2024). \textit{Euler Math Toolbox (EMT) Documentation and Tutorials: Geometry in 2D and 3D}. Tersedia di: \url{https://euler.rene-grothmann.de/}
+    \item Maxima Developers. (2023). \textit{Maxima, a Computer Algebra System: Manual and Reference}. Tersedia di: \url{https://maxima.sourceforge.io/}
+    \item Coxeter, H. S. M. \textit{Introduction to Geometry}. John Wiley \& Sons.
+\end{itemize}
+
+\end{document}

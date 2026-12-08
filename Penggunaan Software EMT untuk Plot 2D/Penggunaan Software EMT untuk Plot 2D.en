@@ -1,0 +1,1683 @@
+﻿% * Menggambar Grafik 2D dengan EMT
+% 
+% Notebook ini menjelaskan tentang cara menggambar berbagai kurva dan
+% grafik 2D dengan software EMT. EMT menyediakan fungsi plot2d() untuk
+% menggambar berbagai kurva dan grafik dua dimensi (2D).
+%% ** Plot Dasar
+% 
+% Terdapat fungsi plot yang sangat mendasar. Terdapat koordinat layar,
+% yang selalu berkisar dari 0 hingga 1024 di setiap sumbu, tidak peduli
+% apakah layarnya persegi atau tidak. Dan juga terdapat koordinat plot,
+% yang dapat diatur dengan setplot(). Pemetaan di antara koordinat
+% tersebut bergantung pada jendela plot saat ini. Misalnya,
+% shrinkwindow() bawaan menyisakan ruang untuk label sumbu dan judul
+% plot.
+% 
+% Dalam contoh ini, kita hanya menggambar beberapa garis acak dengan
+% berbagai warna. Untuk detail tentang fungsi-fungsi ini, pelajari
+% fungsi inti dari EMT.
+>clg; // bersihkan layar
+>window(0,0,1024,1024); // gunakan seluruh jendela
+>setplot(0,1,0,1); // atur koordinat plot
+>hold on; // mulai mode timpa (overwrite)
+>n=100; X=random(n,2); Y=random(n,2);  // dapatkan titik acak
+>colors=rgb(random(n),random(n),random(n)); // dapatkan warna acak
+>loop 1 to n; color(colors[#]); plot(X[#],Y[#]); end; // plot
+>hold off; // akhiri mode timpa
+>insimg; // sisipkan ke notebook
+ %image% Penggunaan Software EMT untuk Plot 2D-001.png
+>reset;
+% Adalah perlu untuk menahan (hold) grafik, karena perintah plot() akan
+% membersihkan jendela plot.
+% 
+% Untuk menghapus semua yang telah kita lakukan, kita menggunakan
+% reset().
+% 
+% Untuk menampilkan gambar hasil plot di layar notebook, perintah
+% plot2d() dapat diakhiri dengan titik dua (:). Cara lain adalah
+% perintah plot2d() diakhiri dengan titik koma (;), kemudian menggunakan
+% perintah insimg() untuk menampilkan gambar hasil plot.
+% 
+% Sebagai contoh lain, kita menggambar plot sebagai sisipan (inset) di
+% dalam plot lain. Hal ini dilakukan dengan mendefinisikan jendela plot
+% yang lebih kecil. Perhatikan bahwa jendela ini tidak menyediakan ruang
+% untuk label sumbu di luar jendela plot. Kita harus menambahkan
+% beberapa margin untuk ini sesuai kebutuhan. Perhatikan bahwa kita
+% menyimpan dan memulihkan jendela penuh, dan menahan plot saat ini saat
+% kita memplot sisipan tersebut.
+>plot2d("x^3-x");
+>xw=200; yw=100; ww=300; hw=300;
+>ow=window();
+>window(xw,yw,xw+ww,yw+hw);
+>hold on;
+>barclear(xw-50,yw-10,ww+60,ww+60);
+>plot2d("x^4-x",grid=6):
+ %image% Penggunaan Software EMT untuk Plot 2D-002.png
+>hold off;
+>window(ow);
+% Plot dengan beberapa gambar (figure) dicapai dengan cara yang sama.
+% Terdapat fungsi utilitas figure() untuk ini.
+% 
+% ** Aspek Plot
+% 
+% Plot bawaan menggunakan jendela plot persegi. Anda dapat mengubahnya
+% dengan fungsi aspect(). Jangan lupa untuk mereset aspek ini nanti.
+% Anda juga dapat mengubah bawaan ini di menu dengan "Set Aspect" ke
+% rasio aspek tertentu atau ke ukuran jendela grafik saat ini.
+% 
+% Tetapi Anda juga dapat mengubahnya untuk satu plot saja. Untuk ini,
+% ukuran area plot saat ini diubah, dan jendela diatur sedemikian rupa
+% sehingga label memiliki ruang yang cukup.
+>aspect(2); // rasio panjang dan lebar 2:1
+>plot2d(["sin(x)","cos(x)"],0,2pi):
+ %image% Penggunaan Software EMT untuk Plot 2D-003.png
+>aspect();
+>reset;
+% Fungsi reset() memulihkan bawaan plot termasuk rasio aspek.
+%% * Plot 2D di Euler
+% 
+% EMT Math Toolbox memiliki plot dalam 2D, baik untuk data maupun
+% fungsi. EMT menggunakan fungsi plot2d. Fungsi ini dapat memplot fungsi
+% dan data.
+% 
+% Dimungkinkan untuk melakukan plot di Maxima menggunakan Gnuplot atau
+% di Python menggunakan Math Plot Lib.
+% 
+% Euler dapat menggambar plot 2D dari
+% 
+% - ekspresi
+%% - fungsi, variabel, atau kurva berparameter,
+%% - vektor nilai x-y,
+%% - sekumpulan titik di bidang,
+%% - kurva implisit dengan level atau wilayah level.
+%% - Fungsi kompleks
+% 
+% Gaya plot mencakup berbagai gaya untuk garis dan titik, plot batang,
+% dan plot berbayang.
+%% * Plot Ekspresi atau Variabel
+% 
+% Sebuah ekspresi tunggal dalam "x" (misalnya "4*x^2") atau nama sebuah
+% fungsi (misalnya "f") menghasilkan grafik dari fungsi tersebut.
+% 
+% Berikut adalah contoh paling dasar, yang menggunakan rentang bawaan
+% dan mengatur rentang y yang tepat agar sesuai dengan plot fungsi.
+% 
+% Catatan: Jika Anda mengakhiri baris perintah dengan titik dua ":",
+% plot akan disisipkan ke dalam jendela teks. Jika tidak, tekan TAB
+% untuk melihat plot jika jendela plot tertutup.
+>plot2d("x^2"):
+ %image% Penggunaan Software EMT untuk Plot 2D-004.png
+>aspect(1.5); plot2d("x^3-x"):
+ %image% Penggunaan Software EMT untuk Plot 2D-005.png
+>a:=5.6; plot2d("exp(-a*x^2)/a"); insimg(30); // menampilkan gambar hasil plot setinggi 25 baris
+ %image% Penggunaan Software EMT untuk Plot 2D-006.png
+% Dari beberapa contoh sebelumnya Anda dapat melihat bahwa aslinya
+% gambar plot menggunakan sumbu X dengan rentang nilai dari -2 sampai
+% dengan 2. Untuk mengubah rentang nilai X dan Y, Anda dapat menambahkan
+% nilai-nilai batas X (dan Y) di belakang ekspresi yang digambar.
+% 
+% Rentang plot diatur dengan parameter yang ditetapkan berikut ini
+% 
+% - a,b: rentang x (bawaan -2,2)
+%% - c,d: rentang y (bawaan: skala dengan nilai)
+%% - r: sebagai alternatif, radius di sekitar pusat plot
+%% - cx,cy: koordinat pusat plot (bawaan 0,0)
+>plot2d("x^3-x",-1,2):
+ %image% Penggunaan Software EMT untuk Plot 2D-007.png
+>plot2d("sin(x)",-2*pi,2*pi): // plot sin(x) pada interval [-2pi, 2pi]
+ %image% Penggunaan Software EMT untuk Plot 2D-008.png
+>plot2d("cos(x)","sin(3*x)",xmin=0,xmax=2pi):
+ %image% Penggunaan Software EMT untuk Plot 2D-009.png
+% Alternatif untuk titik dua adalah perintah insimg(lines), yang
+% menyisipkan plot dengan menempati sejumlah baris teks yang ditentukan.
+% 
+% Dalam opsi, plot dapat diatur untuk muncul
+% 
+% - dalam jendela terpisah yang dapat diubah ukurannya,
+%% - dalam jendela notebook.
+% 
+% Lebih banyak gaya dapat dicapai dengan perintah plot tertentu.
+% 
+% Bagaimanapun, tekan tombol tabulator untuk melihat plot, jika
+% tersembunyi.
+% 
+% Untuk membagi jendela menjadi beberapa plot, gunakan perintah
+% figure(). Dalam contoh ini, kita memplot x^1 hingga x^4 ke dalam 4
+% bagian jendela. figure(0) mereset jendela bawaan.
+>reset;
+> ...
+>figure(2,2); ...
+>for n=1 to 4; figure(n); plot2d("x^"+n); end; ...
+>figure(0):
+ %image% Penggunaan Software EMT untuk Plot 2D-010.png
+% Dalam plot2d(), terdapat gaya alternatif yang tersedia dengan grid=x.
+% Untuk gambaran umum, kita menampilkan berbagai gaya kisi dalam satu
+% gambar (lihat di bawah untuk perintah figure()). Gaya grid=0 tidak
+% disertakan. Ini tidak menampilkan kisi dan bingkai sama sekali.
+>figure(3,3); ...
+>for k=1:9; figure(k); plot2d("x^3-x",-2,1,grid=k); end; ...
+>figure(0):
+ %image% Penggunaan Software EMT untuk Plot 2D-011.png
+% Jika argumen pada plot2d() adalah ekspresi yang diikuti oleh empat
+% angka, angka-angka ini adalah rentang x dan y untuk plot.
+% 
+% Secara alternatif, a, b, c, d dapat ditentukan sebagai parameter yang
+% ditetapkan seperti a=... dll.
+% 
+% Dalam contoh berikut, kita mengubah gaya kisi, menambahkan label, dan
+% menggunakan label vertikal untuk sumbu y.
+>aspect(1.5); plot2d("sin(x)",0,2pi,-1.2,1.2,grid=3,xl="x",yl="sin(x)"):
+ %image% Penggunaan Software EMT untuk Plot 2D-012.png
+>plot2d("sin(x)+cos(2*x)",0,4pi):
+ %image% Penggunaan Software EMT untuk Plot 2D-013.png
+% Gambar yang dihasilkan dengan menyisipkan plot ke dalam jendela teks
+% disimpan di direktori yang sama dengan notebook, secara bawaan di
+% subdirektori bernama "images". Gambar-gambar ini juga digunakan oleh
+% ekspor HTML.
+% 
+% Anda dapat dengan mudah menandai gambar apa pun dan menyalinnya ke
+% papan klip dengan Ctrl-C. Tentu saja, Anda juga dapat mengekspor
+% grafik saat ini dengan fungsi-fungsi di menu File.
+% 
+% Fungsi atau ekspresi dalam plot2d dievaluasi secara adaptif. Untuk
+% kecepatan lebih, matikan plot adaptif dengan <adaptive dan tentukan
+% jumlah sub-interval dengan n=... Hal ini seharusnya hanya diperlukan
+% dalam kasus yang jarang terjadi.
+>plot2d("sign(x)*exp(-x^2)",-1,1,<adaptive,n=10000):
+ %image% Penggunaan Software EMT untuk Plot 2D-014.png
+>plot2d("x^x",r=1.2,cx=1,cy=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-015.png
+% Perhatikan bahwa x^x tidak terdefinisi untuk x<=0. Fungsi plot2d
+% menangkap kesalahan ini, dan mulai memplot segera setelah fungsi
+% terdefinisi. Ini berlaku untuk semua fungsi yang mengembalikan NAN di
+% luar rentang definisinya.
+>plot2d("log(x)",-0.1,2):
+ %image% Penggunaan Software EMT untuk Plot 2D-016.png
+% Parameter square=true (atau >square) memilih rentang y secara otomatis
+% sehingga hasilnya adalah jendela plot persegi. Perhatikan bahwa secara
+% bawaan, Euler menggunakan ruang persegi di dalam jendela plot.
+>plot2d("x^3-x",>square):
+ %image% Penggunaan Software EMT untuk Plot 2D-017.png
+>plot2d(''integrate("sin(x)*exp(-x^2)",0,x)'',0,2): // plot integral
+ %image% Penggunaan Software EMT untuk Plot 2D-018.png
+% Jika Anda memerlukan lebih banyak ruang untuk label y, panggil
+% shrinkwindow() dengan parameter yang lebih kecil, atau tetapkan nilai
+% positif untuk "smaller" di plot2d().
+>plot2d("gamma(x)",1,10,yl="y-values",smaller=6,<vertical):
+ %image% Penggunaan Software EMT untuk Plot 2D-019.png
+% Ekspresi simbolik juga dapat digunakan, karena ekspresi tersebut
+% disimpan sebagai ekspresi string sederhana.
+>x=linspace(0,2pi,1000); plot2d(sin(5x),cos(7x)):
+ %image% Penggunaan Software EMT untuk Plot 2D-020.png
+>a:=5.6; expr &= exp(-a*x^2)/a; // definisikan ekspresi
+>plot2d(expr,-2,2): // plot dari -2 ke 2
+ %image% Penggunaan Software EMT untuk Plot 2D-021.png
+>plot2d(expr,r=1,thickness=2): // plot dalam persegi di sekitar (0,0)
+ %image% Penggunaan Software EMT untuk Plot 2D-022.png
+>plot2d(&diff(expr,x),>add,style="--",color=red): // tambahkan plot lain
+ %image% Penggunaan Software EMT untuk Plot 2D-023.png
+>plot2d(&diff(expr,x,2),a=-2,b=2,c=-2,d=1): // plot dalam persegi panjang
+ %image% Penggunaan Software EMT untuk Plot 2D-024.png
+>plot2d(&diff(expr,x),a=-2,b=2,>square): // pertahankan plot persegi
+ %image% Penggunaan Software EMT untuk Plot 2D-025.png
+>plot2d("x^2",0,1,steps=1,color=red,n=10):
+ %image% Penggunaan Software EMT untuk Plot 2D-026.png
+>plot2d("x^2",>add,steps=2,color=blue,n=10):
+ %image% Penggunaan Software EMT untuk Plot 2D-027.png
+% * Fungsi dalam satu Parameter
+% 
+% Fungsi plot terpenting untuk plot planar adalah plot2d(). Fungsi ini
+% diimplementasikan dalam bahasa Euler di berkas "plot.e", yang dimuat
+% saat awal program.
+% 
+% Berikut adalah beberapa contoh menggunakan fungsi. Seperti biasa di
+% EMT, fungsi yang bekerja untuk fungsi atau ekspresi lain, Anda dapat
+% meneruskan parameter tambahan (selain x) yang bukan variabel global ke
+% fungsi tersebut dengan parameter titik koma atau dengan koleksi
+% panggilan (call collection).
+>function f(x,a) := x^2/a+a*x^2-x; // definisikan fungsi
+>a=0.3; plot2d("f",0,1;a): // plot dengan a=0.3
+ %image% Penggunaan Software EMT untuk Plot 2D-028.png
+>plot2d("f",0,1;0.4): // plot dengan a=0.4
+ %image% Penggunaan Software EMT untuk Plot 2D-029.png
+>plot2d({{"f",0.2}},0,1): // plot dengan a=0.2
+ %image% Penggunaan Software EMT untuk Plot 2D-030.png
+>plot2d({{"f(x,b)",b=0.1}},0,1): // plot dengan 0.1
+ %image% Penggunaan Software EMT untuk Plot 2D-031.png
+>function f(x) := x^3-x; ...
+>plot2d("f",r=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-032.png
+% Berikut adalah ringkasan fungsi yang diterima
+% 
+% - ekspresi atau ekspresi simbolik dalam x
+%% - fungsi atau fungsi simbolik berdasarkan nama seperti "f"
+%% - fungsi simbolik hanya dengan nama f
+% 
+% Fungsi plot2d() juga menerima fungsi simbolik. Untuk fungsi simbolik,
+% namanya saja sudah berfungsi.
+>function f(x) &= diff(x^x,x)
+
+                            x
+                           x  (log(x) + 1)
+
+>plot2d(f,0,2):
+ %image% Penggunaan Software EMT untuk Plot 2D-033.png
+% Tentu saja, untuk ekspresi atau ekspresi simbolik, nama variabelnya
+% sudah cukup untuk memplotnya.
+>expr &= sin(x)*exp(-x)
+
+                              - x
+                             E    sin(x)
+
+>plot2d(expr,0,3pi):
+ %image% Penggunaan Software EMT untuk Plot 2D-034.png
+>function f(x) &= x^x;
+>plot2d(f,r=1,cx=1,cy=1,color=blue,thickness=2);
+>plot2d(&diff(f(x),x),>add,color=red,style="-.-"):
+ %image% Penggunaan Software EMT untuk Plot 2D-035.png
+% 
+% Untuk gaya garis terdapat berbagai opsi.
+% 
+% - style="...". Pilih dari "-", "--", "-.", ".", ".-.", "-.-".
+%% - color: Lihat di bawah untuk warna.
+%% - thickness: Bawaannya adalah 1.
+% 
+% Warna dapat dipilih sebagai salah satu warna bawaan, atau sebagai
+% warna RGB.
+% 
+% - 0..15: indeks warna bawaan.
+%% - konstanta warna: white, black, red, green, blue, cyan, olive,
+% lightgray, gray, darkgray, orange, lightgreen, turquoise, lightblue,
+% lightorange, yellow
+%% - rgb(red,green,blue): parameternya adalah bilangan riil dalam [0,1].
+>plot2d("exp(-x^2)",r=2,color=red,thickness=3,style="--"):
+ %image% Penggunaan Software EMT untuk Plot 2D-036.png
+% Berikut adalah tampilan warna bawaan dari EMT.
+>aspect(2); columnsplot(ones(1,16),lab=0:15,grid=0,color=0:15):
+ %image% Penggunaan Software EMT untuk Plot 2D-037.png
+% Tetapi Anda dapat menggunakan warna apa pun.
+>columnsplot(ones(1,16),grid=0,color=rgb(0,0,linspace(0,1,15))):
+ %image% Penggunaan Software EMT untuk Plot 2D-038.png
+% * Menggambar Beberapa Kurva pada bidang koordinat yang sama
+% 
+% Memplot lebih dari satu fungsi (beberapa fungsi) ke dalam satu jendela
+% dapat dilakukan dengan cara yang berbeda. Salah satu metodenya adalah
+% menggunakan >add untuk beberapa panggilan ke plot2d secara
+% keseluruhan, namun pada panggilan pertama tidak menggunakannya. Kita
+% telah menggunakan fitur ini pada contoh di atas.
+>aspect(); plot2d("cos(x)",r=2,grid=6); plot2d("x",style=".",>add):
+ %image% Penggunaan Software EMT untuk Plot 2D-039.png
+>aspect(1.5); plot2d("sin(x)",0,2pi); plot2d("cos(x)",color=blue,style="--",>add):
+ %image% Penggunaan Software EMT untuk Plot 2D-040.png
+% Salah satu kegunaan >add adalah untuk menambahkan titik pada kurva.
+>plot2d("sin(x)",0,pi); plot2d(2,sin(2),>points,>add):
+ %image% Penggunaan Software EMT untuk Plot 2D-041.png
+% Kita menambahkan titik potong dengan label (di posisi "cl" untuk
+% tengah kiri), dan menyisipkan hasilnya ke dalam notebook. Kita juga
+% menambahkan judul pada plot.
+>plot2d(["cos(x)","x"],r=1.1,cx=0.5,cy=0.5, ...
+>  color=[black,blue],style=["-","."], ...
+>  grid=1);
+>x0=solve("cos(x)-x",1);  ...
+>  plot2d(x0,x0,>points,>add,title="Intersection Demo");  ...
+>  label("cos(x) = x",x0,x0,pos="cl",offset=20):
+ %image% Penggunaan Software EMT untuk Plot 2D-042.png
+% Dalam demo berikut, kita memplot fungsi sinc(x)=sin(x)/x dan ekspansi
+% Taylor ke-8 dan ke-16 nya. Kita menghitung ekspansi ini menggunakan
+% Maxima melalui ekspresi simbolik.
+%% Plot ini dilakukan dalam perintah multi-baris berikut dengan tiga
+% panggilan ke plot2d(). Panggilan kedua dan ketiga memiliki bendera
+% >add yang diatur, yang membuat plot menggunakan rentang sebelumnya.
+% 
+% Kita menambahkan kotak label yang menjelaskan fungsi-fungsi tersebut.
+>$taylor(sin(x)/x,x,0,4)
+ %image% Penggunaan Software EMT untuk Plot 2D-043.png
+% // latex: \frac{x^4}{120}-\frac{x^2}{6}+1
+>plot2d("sinc(x)",0,4pi,color=green,thickness=2); ...
+>  plot2d(&taylor(sin(x)/x,x,0,8),>add,color=blue,style="--"); ...
+>  plot2d(&taylor(sin(x)/x,x,0,16),>add,color=red,style="-.-"); ...
+>  labelbox(["sinc","T8","T16"],styles=["-","--","-.-"], ...
+>    colors=[black,blue,red]):
+ %image% Penggunaan Software EMT untuk Plot 2D-044.png
+% Pada contoh berikut, kita membuat Polinomial Bernstein.
+% 
+% latex: B_i(x) = \binom{n}{i} x^i (1-x)^{n-i}
+% %image% Penggunaan Software EMT untuk Plot 2D-045.png
+% // latex: B_i(x) = \binom{n}{i} x^i (1-x)^{n-i}
+>plot2d("(1-x)^10",0,1); // plot fungsi pertama
+>for i=1 to 10; plot2d("bin(10,i)*x^i*(1-x)^(10-i)",>add); end;
+>insimg;
+ %image% Penggunaan Software EMT untuk Plot 2D-046.png
+% Metode kedua adalah menggunakan sepasang matriks nilai-x dan matriks
+% nilai-y dengan ukuran yang sama.
+% 
+% Kita menghasilkan matriks nilai dengan satu Polinomial Bernstein di
+% setiap baris. Untuk ini, kita cukup menggunakan vektor kolom i.
+% Silakan lihat pengantar tentang bahasa matriks untuk mempelajari
+% detail lebih lanjut.
+>x=linspace(0,1,500);
+>n=10; k=(0:n)'; // n adalah vektor baris, k adalah vektor kolom
+>y=bin(n,k)*x^k*(1-x)^(n-k); // maka y adalah matriks
+>plot2d(x,y):
+ %image% Penggunaan Software EMT untuk Plot 2D-047.png
+% Perhatikan bahwa parameter warna dapat berupa vektor. Maka setiap
+% warna digunakan untuk setiap baris matriks.
+>x=linspace(0,1,200); y=x^(1:10)'; plot2d(x,y,color=1:10):
+ %image% Penggunaan Software EMT untuk Plot 2D-048.png
+% Metode lain adalah menggunakan vektor ekspresi (string). Anda kemudian
+% dapat menggunakan larik warna, larik gaya, dan larik ketebalan dengan
+% panjang yang sama.
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=4:5): 
+ %image% Penggunaan Software EMT untuk Plot 2D-049.png
+>plot2d(["sin(x)","cos(x)"],0,2pi): // plot vektor ekspresi
+ %image% Penggunaan Software EMT untuk Plot 2D-050.png
+% Kita bisa mendapatkan vektor semacam itu dari Maxima menggunakan
+% makelist() dan mxm2str().
+>v &= makelist(binomial(10,i)*x^i*(1-x)^(10-i),i,0,10) // buat daftar
+
+               10            9              8  2             7  3
+       [(1 - x)  , 10 (1 - x)  x, 45 (1 - x)  x , 120 (1 - x)  x , 
+           6  4             5  5             4  6             3  7
+210 (1 - x)  x , 252 (1 - x)  x , 210 (1 - x)  x , 120 (1 - x)  x , 
+          2  8              9   10
+45 (1 - x)  x , 10 (1 - x) x , x  ]
+
+>mxm2str(v) // dapatkan vektor string dari vektor simbolik
+(1-x)^10
+10*(1-x)^9*x
+45*(1-x)^8*x^2
+120*(1-x)^7*x^3
+210*(1-x)^6*x^4
+252*(1-x)^5*x^5
+210*(1-x)^4*x^6
+120*(1-x)^3*x^7
+45*(1-x)^2*x^8
+10*(1-x)*x^9
+x^10
+>plot2d(mxm2str(v),0,1): // plot fungsi
+ %image% Penggunaan Software EMT untuk Plot 2D-051.png
+% Alternatif lainnya adalah menggunakan bahasa matriks dari Euler.
+% 
+% Jika sebuah ekspresi menghasilkan matriks fungsi, dengan satu fungsi
+% di setiap baris, semua fungsi ini akan diplot ke dalam satu plot.
+% 
+% Untuk ini, gunakan vektor parameter dalam bentuk vektor kolom. Jika
+% larik warna ditambahkan itu akan digunakan untuk setiap baris plot.
+>n=(1:10)'; plot2d("x^n",0,1,color=1:10):
+ %image% Penggunaan Software EMT untuk Plot 2D-052.png
+% Ekspresi dan fungsi satu baris dapat melihat variabel global.
+% 
+% Jika Anda tidak dapat menggunakan variabel global, Anda perlu
+% menggunakan fungsi dengan parameter ekstra, dan meneruskan parameter
+% ini sebagai parameter titik koma.
+% 
+% Berhati-hatilah, untuk meletakkan semua parameter yang ditetapkan ke
+% akhir perintah plot2d. Dalam contoh ini kita meneruskan a=5 ke fungsi
+% f, yang kita plot dari -10 ke 10.
+>function f(x,a) := 1/a*exp(-x^2/a); ...
+>plot2d("f",-10,10;5,thickness=2,title="a=5"):
+ %image% Penggunaan Software EMT untuk Plot 2D-053.png
+% Secara alternatif, gunakan koleksi dengan nama fungsi dan semua
+% parameter ekstra. Daftar khusus ini disebut koleksi panggilan (call
+% collections), dan itu adalah cara yang disukai untuk meneruskan
+% argumen ke suatu fungsi yang dengan sendirinya diteruskan sebagai
+% argumen ke fungsi lain.
+% 
+% Pada contoh berikut, kita menggunakan perulangan untuk memplot
+% beberapa fungsi (lihat tutorial tentang pemrograman untuk perulangan
+% (loops)).
+>plot2d({{"f",1}},-10,10); ...
+>for a=2:10; plot2d({{"f",a}},>add); end:
+ %image% Penggunaan Software EMT untuk Plot 2D-054.png
+% Kita dapat mencapai hasil yang sama dengan cara berikut menggunakan
+% bahasa matriks dari EMT. Setiap baris dari matriks f(x,a) adalah satu
+% fungsi. Selain itu, kita dapat mengatur warna untuk setiap baris
+% matriks. Klik dua kali pada fungsi getspectral() untuk penjelasannya.
+>x=-10:0.01:10; a=(1:10)'; plot2d(x,f(x,a),color=getspectral(a/10)):
+ %image% Penggunaan Software EMT untuk Plot 2D-055.png
+% ** Label Teks
+% 
+% Dekorasi sederhana bisa berupa
+% 
+% - judul dengan title="..."
+%% - label x dan y dengan xl="...", yl="..."
+%% - label teks lain dengan label("...",x,y)
+% 
+% Perintah label akan memplot ke plot saat ini pada koordinat plot
+% (x,y). Ini dapat mengambil argumen posisional.
+>plot2d("x^3-x",-1,2,title="y=x^3-x",yl="y",xl="x"):
+ %image% Penggunaan Software EMT untuk Plot 2D-056.png
+>expr := "log(x)/x"; ...
+>  plot2d(expr,0.5,5,title="y="+expr,xl="x",yl="y"); ...
+>  label("(1,0)",1,0); label("Max",E,expr(E),pos="lc"):
+ %image% Penggunaan Software EMT untuk Plot 2D-057.png
+% Terdapat juga fungsi labelbox(), yang dapat menampilkan fungsi dan
+% teks. Ini mengambil vektor string dan warna, satu item untuk setiap
+% fungsi.
+>function f(x) &= x^2*exp(-x^2);  ...
+>plot2d(&f(x),a=-3,b=3,c=-1,d=1);  ...
+>plot2d(&diff(f(x),x),>add,color=blue,style="--"); ...
+>labelbox(["function","derivative"],styles=["-","--"], ...
+>   colors=[black,blue],w=0.4):
+ %image% Penggunaan Software EMT untuk Plot 2D-058.png
+% Kotak ditambatkan di kanan atas secara default, tetapi >left
+% menambatkannya di kiri atas. Anda dapat memindahkannya ke tempat mana
+% pun yang Anda suka. Posisi jangkar adalah sudut kanan atas kotak, dan
+% angkanya adalah pecahan dari ukuran jendela grafik. Lebarnya otomatis.
+% 
+% Untuk plot titik, kotak label juga berfungsi. Tambahkan parameter
+% >points, atau vektor bendera, satu untuk setiap label.
+% 
+% Dalam contoh berikut, hanya ada satu fungsi. Jadi kita bisa
+% menggunakan string alih-alih vektor string. Kita mengatur warna teks
+% menjadi hitam untuk contoh ini.
+>n=10; plot2d(0:n,bin(n,0:n),>addpoints); ...
+>labelbox("Binomials",styles="[]",>points,x=0.1,y=0.1, ...
+>tcolor=black,>left):
+ %image% Penggunaan Software EMT untuk Plot 2D-059.png
+% Gaya plot ini juga tersedia dalam statplot(). Seperti pada plot2d()
+% warna dapat diatur untuk setiap baris plot. Ada lebih banyak plot
+% khusus untuk keperluan statistik (lihat tutorial tentang statistik).
+>statplot(1:10,random(2,10),color=[red,blue]):
+ %image% Penggunaan Software EMT untuk Plot 2D-060.png
+% Fitur serupa adalah fungsi textbox().
+% 
+% Lebarnya secara bawaan adalah lebar maksimal dari baris teks. Tetapi
+% dapat diatur oleh pengguna juga.
+>function f(x) &= exp(-x)*sin(2*pi*x); ...
+>plot2d("f(x)",0,2pi); ...
+>textbox(latex("\text{Example of a damped oscillation}\ f(x)=e^{-x}sin(2\pi x)"),w=0.85):
+ %image% Penggunaan Software EMT untuk Plot 2D-061.png
+% Label teks, judul, kotak label, dan teks lainnya dapat berisi string
+% Unicode (lihat sintaksis EMT untuk info selengkapnya tentang string
+% Unicode).
+>plot2d("x^3-x",title=u"x &rarr; x&sup3; - x"):
+ %image% Penggunaan Software EMT untuk Plot 2D-062.png
+% Label pada sumbu x dan y bisa berbentuk vertikal, begitu juga dengan
+% sumbunya.
+>plot2d("sinc(x)",0,2pi,xl="x",yl=u"x &rarr; sinc(x)",>vertical):
+ %image% Penggunaan Software EMT untuk Plot 2D-063.png
+% ** LaTeX
+% 
+% Anda juga dapat memplot rumus LaTeX jika Anda telah menginstal sistem
+% LaTeX. Saya merekomendasikan MiKTeX. Jalur (path) ke binari "latex"
+% dan "dvipng" harus ada di sistem path, atau Anda harus mengatur LaTeX
+% di menu opsi.
+% 
+% Perhatikan, bahwa mem-parsing LaTeX itu lambat. Jika Anda ingin
+% menggunakan LaTeX dalam plot animasi, Anda harus memanggil latex()
+% sebelum perulangan (loop) satu kali dan menggunakan hasilnya (sebuah
+% gambar dalam matriks RGB).
+% 
+% Pada plot berikut, kita menggunakan LaTeX untuk label-x dan -y, label,
+% kotak label dan judul dari plot.
+>plot2d("exp(-x)*sin(x)/x",a=0,b=2pi,c=0,d=1,grid=6,color=blue, ...
+>  title=latex("\text{Function $\Phi$}"), ...
+>  xl=latex("\phi"),yl=latex("\Phi(\phi)")); ...
+>textbox( ...
+>  latex("\Phi(\phi) = e^{-\phi} \frac{\sin(\phi)}{\phi}"),x=0.8,y=0.5); ...
+>label(latex("\Phi",color=blue),1,0.4):
+ %image% Penggunaan Software EMT untuk Plot 2D-064.png
+% Seringkali, kita menginginkan spasi yang tidak konformal dan label
+% teks pada sumbu x. Kita dapat menggunakan xaxis() dan yaxis() seperti
+% yang akan kita tunjukkan nanti.
+% 
+% Cara termudah adalah membuat plot kosong dengan bingkai menggunakan
+% grid=4, lalu menambahkan kisi-kisi dengan ygrid() dan xgrid(). Pada
+% contoh berikut, kita menggunakan tiga string LaTeX untuk label pada
+% sumbu x dengan xtick().
+>plot2d("sinc(x)",0,2pi,grid=4,<ticks); ...
+>ygrid(-2:0.5:2,grid=6); ...
+>xgrid([0:2]*pi,<ticks,grid=6);  ...
+>xtick([0,pi,2pi],["0","\pi","2\pi"],>latex):
+ %image% Penggunaan Software EMT untuk Plot 2D-065.png
+% Tentu saja, fungsi-fungsi juga dapat digunakan.
+>function map f(x) ...
+$if x>0 then return x^4
+$else return x^2
+$endif
+$endfunction
+% Parameter "map" membantu menggunakan fungsi tersebut untuk vektor.
+% Untuk
+%% plot tersebut, itu tidak akan diperlukan. Tetapi untuk menunjukkan
+% bahwa vektorisasi
+%% berguna, kita menambahkan beberapa titik kunci pada plot di x=-1, x=0
+% dan x=1.
+% 
+% Pada plot berikut, kita juga memasukkan beberapa kode LaTeX. Kita
+% menggunakannya untuk
+%% dua label dan kotak teks. Tentu saja, Anda hanya akan dapat
+% menggunakan
+%% LaTeX jika Anda menginstal LaTeX dengan benar.
+>plot2d("f",-1,1,xl="x",yl="f(x)",grid=6);  ...
+>plot2d([-1,0,1],f([-1,0,1]),>points,>add); ...
+>label(latex("x^3"),0.72,f(0.72)); ...
+>label(latex("x^2"),-0.52,f(-0.52),pos="ll"); ...
+>textbox( ...
+>  latex("f(x)=\begin{cases} x^3 & x>0 \\ x^2 & x \le 0\end{cases}"), ...
+>  x=0.7,y=0.2):
+ %image% Penggunaan Software EMT untuk Plot 2D-066.png
+% 
+% ** Interaksi Pengguna
+% 
+% Saat memplot suatu fungsi atau ekspresi, parameter >user memungkinkan
+% pengguna untuk memperbesar (zoom) dan menggeser plot dengan tombol
+% kursor atau mouse. Pengguna dapat
+% 
+% - memperbesar dengan + atau -
+%% - memindahkan plot dengan tombol kursor
+%% - memilih jendela plot dengan mouse
+%% - mengatur ulang tampilan dengan spasi
+%% - keluar dengan return (enter)
+% 
+% Tombol spasi akan mengatur ulang plot ke jendela plot asli.
+% 
+% Saat memplot data, tanda >user hanya akan menunggu tekanan tombol.
+>plot2d({{"x^3-a*x",a=1}},>user,title="Press any key!"):
+Row index 2 out of bounds!
+Try "trace errors" to inspect local variables after errors.
+plot2d:
+    if auto then k2[2]=k1[2]; endif;
+>plot2d("exp(x)*sin(x)",user=true, ...
+>  title="+/- or cursor keys (return to exit)"):
+ %image% Penggunaan Software EMT untuk Plot 2D-067.png
+% Berikut ini mendemonstrasikan cara lanjutan dari interaksi pengguna
+% (lihat tutorial tentang pemrograman untuk detailnya).
+% 
+% Fungsi bawaan mousedrag() menunggu kejadian (events) pada mouse atau
+% keyboard. Ia melaporkan mouse ditekan, mouse digerakkan atau mouse
+% dilepas, dan tombol ditekan. Fungsi dragpoints() memanfaatkan ini, dan
+% memungkinkan pengguna menyeret titik apa pun dalam plot.
+% 
+% Kita membutuhkan fungsi plot terlebih dahulu. Sebagai contoh, kita
+% menginterpolasi pada 5 titik dengan sebuah polinomial. Fungsi harus
+% memplot ke dalam area plot yang tetap.
+>function plotf(xp,yp,select) ...
+$  d=interp(xp,yp);
+$  plot2d("interpval(xp,d,x)";d,xp,r=2);
+$  plot2d(xp,yp,>points,>add);
+$  if select>0 then
+$    plot2d(xp[select],yp[select],color=red,>points,>add);
+$  endif;
+$  title("Drag one point, or press space or return!");
+$endfunction
+% Perhatikan parameter titik koma di plot2d (d dan xp), yang diteruskan
+% ke evaluasi fungsi interp(). Tanpa ini, kita harus menulis fungsi
+% plotinterp() terlebih dahulu, mengakses nilainya secara global.
+% 
+% Sekarang kita buat beberapa nilai acak, dan membiarkan pengguna
+% menyeret titik-titiknya.
+>t=-1:0.5:1; dragpoints("plotf",t,random(size(t))-0.5):
+ %image% Penggunaan Software EMT untuk Plot 2D-068.png
+% Terdapat juga fungsi, yang memplot fungsi lain bergantung pada vektor
+% parameter, dan memungkinkan pengguna menyesuaikan parameter-parameter
+% ini.
+% 
+% Pertama kita butuhkan fungsi plot.
+>function plotf([a,b]) := plot2d("exp(a*x)*cos(2pi*b*x)",0,2pi;a,b);
+% Kemudian kita membutuhkan nama untuk parameter, nilai awal dan matriks
+% rentang nx2, secara opsional baris judul.
+%% Terdapat penggeser (slider) interaktif, yang dapat mengatur nilai oleh
+% pengguna. Fungsi dragvalues() menyediakan ini.
+>dragvalues("plotf",["a","b"],[-1,2],[[-2,2];[1,10]], ...
+>  heading="Drag these values:",hcolor=black):
+ %image% Penggunaan Software EMT untuk Plot 2D-069.png
+% Dimungkinkan untuk membatasi nilai yang ditarik menjadi bilangan
+% bulat. Sebagai contoh, kita menulis fungsi plot, yang memplot
+% polinomial Taylor derajat n ke fungsi cosinus.
+>function plotf(n) ...
+$plot2d("cos(x)",0,2pi,>square,grid=6);
+$plot2d(&"taylor(cos(x),x,0,@n)",color=blue,>add);
+$textbox("Taylor polynomial of degree "+n,0.1,0.02,style="t",>left);
+$endfunction
+% Sekarang kita membiarkan derajat n bervariasi dari 0 hingga 20 dalam
+% 20 perhentian. Hasil dari dragvalues() digunakan untuk memplot sketsa
+% dengan n ini, dan untuk menyisipkan plot ke dalam notebook.
+>nd=dragvalues("plotf","degree",2,[0,20],20,y=0.8, ...
+>   heading="Drag the value:"); ...
+>plotf(nd):
+ %image% Penggunaan Software EMT untuk Plot 2D-070.png
+% Berikut ini adalah demonstrasi sederhana dari fungsi tersebut.
+% Pengguna dapat menggambar di atas jendela plot, meninggalkan jejak
+% titik-titik.
+>function dragtest ...
+$  plot2d(none,r=1,title="Drag with the mouse, or press any key!");
+$  start=0;
+$  repeat
+$    {flag,m,time}=mousedrag();
+$    if flag==0 then return; endif;
+$    if flag==2 then
+$      hold on; mark(m[1],m[2]); hold off;
+$    endif;
+$  end
+$endfunction
+>dragtest // lihat hasilnya dan cobalah lakukan!
+% ** Gaya Plot 2D
+% 
+% Secara bawaan, EMT menghitung tanda sumbu (ticks) otomatis dan
+% menambahkan label ke setiap tanda sumbu. Ini dapat diubah dengan
+% parameter grid. Gaya bawaan sumbu dan label dapat dimodifikasi. Selain
+% itu, label dan judul dapat ditambahkan secara manual. Untuk mengatur
+% ulang ke gaya bawaan, gunakan reset().
+>aspect();
+>figure(3,4); ...
+> figure(1); plot2d("x^3-x",grid=0); ... // tanpa kisi, bingkai, atau sumbu
+> figure(2); plot2d("x^3-x",grid=1); ... // sumbu x-y
+> figure(3); plot2d("x^3-x",grid=2); ... // tanda sumbu (ticks) bawaan
+> figure(4); plot2d("x^3-x",grid=3); ... // sumbu x-y dengan label di dalam
+> figure(5); plot2d("x^3-x",grid=4); ... // tanpa tanda sumbu, hanya label
+> figure(6); plot2d("x^3-x",grid=5); ... // bawaan, tetapi tanpa margin
+> figure(7); plot2d("x^3-x",grid=6); ... // hanya sumbu
+> figure(8); plot2d("x^3-x",grid=7); ... // hanya sumbu, tanda sumbu pada sumbu
+> figure(9); plot2d("x^3-x",grid=8); ... // hanya sumbu, tanda sumbu lebih halus pada sumbu
+> figure(10); plot2d("x^3-x",grid=9); ... // bawaan, tanda sumbu kecil di dalam
+> figure(11); plot2d("x^3-x",grid=10); ...// tanpa tanda sumbu, hanya sumbu
+> figure(0):
+ %image% Penggunaan Software EMT untuk Plot 2D-071.png
+% Parameter <frame mematikan bingkai, dan framecolor=blue mengatur
+% bingkai menjadi warna biru.
+% 
+% Jika Anda menginginkan tanda sumbu (ticks) Anda sendiri, Anda dapat
+% menggunakan style=0, dan menambahkan semuanya nanti.
+>aspect(1.5); 
+>plot2d("x^3-x",grid=0); // plot
+>frame; xgrid([-1,0,1]); ygrid(0): // tambahkan bingkai dan kisi
+ %image% Penggunaan Software EMT untuk Plot 2D-072.png
+% Untuk judul plot dan label sumbu, lihat contoh berikut.
+>plot2d("exp(x)",-1,1);
+>textcolor(black); // atur warna teks menjadi hitam
+>title(latex("y=e^x")); // judul di atas plot
+>xlabel(latex("x")); // "x" untuk sumbu x
+>ylabel(latex("y"),>vertical); // "y" vertikal untuk sumbu y
+>label(latex("(0,1)"),0,1,color=blue): // beri label pada titik
+ %image% Penggunaan Software EMT untuk Plot 2D-073.png
+% Sumbu dapat digambar secara terpisah dengan xaxis() dan yaxis().
+>plot2d("x^3-x",<grid,<frame);
+>xaxis(0,xx=-2:1,style="->"); yaxis(0,yy=-5:5,style="->"):
+ %image% Penggunaan Software EMT untuk Plot 2D-074.png
+% Teks pada plot dapat diatur dengan label(). Dalam contoh berikut, "lc"
+% berarti tengah bawah (lower center). Ini mengatur posisi label relatif
+% terhadap koordinat plot.
+>function f(x) &= x^3-x
+
+                                 3
+                                x  - x
+
+>plot2d(f,-1,1,>square);
+>x0=fmin(f,0,1); // hitung titik minimum
+>label("Rel. Min.",x0,f(x0),pos="lc"): // tambahkan label di sana
+ %image% Penggunaan Software EMT untuk Plot 2D-075.png
+% Ada juga kotak teks.
+>plot2d(&f(x),-1,1,-2,2); // function
+>plot2d(&diff(f(x),x),>add,style="--",color=red); // turunan
+>labelbox(["f","f'"],["-","--"],[black,red]): // kotak label
+ %image% Penggunaan Software EMT untuk Plot 2D-076.png
+>plot2d(["exp(x)","1+x"],color=[black,blue],style=["-","-.-"]):
+ %image% Penggunaan Software EMT untuk Plot 2D-077.png
+>gridstyle("->",color=gray,textcolor=gray,framecolor=gray);  ...
+> plot2d("x^3-x",grid=1);   ...
+> settitle("y=x^3-x",color=black); ...
+> label("x",2,0,pos="bc",color=gray);  ...
+> label("y",0,6,pos="cl",color=gray); ...
+> reset():
+ %image% Penggunaan Software EMT untuk Plot 2D-078.png
+% Untuk kontrol yang lebih baik lagi, sumbu-x dan sumbu-y dapat
+% dilakukan secara manual.
+% 
+% Perintah fullwindow() memperluas jendela plot karena kita tidak lagi
+% memerlukan tempat untuk label di luar jendela plot. Gunakan
+% shrinkwindow() atau reset() untuk mengatur ulang ke pengaturan bawaan.
+>fullwindow; ...
+> gridstyle(color=darkgray,textcolor=darkgray); ...
+> plot2d(["2^x","1","2^(-x)"],a=-2,b=2,c=0,d=4,<grid,color=4:6,<frame); ...
+> xaxis(0,-2:1,style="->"); xaxis(0,2,"x",<axis); ...
+> yaxis(0,4,"y",style="->"); ...
+> yaxis(-2,1:4,>left); ...
+> yaxis(2,2^(-2:2),style=".",<left); ...
+> labelbox(["2^x","1","2^-x"],colors=4:6,x=0.8,y=0.2); ...
+> reset:
+ %image% Penggunaan Software EMT untuk Plot 2D-079.png
+% Berikut ini contoh lainnya, di mana string Unicode digunakan dan sumbu
+% berada di luar area plot.
+>aspect(1.5); 
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=[red,green],<grid,<frame); ...
+> xaxis(-1.1,(0:2)*pi,xt=["0",u"&pi;",u"2&pi;"],style="-",>ticks,>zero);  ...
+> xgrid((0:0.5:2)*pi,<ticks); ...
+> yaxis(-0.1*pi,-1:0.2:1,style="-",>zero,>grid); ...
+> labelbox(["sin","cos"],colors=[red,green],x=0.5,y=0.2,>left); ...
+> xlabel(u"&phi;"); ylabel(u"f(&phi;)"):
+ %image% Penggunaan Software EMT untuk Plot 2D-080.png
+% * Memplot Data 2D
+% 
+% Jika x dan y adalah vektor data, data ini akan digunakan sebagai
+% koordinat x dan y dari kurva. Dalam hal ini, a, b, c, dan d, atau
+% radius r dapat ditentukan, atau jendela plot akan menyesuaikan secara
+% otomatis dengan data tersebut. Sebagai alternatif, >square dapat
+% diatur ke mempertahankan rasio aspek persegi.
+% 
+% Memplot suatu ekspresi hanyalah singkatan untuk plot data. Untuk plot
+% data, Anda memerlukan satu atau lebih baris nilai-x, dan satu atau
+% lebih baris nilai-y. Dari rentang dan nilai-x, fungsi plot2d akan
+% menghitung data untuk diplot, yang secara bawaan dengan evaluasi
+% fungsi yang adaptif. Untuk plot titik gunakan ">points", untuk
+% campuran garis dan titik gunakan ">addpoints".
+% 
+% Namun Anda dapat memasukkan data secara langsung.
+% 
+% - Gunakan vektor baris untuk x dan y untuk satu fungsi.
+%% - Matriks untuk x dan y diplot baris demi baris.
+% 
+% Berikut adalah contoh dengan satu baris untuk x dan y.
+% 
+>x=-10:0.1:10; y=exp(-x^2)*x; plot2d(x,y):
+ %image% Penggunaan Software EMT untuk Plot 2D-081.png
+% Data juga dapat diplot sebagai titik-titik. Gunakan points=true untuk
+% ini. Plot bekerja seperti poligon, tetapi hanya menggambar
+% sudut-sudutnya.
+% 
+% - style="...": Pilih dari "[]", "<>", "o", ".", "..", "+", "*", "[]#",
+% "<>#", "o#", "..#", "#", "|".
+% 
+% Untuk memplot sekumpulan titik, gunakan >points. Jika warna berupa
+% vektor warna, tiap titik
+%% mendapat warna berbeda. Untuk matriks koordinat dan vektor kolom,
+% warna diterapkan pada baris matriks.
+%% Parameter >addpoints menambahkan titik-titik pada segmen garis untuk
+% plot data.
+>xdata=[1,1.5,2.5,3,4]; ydata=[3,3.1,2.8,2.9,2.7]; // data
+>plot2d(xdata,ydata,a=0.5,b=4.5,c=2.5,d=3.5,style="."); // garis
+>plot2d(xdata,ydata,>points,>add,style="o"): // tambahkan titik
+ %image% Penggunaan Software EMT untuk Plot 2D-082.png
+>p=polyfit(xdata,ydata,1); // dapatkan garis regresi
+>plot2d("polyval(p,x)",>add,color=red): // tambahkan plot garis
+ %image% Penggunaan Software EMT untuk Plot 2D-083.png
+% * Menggambar Daerah Yang Dibatasi Kurva
+% 
+% Plot data pada dasarnya adalah poligon. Kita juga dapat memplot kurva
+% atau kurva yang terisi (diblok).
+% 
+% - filled=true mengisi (memblok) plot tersebut.
+%% - style="...": Pilih dari "#", "/", "\", "\/".
+%% - fillcolor: Lihat di atas untuk warna yang tersedia.
+% 
+% Warna isi ditentukan oleh argumen "fillcolor", dan <outline opsional
+% mencegah digambarnya batas (garis tepi) untuk semua gaya kecuali gaya
+% bawaan.
+>t=linspace(0,2pi,1000); // parameter untuk kurva
+>x=sin(t)*exp(t/pi); y=cos(t)*exp(t/pi); // x(t) dan y(t)
+>figure(1,2); aspect(16/9)
+>figure(1); plot2d(x,y,r=10); // plot kurva
+>figure(2); plot2d(x,y,r=10,>filled,style="/",fillcolor=red); // isi kurva
+>figure(0):
+ %image% Penggunaan Software EMT untuk Plot 2D-084.png
+% Pada contoh berikut, kita memplot sebuah elips terisi dan dua segi
+% enam terisi menggunakan kurva tertutup dengan 6 titik dengan gaya
+% isian (fill style) yang berbeda.
+>x=linspace(0,2pi,1000); plot2d(sin(x),cos(x)*0.5,r=1,>filled,style="/"):
+ %image% Penggunaan Software EMT untuk Plot 2D-085.png
+>t=linspace(0,2pi,6); ...
+>plot2d(cos(t),sin(t),>filled,style="/",fillcolor=red,r=1.2):
+ %image% Penggunaan Software EMT untuk Plot 2D-086.png
+>t=linspace(0,2pi,6); plot2d(cos(t),sin(t),>filled,style="#"):
+ %image% Penggunaan Software EMT untuk Plot 2D-087.png
+% Contoh lainnya adalah segi tujuh, yang kita buat dengan 7 titik pada
+% lingkaran satuan.
+>t=linspace(0,2pi,7);  ...
+> plot2d(cos(t),sin(t),r=1,>filled,style="/",fillcolor=red):
+ %image% Penggunaan Software EMT untuk Plot 2D-088.png
+% Berikut ini adalah kumpulan nilai maksimal dari empat kondisi linear
+% yang kurang dari atau sama dengan 3. Ini adalah A[k].v<=3 untuk semua
+% baris A. Agar mendapatkan sudut yang rapi, kita gunakan n relatif
+% besar.
+>A=[2,1;1,2;-1,0;0,-1];
+>function f(x,y) := max([x,y].A');
+>plot2d("f",r=4,level=[0;3],color=green,n=111):
+ %image% Penggunaan Software EMT untuk Plot 2D-089.png
+% Poin utama dari bahasa matriks adalah bahwa bahasa tersebut
+% memungkinkan pembuatan tabel dari fungsi dengan mudah.
+>t=linspace(0,2pi,1000); x=cos(3*t); y=sin(4*t);
+% Kita sekarang memiliki vektor nilai x dan y. plot2d() dapat memplot
+% nilai-nilai ini
+%% sebagai kurva yang menghubungkan titik-titik. Plot tersebut dapat
+% diisi. Dalam hal ini
+%% ini menghasilkan hasil yang bagus karena aturan belitan (winding
+% rule), yang digunakan untuk
+%% isian.
+>plot2d(x,y,<grid,<frame,>filled):
+ %image% Penggunaan Software EMT untuk Plot 2D-090.png
+% 
+% Vektor interval diplot terhadap nilai x sebagai daerah terisi
+%% antara nilai interval bawah dan atas.
+% 
+% Ini dapat berguna untuk memplot kesalahan perhitungan. Tetapi juga
+% dapat
+%% digunakan untuk memplot kesalahan statistik.
+>t=0:0.1:1; ...
+> plot2d(t,interval(t-random(size(t)),t+random(size(t))),style="|");  ...
+> plot2d(t,t,add=true):
+ %image% Penggunaan Software EMT untuk Plot 2D-091.png
+% Jika x adalah vektor terurut, dan y adalah vektor interval, maka
+% plot2d akan memplot rentang terisi dari interval tersebut pada bidang.
+% Gaya isian (fill styles) sama seperti gaya poligon.
+>t=-1:0.01:1; x=~t-0.01,t+0.01~; y=x^3-x;
+>plot2d(t,y):
+ %image% Penggunaan Software EMT untuk Plot 2D-092.png
+% 
+% Dimungkinkan untuk mengisi wilayah nilai untuk suatu fungsi tertentu.
+% Untuk
+%% hal ini, level harus berupa matriks 2xn. Baris pertama adalah batas
+% bawah
+%% dan baris kedua berisi batas atas.
+>expr := "2*x^2+x*y+3*y^4+y"; // definisikan ekspresi f(x,y)
+>plot2d(expr,level=[0;1],style="-",color=blue): // 0 <= f(x,y) <= 1
+ %image% Penggunaan Software EMT untuk Plot 2D-093.png
+% Kita juga dapat mengisi rentang nilai seperti
+% 
+% latex: -1 \le (x^2+y^2)^2-x^2+y^2 \le 0.
+% %image% Penggunaan Software EMT untuk Plot 2D-094.png
+% // latex: -1 \le (x^2+y^2)^2-x^2+y^2 \le 0.
+% 
+>plot2d("(x^2+y^2)^2-x^2+y^2",r=1.2,level=[-1;0],style="/"):
+ %image% Penggunaan Software EMT untuk Plot 2D-095.png
+>plot2d("cos(x)","sin(x)^3",xmin=0,xmax=2pi,>filled,style="/"):
+ %image% Penggunaan Software EMT untuk Plot 2D-096.png
+% * Grafik Fungsi Parametrik
+% 
+% Nilai-x tidak perlu diurutkan. (x,y) hanya menggambarkan suatu kurva.
+% Jika x diurutkan, kurva tersebut adalah grafik dari sebuah fungsi.
+% 
+% Dalam contoh berikut, kita memplot spiral
+% 
+% latex: \gamma(t) = t \cdot (\cos(2\pi t),\sin(2\pi t))
+% %image% Penggunaan Software EMT untuk Plot 2D-097.png
+% // latex: \gamma(t) = t \cdot (\cos(2\pi t),\sin(2\pi t))
+% 
+% Kita entah menggunakan banyak sekali titik untuk tampilan yang halus
+% atau menggunakan fungsi adaptive() untuk mengevaluasi ekspresi (lihat
+% fungsi adaptive() untuk lebih rinci).
+>t=linspace(0,1,1000); ...
+>plot2d(t*cos(2*pi*t),t*sin(2*pi*t),r=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-098.png
+% Secara alternatif, dimungkinkan untuk menggunakan dua ekspresi untuk
+% kurva. Berikut ini memplot kurva yang sama seperti di atas.
+>plot2d("x*cos(2*pi*x)","x*sin(2*pi*x)",xmin=0,xmax=1,r=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-099.png
+>t=linspace(0,1,1000); r=exp(-t); x=r*cos(2pi*t); y=r*sin(2pi*t);
+>plot2d(x,y,r=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-100.png
+% Dalam contoh berikutnya, kita memplot kurva
+% 
+% latex: \gamma(t) = (r(t) \cos(t), r(t) \sin(t))
+% %image% Penggunaan Software EMT untuk Plot 2D-101.png
+% // latex: \gamma(t) = (r(t) \cos(t), r(t) \sin(t))
+% 
+% dengan
+% 
+% latex: r(t) = 1 + \dfrac{\sin(3t)}{2}.
+% %image% Penggunaan Software EMT untuk Plot 2D-102.png
+% // latex: r(t) = 1 + \dfrac{\sin(3t)}{2}.
+>t=linspace(0,2pi,1000); r=1+sin(3*t)/2; x=r*cos(t); y=r*sin(t); ...
+>plot2d(x,y,>filled,fillcolor=red,style="/",r=1.5):
+ %image% Penggunaan Software EMT untuk Plot 2D-103.png
+% * Menggambar Grafik Bilangan Kompleks
+% 
+% Larik (array) bilangan kompleks juga dapat diplot. Maka titik-titik
+% kisinya akan terhubung. Jika jumlah garis kisi ditentukan (atau vektor
+% garis kisi 1x2) di argumen cgrid, hanya garis-garis kisi tersebut yang
+% akan terlihat.
+% 
+% Sebuah matriks bilangan kompleks akan secara otomatis diplot sebagai
+% kisi dalam bidang kompleks.
+% 
+% Dalam contoh berikut, kita memplot citra dari lingkaran satuan di
+% bawah fungsi eksponensial. Parameter cgrid menyembunyikan beberapa
+% kurva kisi.
+>aspect(); r=linspace(0,1,50); a=linspace(0,2pi,80)'; z=r*exp(I*a);...
+>plot2d(z,a=-1.25,b=1.25,c=-1.25,d=1.25,cgrid=10):
+ %image% Penggunaan Software EMT untuk Plot 2D-104.png
+>aspect(1.25); r=linspace(0,1,50); a=linspace(0,2pi,200)'; z=r*exp(I*a);
+>plot2d(exp(z),cgrid=[40,10]):
+ %image% Penggunaan Software EMT untuk Plot 2D-105.png
+>r=linspace(0,1,10); a=linspace(0,2pi,40)'; z=r*exp(I*a);
+>plot2d(exp(z),>points,>add):
+ %image% Penggunaan Software EMT untuk Plot 2D-106.png
+% Sebuah vektor bilangan kompleks secara otomatis diplot sebagai kurva
+% pada bidang kompleks dengan bagian riil dan bagian imajiner.
+% 
+% Pada contoh tersebut, kita memplot lingkaran satuan dengan
+% 
+% latex: \gamma(t) = e^{it}
+% %image% Penggunaan Software EMT untuk Plot 2D-107.png
+% // latex: \gamma(t) = e^{it}
+>t=linspace(0,2pi,1000); ...
+>plot2d(exp(I*t)+exp(4*I*t),r=2):
+ %image% Penggunaan Software EMT untuk Plot 2D-108.png
+% * Plot Statistik
+% 
+% Ada banyak fungsi yang dikhususkan pada plot statistik. Salah satu
+% yang sering digunakan adalah plot kolom.
+% 
+% Jumlah kumulatif dari nilai distribusi 0-1-normal menghasilkan langkah
+% acak (random walk).
+>plot2d(cumsum(randnormal(1,1000))):
+ %image% Penggunaan Software EMT untuk Plot 2D-109.png
+% Menggunakan dua baris akan menunjukkan langkah (walk) dalam dua
+% dimensi.
+>X=cumsum(randnormal(2,1000)); plot2d(X[1],X[2]):
+ %image% Penggunaan Software EMT untuk Plot 2D-110.png
+>columnsplot(cumsum(random(10)),style="/",color=blue):
+ %image% Penggunaan Software EMT untuk Plot 2D-111.png
+% Ini juga dapat menampilkan string sebagai label.
+>months=["Jan","Feb","Mar","Apr","May","Jun", ...
+>  "Jul","Aug","Sep","Oct","Nov","Dec"];
+>values=[10,12,12,18,22,28,30,26,22,18,12,8];
+>columnsplot(values,lab=months,color=red,style="-");
+>title("Temperature"):
+ %image% Penggunaan Software EMT untuk Plot 2D-112.png
+>k=0:10;
+>plot2d(k,bin(10,k),>bar):
+ %image% Penggunaan Software EMT untuk Plot 2D-113.png
+>plot2d(k,bin(10,k)); plot2d(k,bin(10,k),>points,>add):
+ %image% Penggunaan Software EMT untuk Plot 2D-114.png
+>plot2d(normal(1000),normal(1000),>points,grid=6,style=".."):
+ %image% Penggunaan Software EMT untuk Plot 2D-115.png
+>plot2d(normal(1,1000),>distribution,style="O"):
+ %image% Penggunaan Software EMT untuk Plot 2D-116.png
+>plot2d("qnormal",0,5;2.5,0.5,>filled):
+ %image% Penggunaan Software EMT untuk Plot 2D-117.png
+% Untuk memplot distribusi statistik eksperimental, Anda dapat
+% menggunakan distribution=n dengan plot2d.
+>w=randexponential(1,1000); // distribusi eksponensial
+>plot2d(w,>distribution): // atau distribution=n dengan n interval
+ %image% Penggunaan Software EMT untuk Plot 2D-118.png
+% Atau Anda dapat menghitung distribusi dari data dan memplot hasilnya
+% dengan >bar dalam plot3d, atau dengan plot kolom.
+>w=normal(1000); // distribusi 0-1-normal
+>{x,y}=histo(w,10,v=[-6,-4,-2,-1,0,1,2,4,6]); // batas interval v
+>plot2d(x,y,>bar):
+ %image% Penggunaan Software EMT untuk Plot 2D-119.png
+% Fungsi statplot() mengatur gaya dengan string sederhana.
+>statplot(1:10,cumsum(random(10)),"b"):
+ %image% Penggunaan Software EMT untuk Plot 2D-120.png
+>n=10; i=0:n; ...
+>plot2d(i,bin(n,i)/2^n,a=0,b=10,c=0,d=0.3); ...
+>plot2d(i,bin(n,i)/2^n,points=true,style="ow",add=true,color=blue):
+ %image% Penggunaan Software EMT untuk Plot 2D-121.png
+% Selain itu, data dapat diplot sebagai batang. Dalam kasus ini, x harus
+% diurutkan dan satu elemen lebih panjang dari y. Batang akan memanjang
+% dari x[i] hingga x[i+1] dengan nilai y[i]. Jika x berukuran sama
+% dengan y, x akan diperpanjang satu elemen dengan spasi terakhir.
+% 
+% Gaya isian dapat digunakan sama seperti di atas.
+>n=10; k=bin(n,0:n); ...
+>plot2d(-0.5:n+0.5,k,bar=true,fillcolor=lightgray):
+ %image% Penggunaan Software EMT untuk Plot 2D-122.png
+% Data untuk plot batang (bar=1) dan histogram (histogram=1) dapat
+% secara eksplisit diberikan di xv dan yv, atau dapat dihitung dari
+% distribusi empiris di xv dengan >distribution (atau distribution=n).
+% Histogram nilai xv akan dihitung secara otomatis dengan >histogram.
+% Jika >even ditentukan, nilai xv akan dihitung dalam interval bilangan
+% bulat.
+>plot2d(normal(10000),distribution=50):
+ %image% Penggunaan Software EMT untuk Plot 2D-123.png
+>k=0:10; m=bin(10,k); x=(0:11)-0.5; plot2d(x,m,>bar):
+ %image% Penggunaan Software EMT untuk Plot 2D-124.png
+>columnsplot(m,k):
+ %image% Penggunaan Software EMT untuk Plot 2D-125.png
+>plot2d(random(600)*6,histogram=6):
+ %image% Penggunaan Software EMT untuk Plot 2D-126.png
+% Untuk distribusi, terdapat parameter distribution=n, yang menghitung
+% nilai secara otomatis dan mencetak distribusi relatif dengan n
+% sub-interval.
+>plot2d(normal(1,1000),distribution=10,style="\/"):
+ %image% Penggunaan Software EMT untuk Plot 2D-127.png
+% Dengan parameter even=true, ini akan menggunakan interval bilangan
+% bulat.
+>plot2d(intrandom(1,1000,10),distribution=10,even=true):
+ %image% Penggunaan Software EMT untuk Plot 2D-128.png
+% Perhatikan bahwa terdapat banyak plot statistik yang mungkin berguna.
+% Silakan lihat tutorial tentang statistik.
+>columnsplot(getmultiplicities(1:6,intrandom(1,6000,6))):
+ %image% Penggunaan Software EMT untuk Plot 2D-129.png
+>plot2d(normal(1,1000),>distribution); ...
+>  plot2d("qnormal(x)",color=red,thickness=2,>add):
+ %image% Penggunaan Software EMT untuk Plot 2D-130.png
+% Ada juga banyak plot khusus untuk statistik. Plot kotak (boxplot)
+% menunjukkan kuartil dari distribusi ini dan banyak pencilan
+% (outliers). Secara definisi, pencilan dalam boxplot adalah data yang
+% melebihi 1,5 kali rentang pertengahan 50% dari plot.
+>M=normal(5,1000); boxplot(quartiles(M)):
+ %image% Penggunaan Software EMT untuk Plot 2D-131.png
+% * Fungsi Implisit
+% 
+% Plot implisit menampilkan garis level (level lines) penyelesaian
+% f(x,y)=level, yang mana "level" dapat berupa nilai tunggal atau vektor
+% nilai. Jika level="auto", akan ada nc garis level, yang akan tersebar
+% di antara batas minimum dan maksimum fungsi secara merata. Warna yang
+% lebih gelap atau lebih terang dapat ditambahkan dengan >hue untuk
+% menunjukkan nilai fungsi tersebut. Untuk fungsi implisit, xv harus
+% berupa fungsi atau ekspresi dari parameter x dan y, atau, sebagai
+% alternatif, xv dapat berupa matriks nilai.
+% 
+% Euler dapat menandai garis level
+% 
+% latex: f(x,y) = c
+% %image% Penggunaan Software EMT untuk Plot 2D-132.png
+% // latex: f(x,y) = c
+% 
+% dari fungsi apa pun.
+% 
+% Untuk menggambar himpunan f(x,y)=c dari satu atau lebih konstanta c
+% Anda dapat menggunakan plot2d() dengan plot implisitnya di bidang.
+% Parameter untuk c adalah level=c, yang mana c dapat berupa vektor
+% garis level. Selain itu, skema warna dapat digambar di latar belakang
+% untuk menunjukkan nilai fungsi untuk setiap titik pada plot. Parameter
+% "n" menentukan kehalusan plot.
+>aspect(1.5); 
+>plot2d("x^2+y^2-x*y-x",r=1.5,level=0,contourcolor=red):
+ %image% Penggunaan Software EMT untuk Plot 2D-133.png
+>expr := "2*x^2+x*y+3*y^4+y"; // definisikan ekspresi f(x,y)
+>plot2d(expr,level=0): // Solusi f(x,y)=0
+ %image% Penggunaan Software EMT untuk Plot 2D-134.png
+>plot2d(expr,level=0:0.5:20,>hue,contourcolor=white,n=200): // bagus
+ %image% Penggunaan Software EMT untuk Plot 2D-135.png
+>plot2d(expr,level=0:0.5:20,>hue,>spectral,n=200,grid=4): // lebih bagus
+ %image% Penggunaan Software EMT untuk Plot 2D-136.png
+% Ini juga berlaku untuk plot data. Namun Anda harus menentukan
+% rentangnya
+%% untuk label sumbu.
+>x=-2:0.05:1; y=x'; z=expr(x,y);
+>plot2d(z,level=0,a=-1,b=2,c=-2,d=1,>hue):
+ %image% Penggunaan Software EMT untuk Plot 2D-137.png
+>plot2d("x^3-y^2",>contour,>hue,>spectral):
+ %image% Penggunaan Software EMT untuk Plot 2D-138.png
+>plot2d("x^3-y^2",level=0,contourwidth=3,>add,contourcolor=red):
+ %image% Penggunaan Software EMT untuk Plot 2D-139.png
+>z=z+normal(size(z))*0.2;
+>plot2d(z,level=0.5,a=-1,b=2,c=-2,d=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-140.png
+>plot2d(expr,level=[0:0.2:5;0.05:0.2:5.05],color=lightgray):
+ %image% Penggunaan Software EMT untuk Plot 2D-141.png
+>plot2d("x^2+y^3+x*y",level=1,r=4,n=100):
+ %image% Penggunaan Software EMT untuk Plot 2D-142.png
+>plot2d("x^2+2*y^2-x*y",level=0:0.1:10,n=100,contourcolor=white,>hue):
+ %image% Penggunaan Software EMT untuk Plot 2D-143.png
+% Dimungkinkan juga untuk mengisi (memblok) himpunan
+% 
+% latex: a \le f(x,y) \le b
+% %image% Penggunaan Software EMT untuk Plot 2D-144.png
+% // latex: a \le f(x,y) \le b
+% 
+% dengan rentang level.
+% 
+% Dimungkinkan untuk mengisi wilayah nilai untuk suatu fungsi tertentu.
+% Untuk ini, level harus berupa matriks 2xn. Baris pertama adalah batas
+% bawah dan baris kedua berisi batas atas.
+>plot2d(expr,level=[0;1],style="-",color=blue): // 0 <= f(x,y) <= 1
+ %image% Penggunaan Software EMT untuk Plot 2D-145.png
+% 
+% Plot implisit juga dapat menampilkan rentang level. Maka level
+% haruslah berupa matriks 2xn berisi interval level, yang mana baris
+% pertama berisi awal dan baris kedua berisi akhir dari masing-masing
+% interval. Sebagai alternatif, vektor baris sederhana dapat digunakan
+% untuk level, dan parameter dl memperluas nilai level menjadi interval.
+>plot2d("x^4+y^4",r=1.5,level=[0;1],color=blue,style="/"):
+ %image% Penggunaan Software EMT untuk Plot 2D-146.png
+>plot2d("x^2+y^3+x*y",level=[0,2,4;1,3,5],style="/",r=2,n=100):
+ %image% Penggunaan Software EMT untuk Plot 2D-147.png
+>plot2d("x^2+y^3+x*y",level=-10:20,r=2,style="-",dl=0.1,n=100):
+ %image% Penggunaan Software EMT untuk Plot 2D-148.png
+>plot2d("sin(x)*cos(y)",r=pi,>hue,>levels,n=100):
+ %image% Penggunaan Software EMT untuk Plot 2D-149.png
+% Dimungkinkan juga untuk menandai suatu daerah
+% 
+% latex: a \le f(x,y) \le b.
+% %image% Penggunaan Software EMT untuk Plot 2D-150.png
+% // latex: a \le f(x,y) \le b.
+% 
+% Hal ini dilakukan dengan menambahkan sebuah level berisi dua baris.
+>plot2d("(x^2+y^2-1)^3-x^2*y^3",r=1.3, ...
+>  style="#",color=red,<outline, ...
+>  level=[-2;0],n=100):
+ %image% Penggunaan Software EMT untuk Plot 2D-151.png
+% 
+% Dimungkinkan untuk menentukan level yang spesifik. Misalnya, kita
+% dapat memplot penyelesaian dari suatu persamaan seperti
+% 
+% latex: x^3-xy+x^2y^2=6
+% %image% Penggunaan Software EMT untuk Plot 2D-152.png
+% // latex: x^3-xy+x^2y^2=6
+>plot2d("x^3-x*y+x^2*y^2",r=6,level=1,n=100):
+ %image% Penggunaan Software EMT untuk Plot 2D-153.png
+>function starplot1 (v, style="/", color=green, lab=none) ...
+$  if !holding() then clg; endif;
+$  w=window(); window(0,0,1024,1024);
+$  h=holding(1);
+$  r=max(abs(v))*1.2;
+$  setplot(-r,r,-r,r);
+$  n=cols(v); t=linspace(0,2pi,n);
+$  v=v|v[1]; c=v*cos(t); s=v*sin(t);
+$  cl=barcolor(color); st=barstyle(style);
+$  loop 1 to n
+$    polygon([0,c[#],c[#+1]],[0,s[#],s[#+1]],1);
+$    if lab!=none then
+$      rlab=v[#]+r*0.1;
+$      {col,row}=toscreen(cos(t[#])*rlab,sin(t[#])*rlab);
+$      ctext(""+lab[#],col,row-textheight()/2);
+$    endif;
+$  end;
+$  barcolor(cl); barstyle(st);
+$  holding(h);
+$  window(w);
+$endfunction
+% Tidak ada kisi (grid) atau tanda sumbu di sini. Terlebih lagi, kita
+% menggunakan jendela penuh untuk plot.
+% 
+% Kita memanggil reset sebelum kita menguji plot ini untuk mengembalikan
+% pengaturan bawaan grafis. Ini tidak diperlukan, jika Anda yakin bahwa
+% plot Anda berfungsi.
+>reset; starplot1(normal(1,10)+5,color=red,lab=1:10):
+ %image% Penggunaan Software EMT untuk Plot 2D-154.png
+% Terkadang, Anda mungkin ingin memplot sesuatu yang plot2d tidak bisa,
+% tetapi hampir bisa.
+% 
+% Pada fungsi berikut, kita membuat plot impuls logaritmik. plot2d dapat
+% melakukan plot logaritmik, tetapi tidak untuk batang impuls.
+>function logimpulseplot1 (x,y) ...
+$  {x0,y0}=makeimpulse(x,log(y)/log(10));
+$  plot2d(x0,y0,>bar,grid=0);
+$  h=holding(1);
+$  frame();
+$  xgrid(ticks(x));
+$  p=plot();
+$  for i=-10 to 10;
+$    if i<=p[4] and i>=p[3] then
+$       ygrid(i,yt="10^"+i);
+$    endif;
+$  end;
+$  holding(h);
+$endfunction
+% Mari kita uji dengan nilai yang terdistribusi secara eksponensial.
+>aspect(1.5); x=1:10; y=-log(random(size(x)))*200; ...
+>logimpulseplot1(x,y):
+ %image% Penggunaan Software EMT untuk Plot 2D-155.png
+% Mari kita animasikan sebuah kurva 2D menggunakan plot langsung.
+% Perintah plot(x,y) sekadar memplot kurva ke dalam jendela plot.
+% setplot(a,b,c,d) mengatur jendela ini.
+% 
+% Fungsi wait(0) memaksa plot untuk muncul di jendela grafik. Jika
+% tidak, gambar ulang akan terjadi dalam interval waktu yang tidak
+% rapat.
+>function animliss (n,m) ...
+$t=linspace(0,2pi,500);
+$f=0;
+$c=framecolor(0);
+$l=linewidth(2);
+$setplot(-1,1,-1,1);
+$repeat
+$  clg;
+$  plot(sin(n*t),cos(m*t+f));
+$  wait(0);
+$  if testkey() then break; endif;
+$  f=f+0.02;
+$end;
+$framecolor(c);
+$linewidth(l);
+$endfunction
+% Tekan sembarang tombol untuk menghentikan animasi ini.
+>animliss(2,3); // lihat hasilnya, jika sudah puas, tekan ENTER
+User interrupted!
+plot:
+    global defaultclipping;
+Try "trace errors" to inspect local variables after errors.
+animliss:
+    plot(sin(n*t),cos(m*t+f));
+% * Plot Logaritmik
+% 
+% EMT menggunakan parameter "logplot" untuk skala logaritmik.
+%% Plot logaritmik dapat diplot entah menggunakan skala logaritmik pada y
+% dengan logplot=1, atau menggunakan skala logaritmik pada x dan y
+% dengan logplot=2, atau pada x dengan logplot=3.
+% 
+%  - logplot=1: y-logaritmik
+%%  - logplot=2: x-y-logaritmik
+%%  - logplot=3: x-logaritmik
+>plot2d("exp(x^3-x)*x^2",1,5,logplot=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-156.png
+>plot2d("exp(x+sin(x))",0,100,logplot=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-157.png
+>plot2d("exp(x+sin(x))",10,100,logplot=2):
+ %image% Penggunaan Software EMT untuk Plot 2D-158.png
+>plot2d("gamma(x)",1,10,logplot=1):
+ %image% Penggunaan Software EMT untuk Plot 2D-159.png
+>plot2d("log(x*(2+sin(x/100)))",10,1000,logplot=3):
+ %image% Penggunaan Software EMT untuk Plot 2D-160.png
+% 
+% Ini juga berfungsi dengan plot data.
+>x=10^(1:20); y=x^2-x;
+>plot2d(x,y,logplot=2):
+ %image% Penggunaan Software EMT untuk Plot 2D-161.png
+>
+% 1. VISUALISASI GARIS SINGGUNG DAN SEKAN (APLIKASI KALKULUS)
+% Memvisualisasikan konsep turunan (limit) dengan melihat bagaimana
+% sekumpulan garis sekan mendekati garis singgung di suatu titik.
+% 
+% Kita akan menggunakan fungsi $f(x) = x^2$ pada titik singgung $a = 1$.
+>function f(x) := x^2; // Pastikan fungsi f(x) sudah didefinisikan
+>a = 1; fa = f(a);
+>h1 = 1; m1 = (f(a+h1)-f(a))/h1;
+>// Tambahkan plot garis sekan pertama (warna hijau, putus-putus)
+>plot2d("m1*(x-a)+fa", >add, color=green, style="--");
+>h2 = 0.5; m2 = (f(a+h2)-f(a))/h2;
+>// Tambahkan plot garis sekan kedua (warna kuning, putus-putus)
+>plot2d("m2*(x-a)+fa", >add, color=orange, style="--");
+>mt = 2;
+>// Tambahkan garis singgung (warna merah, garis tebal)
+>plot2d("mt*(x-a)+fa", >add, color=red, thickness=2);
+>title("Visualisasi Limit: Sekan menjadi Garis Singgung"):
+ %image% Penggunaan Software EMT untuk Plot 2D-162.png
+% 2. FUNGSI RASIONAL DAN VISUALISASI ASIMTOT Menganalisis kelakuan
+% fungsi pecahan saat penyebutnya nol, dan membuat garis panduan
+% (asimtot) vertikal serta horizontal.
+% 
+% Kita gunakan fungsi rasional
+%% latex: g(x) = 1 / (x - 2)
+% %image% Penggunaan Software EMT untuk Plot 2D-163.png
+% // latex: g(x) = 1 / (x - 2)
+%% Fungsi ini memiliki asimtot vertikal di
+%% latex: x = 2
+% %image% Penggunaan Software EMT untuk Plot 2D-164.png
+% // latex: x = 2
+%% karena penyebut menjadi 0.
+> function g(x) := 1/(x-2)
+% Buka jendela plot baru
+> reset;
+% Plot fungsi g(x) dari x=0 hingga 4, batasi sumbu y agar plot tidak
+% rusak
+>plot2d("g", 0, 4, c=-10, d=10):
+ %image% Penggunaan Software EMT untuk Plot 2D-165.png
+% Tambahkan Asimtot Vertikal di
+%% latex: x = 2.
+% %image% Penggunaan Software EMT untuk Plot 2D-166.png
+% // latex: x = 2.
+%% Kita plot array titik X=[2,2] dan Y=[-10,10] sebagai garis putus-putus
+% merah
+>plot2d([2,2], [-10,10], >add, color=red, style="--"):
+ %image% Penggunaan Software EMT untuk Plot 2D-167.png
+% Tambahkan Asimtot Horizontal di
+%% latex: y = 0.
+% %image% Penggunaan Software EMT untuk Plot 2D-168.png
+% // latex: y = 0.
+%% Karena limit
+%% latex: x \to \infty
+% %image% Penggunaan Software EMT untuk Plot 2D-169.png
+% // latex: x \to \infty
+%% dari
+%% latex: 1/(x-2)
+% %image% Penggunaan Software EMT untuk Plot 2D-170.png
+% // latex: 1/(x-2)
+%% adalah 0
+%% Kita plot array titik X=[0,4] dan Y=[0,0] dengan warna biru
+> plot2d([0,4], [0,0], >add, color=blue, style="--"):
+ %image% Penggunaan Software EMT untuk Plot 2D-171.png
+> title("Fungsi Rasional dengan Asimtot"):
+ %image% Penggunaan Software EMT untuk Plot 2D-172.png
+% 3. KURVA GEOMETRI KHUSUS (GEOMETRI TERAPAN) Memplot kurva parametrik
+% dan implisit klasik yang banyak digunakan dalam bidang mekanika dan
+% fisika. A. Kurva SIKLOID (Cycloid - Fungsi Parametrik) Kurva lintasan
+% suatu titik pada roda yang menggelinding lurus. Digunakan dalam
+% pemecahan masalah tautokron (fisika klasik).
+> reset;
+> r = 1; // Definisikan jari-jari  % Buat rentang parameter t dari 0 hingga 4*pi (dua putaran roda)
+> t = linspace(0, 4*pi, 200);
+% Persamaan parametrik sikloid untuk sumbu X dan Y
+> x = r*(t - sin(t));
+> y = r*(1 - cos(t));
+> plot2d(x, y, color=blue, thickness=2);
+> title("Kurva Parametrik: Sikloid (Handbook of Mathematics)"):
+ %image% Penggunaan Software EMT untuk Plot 2D-173.png
+% B. Kurva LEMNISCATE OF BERNOULLI (Fungsi Implisit) Kurva berbentuk
+% angka 8 tak terhingga.
+> reset;  //% Persamaan implisit: $(x^2 + y^2)^2 = 2 \cdot a^2 \cdot (x^2 - y^2)$. Misalkan $a=1$.
+> function lemniscate(x,y) := (x^2+y^2)^2 - 2*(x^2-y^2) // % Plot persamaan implisit menggunakan parameter level=0 dan >contour. Kita atur rentang plot (radius) dari -2 hingga 2 dengan r=2
+> plot2d("lemniscate", r=2, >contour, level=0, color=red, thickness=2);
+> title("Kurva Implisit: Lemniscate (Handbook of Mathematics)"):
+ %image% Penggunaan Software EMT untuk Plot 2D-174.png
+>
+% 1. Plot Fungsi Tunggal Eksplisit Menampilkan bentuk dasar kurva
+% tunggal y = f(x) secara langsung dari ekspresi string pada interval
+% sumbu X yang ditentukan, dengan skala sumbu Y yang menyesuaikan secara
+% otomatis. Polinomial kubik y = x^3 - 3x + 1
+> plot2d("x^3 - 3*x + 1", -2.5, 2.5):
+ %image% Penggunaan Software EMT untuk Plot 2D-175.png
+% Polinomial kuartik y = x^4 - 4x^2 + 2
+> plot2d("x^4 - 4*x^2 + 2", -2.5, 2.5):
+ %image% Penggunaan Software EMT untuk Plot 2D-176.png
+% Kombinasi trigonometri y = sin(2x) + cos(x)
+> plot2d("sin(2*x) + cos(x)", -2*pi, 2*pi):
+ %image% Penggunaan Software EMT untuk Plot 2D-177.png
+% 2. Multiple Plot (Lebih dari Satu Kurva dalam Satu Bidang)
+% Menggabungkan beberapa ekspresi fungsi dalam array kurung siku [...]
+% untuk membandingkan perilaku, perpotongan, dan laju pertumbuhan antar
+% kurva dalam satu bidang koordinat. Fungsi eksponensial y = 2^x, y =
+% e^x, dan y = (1/2)^x
+> plot2d(["2^x", "E^x", "(1/2)^x"], -2, 2):
+ %image% Penggunaan Software EMT untuk Plot 2D-178.png
+% Fungsi pangkat y = x, y = x^2, dan y = x^3
+> plot2d(["x", "x^2", "x^3"], -1.5, 1.5):
+ %image% Penggunaan Software EMT untuk Plot 2D-179.png
+% Superposisi gelombang y = sin(x), y = cos(x), dan y = sin(x) + cos(x)
+> plot2d(["sin(x)", "cos(x)", "sin(x) + cos(x)"], -pi, pi):
+ %image% Penggunaan Software EMT untuk Plot 2D-180.png
+% 3. Pengaturan Batas Domain (xmin, xmax) dan Range (ymin, ymax)
+% Membatasi jendela tampilan sumbu X (argumen ke-2 dan ke-3) serta sumbu
+% Y (argumen ke-4 dan ke-5) agar kurva yang memiliki nilai ekstrem
+% menuju tak hingga tetap proporsional dan terbaca jelas. Fungsi tangen
+% y = tan(x)
+> plot2d("tan(x)", -pi, pi, -5, 5):
+ %image% Penggunaan Software EMT untuk Plot 2D-181.png
+% Fungsi kebalikan kuadrat y = 1/x^2
+> plot2d("1/x^2", -3, 3, 0, 10):
+ %image% Penggunaan Software EMT untuk Plot 2D-182.png
+% Fungsi sekan y = 1/cos(x)
+> plot2d("1/cos(x)", -2*pi, 2*pi, -6, 6):
+ %image% Penggunaan Software EMT untuk Plot 2D-183.png
+% 4. Pemberian Judul Grafik (title) dan Label Sumbu (xl, yl) Menambahkan
+% identitas visual pada grafik berupa judul utama di bagian atas serta
+% keterangan variabel pada sumbu horizontal dan vertikal menggunakan
+% parameter title, xl, dan yl. Kurva Gauss y = exp(-x^2)
+> plot2d("exp(-x^2)", -3, 3, title="Kurva Kesalahan Gauss", xl="Nilai x", yl="y = exp(-x^2)"):
+ %image% Penggunaan Software EMT untuk Plot 2D-184.png
+% Fungsi Sinc y = sin(x)/x
+> plot2d("sin(x)/x", -15, 15, title="Fungsi Sinc", xl="Sudut (radian)", yl="Amplitudo"):
+ %image% Penggunaan Software EMT untuk Plot 2D-185.png
+% Kurva Logistik Sigmoid y = 1/(1 + exp(-x))
+> plot2d("1/(1 + exp(-x))", -6, 6, title="Kurva Logistik Sigmoid", xl="Input x", yl="Nilai Fungsi"):
+ %image% Penggunaan Software EMT untuk Plot 2D-186.png
+% 5. Pengaturan Legenda Kurva (labelbox) Menyertakan kotak keterangan
+% warna melalui perintah labelbox untuk membedakan identitas
+% masing-masing kurva ketika beberapa fungsi digambar bersamaan.
+% Dekomposisi eksponensial dan hiperbolik exp(x), cosh(x), sinh(x)
+> plot2d(["exp(x)", "cosh(x)", "sinh(x)"], -2, 2, color=[blue, red, green]); labelbox(["exp(x)", "cosh(x)", "sinh(x)"], colors=[blue, red, green]):
+ %image% Penggunaan Software EMT untuk Plot 2D-187.png
+% Variasi frekuensi sinus sin(x), sin(2x), sin(3x)
+> plot2d(["sin(x)", "sin(2*x)", "sin(3*x)"], 0, 2*pi, color=[blue, red, green]); labelbox(["Frekuensi 1x", "Frekuensi 2x", "Frekuensi 3x"], colors=[blue, red, green]):
+ %image% Penggunaan Software EMT untuk Plot 2D-188.png
+% Perbandingan pertumbuhan akar, linear, dan kuadratik
+> plot2d(["sqrt(x)", "x", "x^2"], 0, 2, color=[blue, red, green]); labelbox(["Akar Kuadrat", "Linear", "Kuadratik"], colors=[blue, red, green]):
+ %image% Penggunaan Software EMT untuk Plot 2D-189.png
+% 6. Pengaturan Gaya Garis, Ketebalan, dan Warna (style, thickness,
+% color) Memodifikasi tampilan visual kurva menggunakan variasi warna
+% (color), ketebalan garis (thickness), dan pola garis seperti solid
+% "-", putus-putus "--", atau titik ":" dengan opsi >add untuk menumpuk
+% plot. Osilasi teredam beserta kurva selubung atas dan bawah
+> plot2d("2*exp(-0.3*x)*sin(4*x)", 0, 10, color=blue, thickness=3, style="-"); plot2d("2*exp(-0.3*x)", 0, 10, color=red, thickness=1, style="--", >add); plot2d("-2*exp(-0.3*x)", 0, 10, color=red, thickness=1, style="--", >add):
+ %image% Penggunaan Software EMT untuk Plot 2D-190.png
+% Pergeseran fase gelombang kosinus
+> plot2d("cos(x)", 0, 2*pi, color=blue, thickness=3, style="-"); plot2d("cos(x - pi/4)", 0, 2*pi, color=red, thickness=2, style="--", >add); plot2d("cos(x - pi/2)", 0, 2*pi, color=green, thickness=2, style=":", >add):
+ %image% Penggunaan Software EMT untuk Plot 2D-191.png
+% Kurva parabola dan garis singgungnya di titik (1, 0)
+> plot2d("x^2 - 1", -1, 3, color=blue, thickness=3, style="-"); plot2d("2*x - 2", -1, 3, color=red, thickness=2, style="--", >add):
+ %image% Penggunaan Software EMT untuk Plot 2D-192.png
+% 7. Pengaturan Grid (>grid) dan Sumbu Koordinat (>axes) Menampilkan
+% garis kisi latar belakang melalui >grid serta memunculkan garis sumbu
+% X dan Y utama yang berpotongan di titik asal (0, 0) melalui frame=3
+% untuk mempermudah pembacaan koordinat. Logaritma natural ln(x) dan
+% logaritma basis 10
+> plot2d(["log(x)", "log10(x)"], 0.1, 10, >grid, frame=3, color=[blue, red]); labelbox(["ln(x)", "log10(x)"], colors=[blue, red]):
+ %image% Penggunaan Software EMT untuk Plot 2D-193.png
+% Polinomial kubik y = x^3 - 4x
+> plot2d("x^3 - 4*x", -2.5, 2.5, >grid, frame=3):
+ %image% Penggunaan Software EMT untuk Plot 2D-194.png
+% Fungsi invers tangen arctan(x) dan asimtot horizontalnya
+> plot2d(["atan(x)", "pi/2", "-pi/2"], -6, 6, >grid, frame=3, color=[blue, red, red]):
+ %image% Penggunaan Software EMT untuk Plot 2D-195.png
+% 8. Plot Fungsi Rasional dengan Diskontinuitas atau Asimtot
+% Memvisualisasikan fungsi pecahan polinomial yang memiliki titik
+% diskontinuitas atau asimtot vertikal dan miring dengan membatasi
+% rentang sumbu Y agar lonjakan kurva di sekitar pembuat nol penyebut
+% tetap rapi. Fungsi pecahan linear y = (2x + 1)/(x - 1) dengan asimtot
+% di x = 1
+> plot2d("(2*x + 1)/(x - 1)", -5, 7, -10, 14, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-196.png
+% Fungsi rasional dua asimtot vertikal y = (x^2 - 4)/(x^2 - 1)
+> plot2d("(x^2 - 4)/(x^2 - 1)", -5, 5, -8, 8, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-197.png
+% Fungsi rasional dengan asimtot miring y = (x^2 + 1)/(x - 2)
+> plot2d("(x^2 + 1)/(x - 2)", -4, 8, -15, 20, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-198.png
+% 9. Plot Fungsi Sepotong-sepotong (Piecewise Function) Menggambar
+% fungsi yang memiliki aturan definisi berbeda pada setiap sub-interval
+% domain dengan memanfaatkan operator logika boolean (seperti x <= 0)
+% sebagai fungsi indikator dalam satu ekspresi vektorisasi. Gabungan
+% fungsi linear (x <= 0) dan kuadrat (x > 0)
+> plot2d("(x <= 0)*x + (x > 0)*x^2", -2, 2, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-199.png
+% Fungsi saturasi dengan transisi sinus di interval [-1, 1]
+> plot2d("(x < -1)*(-1) + (x >= -1)*(x <= 1)*sin(pi*x/2) + (x > 1)*1", -3, 3, -1.5, 1.5, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-200.png
+% Gabungan fungsi eksponensial (x < 0) dan linear turun (x >= 0)
+> plot2d("(x < 0)*exp(x) + (x >= 0)*(1 - x)", -3, 3, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-201.png
+% 10. Plot Titik Data Diskrit (>points) Memplot pasangan vektor
+% koordinat diskrit (x, y) sebagai penanda titik tertentu menggunakan
+% parameter >points dan style simbol ("o", "*", "[]"), yang ditumpangkan
+% di atas kurva kontinu. Kurva sin(x) beserta titik potong sumbu X dan
+% titik ekstremnya
+> plot2d("sin(x)", 0, 2*pi, color=blue); plot2d([0, pi/2, pi, 3*pi/2, 2*pi], [0, 1, 0, -1, 0], >points, style="o", color=red, >add):
+ %image% Penggunaan Software EMT untuk Plot 2D-202.png
+% Kurva parabola y = x^2 dengan lima titik sampel diskrit
+> plot2d("x^2", -2.5, 2.5, color=blue); plot2d([-2, -1, 0, 1, 2], [4, 1, 0, 1, 4], >points, style="*", color=red, >add):
+ %image% Penggunaan Software EMT untuk Plot 2D-203.png
+% Sebaran titik data eksperimen dengan garis model y = 2x
+> plot2d("2*x", 0, 6, color=blue); plot2d([1, 2, 3, 4, 5], [2.1, 3.9, 6.2, 8.0, 10.3], >points, style="[]", color=red, >add):
+ %image% Penggunaan Software EMT untuk Plot 2D-204.png
+% 11. Plot Kurva Parametrik Menggambar lintasan kurva pada bidang
+% Kartesius di mana koordinat x(t) dan y(t) masing-masing bergantung
+% pada parameter t yang dibangkitkan melalui vektor linspace, dengan
+% >square menjaga rasio aspek 1:1. Kurva sikloida tergeneralisasi x = t
+% + 2sin(t), y = t - cos(t)
+> t = linspace(-2*pi, 2*pi, 200); plot2d(t + 2*sin(t), t - cos(t), >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-205.png
+% Elips dengan sumbu semi-mayor 3 dan semi-minor 2
+> t = linspace(0, 2*pi, 150); plot2d(3*cos(t), 2*sin(t), >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-206.png
+% Kurva Lissajous x = sin(3t), y = sin(4t)
+> t = linspace(0, 2*pi, 300); plot2d(sin(3*t), sin(4*t), >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-207.png
+% 12. Plot dalam Koordinat Polar (>polar) Memvisualisasikan kurva
+% simetris yang didefinisikan oleh jari-jari r(theta) dan sudut theta
+% melalui transformasi koordinat polar ke Kartesius (x = r*cos(t), y =
+% r*sin(t)). Kurva Kardioida r = 1 + cos(theta)
+> t = linspace(0, 2*pi, 200); r = 1 + cos(t); plot2d(r*cos(t), r*sin(t), >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-208.png
+% Kurva Mawar tiga kelopak r = 2*cos(3*theta)
+> t = linspace(0, pi, 200); r = 2*cos(3*t); plot2d(r*cos(t), r*sin(t), >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-209.png
+% Spiral Archimedes r = 0.2*theta
+> t = linspace(0, 6*pi, 300); r = 0.2*t; plot2d(r*cos(t), r*sin(t), >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-210.png
+% 13. Plot dengan Skala Logaritmik (log=1, log=2, log=3) Mengubah skala
+% sumbu menjadi logaritmik menggunakan logplot=1 (semi-log X), logplot=2
+% (semi-log Y), atau logplot=3 (log-log) untuk mengamati perbedaan orde
+% pertumbuhan fungsi eksponensial maupun hukum pangkat secara linear.
+% Skala logaritmik sumbu Y (log=2) untuk exp(x) dan x^4
+> plot2d(["exp(x)", "x^4"], 1, 10, logplot=2, >grid, color=[blue, red]); labelbox(["exp(x)", "x^4"], colors=[blue, red]):
+ %image% Penggunaan Software EMT untuk Plot 2D-211.png
+% Skala logaritmik sumbu X (log=1) untuk ln(x) dan sqrt(x)
+> plot2d(["log(x)", "sqrt(x)"], 0.1, 100, logplot=1, >grid, color=[blue, red]); labelbox(["ln(x)", "sqrt(x)"], colors=[blue, red]):
+ %image% Penggunaan Software EMT untuk Plot 2D-212.png
+% Skala log-log (log=3) untuk hukum pangkat x^2, x^3, x^4
+> plot2d(["x^2", "x^3", "x^4"], 1, 100, logplot=3, >grid, color=[blue, red, green]); labelbox(["x^2", "x^3", "x^4"], colors=[blue, red, green]):
+ %image% Penggunaan Software EMT untuk Plot 2D-213.png
+% 14. Plot Fungsi Implisit (level=0) Menggambar kurva tertutup atau
+% aljabar berderajat tinggi dari persamaan implisit F(x, y) = 0 dengan
+% mengekstrak garis kontur pada ketinggian level=0 di dalam domain kotak
+% [a, b] x [c, d]. Lingkaran satuan x^2 + y^2 - 1 = 0
+> plot2d("x^2 + y^2 - 1", level=0, a=-1.5, b=1.5, c=-1.5, d=1.5, >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-214.png
+% Elips implisit x^2/9 + y^2/4 - 1 = 0
+> plot2d("x^2/9 + y^2/4 - 1", level=0, fillcolor="blue", a=-3.5, b=3.5, c=-2.5, d=2.5, >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-215.png
+% Kurva Folium Descartes x^3 + y^3 - 3xy = 0
+> plot2d("x^3 + y^3 - 3*x*y", level=0, a=-2.5, b=2.5, c=-2.5, d=2.5, >square, >grid):
+ %image% Penggunaan Software EMT untuk Plot 2D-216.png
+% 15. Menyimpan Grafik ke File Gambar (savepng, savepdf, savesvg)
+% Mengekspor hasil visualisasi grafik yang aktif pada kanvas ke dalam
+% berkas gambar eksternal beresolusi tinggi dengan format raster (PNG)
+% maupun vektor (SVG) untuk keperluan laporan. Menyimpan kurva rasional
+% dan eksponensial ke format PNG
+> plot2d(["1/(x^2 + 1)", "x*exp(-x)"], 0, 5); savepng("plot_gabungan.png"):
+ %image% Penggunaan Software EMT untuk Plot 2D-217.png
+% Menyimpan kurva sinus dan kosinus ke format SVG
+> plot2d(["sin(x)", "cos(x)"], -pi, pi); savesvg("plot_trigonometri.svg"):
+ %image% Penggunaan Software EMT untuk Plot 2D-218.png
+% Menyimpan kurva polinomial kubik ke format SVG
+> plot2d("x^3 - 3*x", -2, 2); savesvg("plot_kubik.svg"):
+ %image% Penggunaan Software EMT untuk Plot 2D-219.png
+>
+% referensi:
+% 1. Calculus with wxMaxima 
+% 2. Handbook of Mathematics (I.N. Bronshtein, dkk)
+% * Rujukan Lengkap Fungsi plot2d()
+% 
+%%   function plot2d (xv, yv, btest, a, b, c, d, xmin, xmax, r, n,  ..
+%%   logplot, grid, frame, framecolor, square, color, thickness, style, ..
+%%   auto, add, user, delta, points, addpoints, pointstyle, bar, histogram,  ..
+%%   distribution, even, steps, own, adaptive, hue, level, contour,  ..
+%%   nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor, ..
+%%   contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral,  ..
+%%   cgrid, vertical, smaller, dl, niveau, levels)
+% 
+% Fungsi plot multiguna untuk plot pada bidang (plot 2D). Fungsi ini dapat melakukan
+% plot fungsi satu variabel, plot data, kurva pada bidang, plot batang, kisi
+% bilangan kompleks, dan plot implisit fungsi dua variabel.
+% 
+% Parameter
+% 
+%% x,y       : persamaan, fungsi, atau vektor data
+%% a,b,c,d   : Area plot (bawaan a=-2,b=2)
+%% r         : jika r diatur, maka a=cx-r, b=cx+r, c=cy-r, d=cy+r
+%%             r dapat berupa vektor [rx,ry] atau vektor [rx1,rx2,ry1,ry2].
+%% xmin,xmax : rentang parameter untuk kurva
+%% auto      : Tentukan rentang-y secara otomatis (bawaan)
+%% square    : jika true, coba pertahankan rentang x-y agar persegi
+%% n         : jumlah interval (bawaannya adaptif)
+%% grid      : 0 = tanpa kisi dan label,
+%%             1 = hanya sumbu,
+%%             2 = kisi normal (lihat di bawah untuk jumlah garis kisi)
+%%             3 = sumbu di dalam
+%%             4 = tanpa kisi
+%%             5 = kisi penuh termasuk margin
+%%             6 = tanda sumbu (ticks) di bingkai
+%%             7 = hanya sumbu
+%%             8 = hanya sumbu, sub-tanda (sub-ticks)
+%% frame     : 0 = tanpa bingkai
+%% framecolor: warna bingkai dan kisi
+%% margin    : angka antara 0 dan 0.4 untuk margin di sekitar plot
+%% color     : Warna kurva. Jika ini adalah vektor warna,
+%%             ia akan digunakan untuk setiap baris matriks dari plot. Dalam hal
+%%             plot titik, ini harus berupa vektor kolom. Jika vektor baris atau
+%%             matriks penuh dari warna digunakan untuk plot titik, itu akan digunakan untuk
+%%             tiap titik data.
+%% thickness : ketebalan garis untuk kurva
+%%             Nilai ini bisa lebih kecil dari 1 untuk garis yang sangat tipis.
+%% style     : Gaya plot untuk garis, penanda (markers), dan isian.
+%%             Untuk titik-titik gunakan
+%%             "[]", "<>", ".", "..", "...",
+%%             "*", "+", "|", "-", "o"
+%%             "[]#", "<>#", "o#" (bentuk terisi)
+%%             "[]w", "<>w", "ow" (tidak transparan)
+%%             Untuk garis gunakan
+%%             "-", "--", "-.", ".", ".-.", "-.-", "->"
+%%             Untuk poligon terisi atau plot batang gunakan
+%%             "#", "#O", "O", "/", "\", "\/",
+%%             "+", "|", "-", "t"
+%% points    : plot titik tunggal alih-alih segmen garis
+%% addpoints : jika true, plot segmen garis dan titik
+%% add       : tambahkan plot ke plot yang ada
+%% user      : aktifkan interaksi pengguna untuk fungsi
+%% delta     : ukuran langkah (step size) untuk interaksi pengguna
+%% bar       : plot batang (x adalah batas interval, y adalah nilai interval)
+%% histogram : memplot frekuensi x dalam n sub-interval
+%% distribution=n : memplot distribusi x dengan n sub-interval
+%% even      : gunakan nilai antaran (inter) untuk histogram otomatis.
+%% steps     : memplot fungsi sebagai fungsi tangga (langkah) (steps=1,2)
+%% adaptive  : gunakan plot adaptif (n adalah jumlah langkah minimal)
+%% level     : plot garis level dari fungsi implisit dengan dua variabel
+%% outline   : menggambar batas rentang level.
+% 
+%% Jika nilai level adalah matriks 2xn, rentang dari level akan digambar
+%% di dalam warna menggunakan gaya isian (fill style) yang diberikan. Jika outline true, itu
+%% akan digambar dalam warna kontur. Dengan menggunakan fitur ini, wilayah dari
+%% f(x,y) antara batas dapat ditandai.
+% 
+%% hue       : tambahkan corak (hue) warna pada plot level untuk menunjukkan nilai
+%%             fungsi
+%% contour   : Gunakan plot level dengan level otomatis
+%% nc        : jumlah garis level otomatis
+%% title     : judul plot (bawaan "")
+%% xl, yl    : label untuk sumbu-x dan -y
+%% smaller   : jika >0, akan ada lebih banyak ruang di sebelah kiri untuk label.
+%% vertical  :
+%%   Menghidupkan atau mematikan label vertikal. Ini mengubah variabel global
+%%   verticallabels secara lokal untuk satu plot. Nilai 1 hanya mengatur teks
+%%   vertikal, nilai 2 menggunakan label numerik vertikal di sumbu y.
+%% filled    : mengisi (memblok) plot dari kurva
+%% fillcolor : warna isi untuk batang dan kurva terisi
+%% outline   : batas untuk poligon terisi
+%% logplot   : mengatur plot logaritmik
+%%             1 = logplot pada y,
+%%             2 = logplot pada xy,
+%%             3 = logplot pada x
+%% own       :
+%%   Sebuah string, yang menunjuk pada rutinitas plot mandiri. Dengan >user, Anda mendapatkan
+%%   interaksi pengguna yang sama seperti di plot2d. Rentang akan diatur
+%%   sebelum tiap panggilan ke fungsi Anda.
+%% maps      : memetakan ekspresi (0 lebih cepat), fungsi selalu dipetakan.
+%% contourcolor : warna garis kontur
+%% contourwidth : lebar garis kontur
+%% clipping  : mengalihkan kliping (bawaannya adalah true)
+%% title     :
+%%   Ini dapat digunakan untuk mendeskripsikan plot. Judul akan muncul di atas
+%%   plot. Selain itu, label untuk sumbu x dan y dapat ditambahkan dengan
+%%   xl="string" atau yl="string". Label lain dapat ditambahkan dengan
+%%   fungsi label() atau labelbox(). Judul tersebut dapat berupa string
+%%   unicode atau gambar rumus Latex.
+%% cgrid     :
+%%   Menentukan jumlah garis kisi untuk plot kisi kompleks.
+%%   Harusnya merupakan pembagi dari ukuran matriks dikurangi 1 (jumlah
+%%   sub-interval). cgrid dapat berupa vektor [cx,cy].
+% 
+% Gambaran Umum
+% 
+% Fungsi ini dapat memplot
+% 
+% - ekspresi, koleksi panggilan (call collections), atau fungsi dengan satu variabel,
+%% - kurva parametrik,
+%% - data x berlawanan data y,
+%% - fungsi implisit,
+%% - plot batang,
+%% - kisi kompleks,
+%% - poligon.
+% 
+% Jika sebuah fungsi atau ekspresi untuk xv diberikan, plot2d() akan menghitung
+%% nilai-nilai dalam rentang yang diberikan menggunakan fungsi atau ekspresi tersebut. Ekspresi
+%% tersebut haruslah ekspresi dalam variabel x. Rentangnya harus
+%% didefinisikan dalam parameter a dan b kecuali rentang bawaan
+%% [-2,2] harus digunakan. Rentang-y akan dihitung secara otomatis,
+%% kecuali c dan d ditentukan, atau radius r, yang menghasilkan rentang
+%% [-r,r] untuk x dan y. Untuk plot dari fungsi, plot2d akan menggunakan
+%% evaluasi adaptif pada fungsi tersebut secara bawaan. Untuk mempercepat
+%% plot untuk fungsi rumit, matikan hal ini dengan <adaptive, dan
+%% secara opsional turunkan jumlah interval n. Selain itu, plot2d()
+%% akan secara bawaan menggunakan pemetaan (mapping). Yakni, ia akan menghitung elemen plot
+%% demi elemen. Jika ekspresi atau fungsi Anda dapat menangani vektor x
+%% secara langsung, Anda dapat mematikannya dengan <maps untuk evaluasi yang lebih cepat.
+% 
+% Perhatikan bahwa plot adaptif selalu dihitung elemen demi elemen.
+%% Jika fungsi atau ekspresi untuk xv maupun yv keduanya ditentukan,
+%% plot2d() akan menghitung kurva dengan nilai-nilai xv sebagai koordinat-x
+%% dan nilai-nilai yv sebagai koordinat-y. Dalam kasus ini, rentang harus
+%% didefinisikan untuk parameter menggunakan xmin, xmax. Ekspresi yang terkandung
+%% dalam string harus selalu menjadi ekspresi di dalam variabel parameter x.

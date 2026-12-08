@@ -1,0 +1,165 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible
+}
+
+\title{\textbf{Pengenalan Software-software Matematika} \\
+\large Menelusuri Jejak Sejarah, Ekosistem Software, dan Relevansinya bagi Riset Matematika Murni}
+\author{Fawwaz Dhiya'ulhaq \\ NIM: 25030630077 \\ Yogyakarta}
+\date{4 Desember}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Software di Matematika Murni}
+
+\textbf{Prompt (Instruksi) 1:} \textit{"carikan materi matematik software untuk menunjang mata kuliah aplikasi komputer prodi matematika murni"}
+
+Dari jawaban AI yang saya dapatkan, saya menyadari bahwa ekosistem komputasi matematika terbagi ke dalam beberapa ``kuadran'' fungsional. Komputer tidak memproses semua cabang matematika dengan cara yang sama. AI merincikan empat pilar utama yang sangat krusial untuk menunjang perkuliahan:
+
+\begin{enumerate}
+    \item \textbf{Sistem Aljabar Komputer (CAS - Computer Algebra System)} \\
+    Kalkulator biasa dan bahasa pemrograman standar memproses angka menggunakan sistem \textit{floating-point} (desimal). Jika kita menghitung $1 \div 3$, komputer biasa menghasilkan $0.333333$. Bagi matematika murni, ini adalah sebuah galat (\textit{error}) fatal. Sistem Aljabar Komputer (seperti Mathematica, Maple, dan SageMath) dirancang untuk memanipulasi simbol secara eksak. CAS akan tetap menjawab $\frac{1}{3}$. Lebih jauh lagi, CAS memanipulasi variabel abstrak (seperti $x$ dan $y$) untuk menyelesaikan integral lipat, diferensial parsial, dan merender topologi ruang.
+
+    \item \textbf{Komputasi Numerik dan Statistika} \\
+    Ketika kita berhadapan dengan analisis probabilitas, teori graf terapan, atau model regresi skala besar, solusi eksak kadang tidak bisa dirumuskan. Di sinilah bahasa komputasi murni seperti Python dan R masuk. Keduanya menggunakan pendekatan algoritmik untuk melakukan iterasi pencarian akar fungsi, atau menguji hipotesis statistika dari ribuan titik data.
+
+    \item \textbf{Aljabar Abstrak dan Matematika Diskrit} \\
+    Cabang ini sangat spesifik. Perangkat lunak seperti GAP (\textit{Groups, Algorithms, Programming}) dirancang murni untuk meneliti teori grup, gelanggang (\textit{ring}), dan lapangan (\textit{field}). Ini adalah ranah di mana angka tidak lagi bermakna, melainkan relasi dan sifat simetri dari sebuah himpunan.
+
+    \item \textbf{Sistem Tata Letak Tipografi Ilmiah (\LaTeX)} \\
+    Menulis pembuktian matematika menggunakan Microsoft Word adalah proses yang menyiksa dan tidak standar. \LaTeX{} diajarkan sebagai bahasa pemrograman berbasis \textit{markup} yang murni berfungsi sebagai mesin pencetak dokumen ilmiah berstandar tinggi.
+\end{enumerate}
+
+\textbf{Sumber Rujukan (Bagian 1):}
+\begin{itemize}
+    \item Abelson, H., \& Sussman, G. J. (1996). \textit{Structure and Interpretation of Computer Programs}. (Menguraikan abstraksi data vs prosedur matematis).
+    \item Dokumentasi Resmi \textit{The Sage Manual} (sagemath.org).
+\end{itemize}
+
+\section{Menelusuri Sejarah: Evolusi Komputasi Matematika}
+
+\textbf{Prompt (Instruksi) 2:} \textit{"review sejarah software matematika dari era sebelum ada sampai sekarang dengan berbagai peristiwa, kejadian serta fase perkembangannya"}
+
+\subsection*{Fase 1: Era Pra-Digital dan Mekanika (Abad ke-19)}
+Jauh sebelum layar monitor ditemukan, komputasi dilakukan secara manual oleh para pekerja (mayoritas perempuan) yang secara harfiah disebut sebagai ``Komputer''. Mereka menghitung tabel logaritma dan lintasan peluru dengan tangan. Revolusi mekanik pertama dicetuskan oleh Charles Babbage melalui rancangan \textit{Analytical Engine}. Namun, sosok yang paling visioner adalah Ada Lovelace. Ia menyadari bahwa jika sebuah mesin bisa memanipulasi angka, maka dengan logika yang tepat, ia bisa memanipulasi simbol matematika apa pun. Lovelace menciptakan algoritma pertama, meletakkan dasar bagi sains komputasi.
+
+\subsection*{Fase 2: Bahasa Mesin dan Lahirnya Numerik (1940-an -- 1950-an)}
+Di era Perang Dunia II, komputer tabung hampa seperti ENIAC lahir. Pemrogramannya dilakukan dengan menyambungkan kabel secara fisik atau mengetik biner. Transisi paling krusial terjadi pada 1957 ketika IBM meluncurkan FORTRAN (\textit{Formula Translation}). Ilmuwan akhirnya bisa mengetik rumus ke dalam komputer. Namun, batasannya sangat jelas: komputer di era ini ``buta huruf'' terhadap aljabar. Ia hanya bisa memproses angka dan logika sekuensial.
+
+\subsection*{Fase 3: Transisi Menuju Manipulasi Simbolik (1960-an -- 1970-an)}
+Matematikawan mulai menuntut komputer untuk memecahkan polinomial abstrak, bukan sekadar menghitung kalkulator desimal. Menggunakan bahasa LISP, ilmuwan di MIT membangun MACSYMA (pionir CAS pertama). Komputer akhirnya diajarkan untuk memahami struktur pohon sintaksis dari sebuah fungsi aljabar. Ia bisa melakukan faktorisasi persamaan derajat tinggi dan mencari integral tanpa harus merubahnya menjadi angka.
+
+\subsection*{Fase 4: Krisis Tipografi dan Komersialisasi Massal (1980-an)}
+Di era ini, komputasi bergeser ke personal komputer (PC). Namun ada masalah besar di kalangan akademisi murni: kualitas cetak jurnal matematika sangat buruk.
+
+Pada tahun 1978, seorang ilmuwan komputer, Donald Knuth, menunda penulisan buku utamanya selama sepuluh tahun hanya untuk menciptakan \TeX. Ia merancang sistem tata letak di mana komputer meletakkan simbol integral, matriks, dan batas atas/bawah layaknya ``kotak dan lem'' (\textit{boxes and glue}) dengan presisi piksel. \LaTeX{} kemudian disempurnakan oleh Leslie Lamport pada 1984.
+
+Secara paralel, perangkat lunak komersial merajai pasar. MATLAB dirilis (1984) untuk mengatasi pengerjaan matriks linier, dan Mathematica (1988) membawa revolusi antarmuka Notebook yang interaktif.
+
+\subsection*{Fase 5: Demokratisasi Open Source dan Asisten Pembuktian (1990-an -- Sekarang)}
+Frustrasi dengan harga lisensi \textit{software} komersial, akademisi membangun perlawanan \textit{open source}:
+\begin{itemize}
+    \item Bahasa R dirilis pada 1993, merevolusi cara matematikawan meneliti statistika.
+    \item Bahasa Python yang universal diadopsi besar-besaran, memunculkan paket seperti SageMath dan SymPy yang memungkinkan mahasiswa murni mengakses komputasi simbolik tingkat tinggi secara gratis lewat IDE (\textit{Integrated Development Environment}) seperti VS Code.
+\end{itemize}
+
+Di era modern saat ini, kita memasuki masa Verifikasi Formal. Perangkat lunak seperti \textit{Lean Theorem Prover} tidak lagi digunakan untuk menghitung, melainkan untuk mengevaluasi apakah logika pembuktian suatu teorema matematika memiliki cacat atau kontradiksi yang luput dari pandangan manusia.
+
+\textbf{Sumber Rujukan (Bagian 2):}
+\begin{itemize}
+    \item Knuth, D. E. (1984). \textit{The TeXbook}. Addison-Wesley. (Membahas sejarah algoritma tipografi).
+    \item Moses, J. (2012). ``Macsyma: A Personal History''. \textit{Journal of Symbolic Computation}.
+    \item Lovelace, A. (1843). \textit{Sketch of The Analytical Engine, with notes}.
+\end{itemize}
+
+\section{Mengapa Kita Mempelajari Ini?}
+
+\textbf{Prompt (Instruksi) 3:} \textit{"apa korelasi sejarah sofware mateamatik dengan pengantar awal matakuliah aplikasi komputer di prodi matematika murni"}
+
+\begin{enumerate}
+    \item \textbf{Melegitimasi ``Matematika Eksperimental''} \\
+    Pada tahun 1976, dunia matematika murni diguncang oleh pembuktian Teorema Empat Warna. Konjektur yang berusia seabad itu akhirnya dibuktikan, bukan oleh penalaran manusia murni, melainkan oleh komputer yang mengecek ribuan kasus kombinatorika graf. Peristiwa ini membuka mata bahwa komputer adalah ``mikroskop'' bagi matematikawan. Mahasiswa semester awal diajarkan \textit{software} agar mereka bisa bereksperimen dengan deret, limit, atau fungsi, mengamati polanya, dan baru kemudian menyusun bukti analitiknya di atas kertas.
+
+    \item \textbf{Membongkar Miskonsepsi Penggunaan Alat} \\
+    Sejarah mengajarkan kita untuk menggunakan alat yang tepat. Jika saya sedang mempelajari Statistika, saya harus merancang alur logika menggunakan R, karena sejarahnya R diciptakan spesifik untuk analisis probabilitas. Jika saya sedang memecahkan Kalkulus, saya beralih ke Python (SymPy) atau Mathematica. Dan saya wajib belajar \LaTeX{} karena itu adalah satu-satunya bahasa komunikasi global yang mempresentasikan estetika logika matematika murni.
+\end{enumerate}
+
+\textbf{Sumber Rujukan (Bagian 3):}
+\begin{itemize}
+    \item Appel, K., \& Haken, W. (1977). ``Every Planar Map is Four Colorable''. \textit{Bulletin of the American Mathematical Society}.
+\end{itemize}
+
+\section{Komparasi Teknis dan Implementasi Koding}
+
+\textbf{Prompt (Instruksi) 4:} \textit{"compare math software serta penjelasan kekurangan dan kelebihannya serta sedikit review sejarah terbuatnya... buatkan contoh simple dalam penggunaan..."}
+
+Berikut adalah matriks komparasi perangkat lunak matematika:
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Perangkat Lunak \& Ekosistem} & \textbf{Keunggulan Esensial (Konteks Riset Matematika)} & \textbf{Kekurangan \& Titik Buta Keterbatasan} \\
+\midrule
+\textbf{Python (Open Source)} \newline SymPy, Pandas, SageMath & Universal, ringan, dan gratis. Sangat direkomendasikan untuk pengembangan sistem lokal di VS Code. Memaksa kita menulis alur berpikir prosedural. Sangat luar biasa dalam menggabungkan manipulasi simbolik (kalkulus eksak) dan manajemen matriks/dataset. & Manajemen \textit{virtual environment} sering membingungkan bagi pemula. Kecepatan komputasi eksak berskala masif terkadang kalah dengan bahasa pemrograman level rendah (C/C++) atau \textit{software} proprietari. \\
+\midrule
+\textbf{Bahasa R (Open Source)} \newline Tidyverse, CRAN & Rajanya analisis probabilitas, model linear (regresi), dan visualisasi data matematis. Memiliki sintaks berantai (\textit{piping}) yang rapi, sangat efisien untuk memanipulasi vektor dan matriks statistika. & Sangat \textit{niche} (spesifik). Tidak didesain untuk pembuktian teori graf, kalkulus eksak, atau aljabar abstrak. Kurva belajar sintaks dasar R agak berbeda dari bahasa logika pada umumnya. \\
+\midrule
+\textbf{\LaTeX{} (Open Source)} \newline Overleaf, TeXstudio & Standar \textit{de facto} internasional untuk tata letak. Menjamin kerataan sempurna pada struktur \textit{Theorem-Proof}, perenderan persamaan integral ganda, matriks berordo bebas, dan rujukan silang daftar pustaka. & Tidak memiliki kapabilitas komputasi apa pun (ini murni mesin ketik). Berbasis \textit{markup}, yang mengharuskan kita mengompilasi kode program hanya untuk melihat hasil visual dokumen (WYSIWYM -- \textit{What You See Is What You Mean}). \\
+\midrule
+\textbf{Mathematica \& MATLAB} \newline (Komersial/Berbayar) & Mathematica merajai Aljabar Abstrak dan visualisasi topologi dengan kapabilitas mesin CAS tercepat di dunia. MATLAB adalah monster untuk komputasi persamaan diferensial numerik berkecepatan tinggi. & Harga lisensi yang eksklusif, ukuran instalasi berpuluh-puluh gigabyte, dan format file proprietari (tertutup) yang mengunci pengguna dalam satu ekosistem (\textit{vendor lock-in}). \\
+\bottomrule
+\end{tabularx}
+\caption{Perbandingan Ekosistem Perangkat Lunak Matematika}
+\end{table}
+
+\subsection*{Contoh Implementasi Kode (Prosedural \& Presisi)}
+Sebagai mahasiswa yang menyukai logika struktural yang rapi (tanpa menggunakan variabel global atau konfigurasi modul yang memusingkan), saya memvalidasi cara kerja \textit{software} di atas melalui kode sederhana:
+
+\textbf{1. Komputasi Simbolik Murni dengan Python (VS Code)} \\
+Kode di bawah dirancang secara \textit{procedural programming}. Ini berarti kita membungkus fungsionalitas ke dalam sebuah blok fungsi terpisah untuk memastikan tidak ada konflik memori secara global. Kasus ini mencari nilai eksak integral.
+
+\begin{lstlisting}[language=Python]
+# Dieksekusi secara lokal menggunakan Python di VS Code
+import sympy as sp
+
+def kalkulasi_integral_eksak():
+    # Deklarasi variabel simbolik murni (bukan nilai numerik)
+    x = sp.Symbol('x')
+
+    # Membangun persamaan f(x) = x^2 * sin(x)
+    persamaan = (x**2) * sp.sin(x)
+
+    # Mengeksekusi integrasi terhadap variabel x
+    hasil_integral = sp.integrate(persamaan, x)
+
+    print("Fungsi Asal    : ", persamaan)
+    print("Hasil Integral : ", hasil_integral)
+
+# Memanggil fungsi
+if __name__ == "__main__":
+    kalkulasi_integral_eksak()
+\end{lstlisting}
+
+\end{document}

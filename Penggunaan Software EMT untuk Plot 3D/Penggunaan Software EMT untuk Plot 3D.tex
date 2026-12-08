@@ -1,0 +1,1197 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{img/}}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\color{black}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+}
+
+\lstset{
+    basicstyle=\ttfamily\small\color{black},
+    breaklines=true,
+    frame=single,
+    columns=fullflexible
+}
+
+\title{\textbf{Penggunaan Software EMT untuk Plot 3D}}
+\author{Fawwaz Dhiya'ulhaq \\ NIM: 25030630077 \\ Yogyakarta}
+\date{4 Desember}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Menggambar Plot 3D dengan Euler}
+Ini adalah pengenalan plot 3D di Euler. Kita memerlukan fungsi plot 3D untuk menggambar suatu fungsi dengan dua variabel:
+\begin{itemize}
+    \item \texttt{plot3d(f)}: menggambar grafik fungsi $f(x,y)$ dalam 3D.
+    \item \texttt{plot3d(x,y,z)}: menggambar permukaan dari matriks koordinat $x, y, z$.
+\end{itemize}
+Secara bawaan, fungsi akan dipetakan pada grid persegi panjang dengan pembagian sumbu $x$ dan $y$ yang sama. Titik-titik grid dihubungkan menggunakan warna berbeda untuk sisi atas dan sisi bawah permukaan.
+
+\begin{lstlisting}
+>plot3d("x^2+y^2"):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-001]}\vspace{1.2cm}}}
+\end{center}
+
+Kita dapat mengubah rasio aspek (\texttt{aspect}), sudut pandang (\texttt{angle}), ketinggian pandang (\texttt{height}), dan perbesaran (\texttt{zoom}) pada fungsi \texttt{plot3d}:
+\begin{lstlisting}
+>plot3d("x^2+y^2",distance=3,zoom=2,angle=pi/6,height=pi/6):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-002]}\vspace{1.2cm}}}
+\end{center}
+
+Pengaturan batas sumbu koordinat menggunakan parameter \texttt{xmin}, \texttt{xmax}, \texttt{ymin}, \texttt{ymax}, \texttt{zmin}, dan \texttt{zmax}:
+\begin{lstlisting}
+>plot3d("x^2+y^2",xmin=0,xmax=2,ymin=0,ymax=2,zmin=0,zmax=5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-003]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Fungsi Dua Variabel}
+Untuk menggambar grafik fungsi dua variabel $f(x,y)$, kita dapat langsung menuliskan ekspresi fungsinya sebagai string maupun nama fungsi yang telah didefinisikan sebelumnya.
+\begin{lstlisting}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-004]}\vspace{1.2cm}}}
+\end{center}
+
+Kita juga dapat menggunakan \texttt{f(x,y)} yang didefinisikan dengan operator \texttt{:=} serta mengatur kerapatan grid menggunakan parameter \texttt{n}:
+\begin{lstlisting}
+>function f(x,y) := exp(-(x^2+y^2))*cos(2*x)*cos(2*y)
+>plot3d("f",-2,2,-2,2,n=80):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-005]}\vspace{1.2cm}}}
+\end{center}
+
+Penggunaan opsi \texttt{>hue} menghasilkan pewarnaan kontinu berdasarkan nilai ketinggian $z$ tanpa garis jaring (\textit{mesh}), atau dipadukan dengan garis kontur:
+\begin{lstlisting}
+>plot3d("f",-2,2,-2,2,n=80,>hue,>levels,light=[1,1,1]):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-006]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x^2-y^2",-2,2,-2,2,>hue,>spectral):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-007]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x*y*exp(-x^2-y^2)",-2,2,-2,2,>hue,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-008]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Plot Kontur dan Kepadatan}
+Plot kontur (\textit{contour plot}) dan plot kepadatan (\textit{density plot}) memproyeksikan ketinggian permukaan 3D ke bidang datar $(x,y)$:
+\begin{lstlisting}
+>plot3d("x^2+2*y^2",-2,2,-2,2,>contour,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-009]}\vspace{1.2cm}}}
+\end{center}
+
+Kita dapat menentukan daftar nilai level kontur secara eksplisit dengan parameter \texttt{level}:
+\begin{lstlisting}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi,level=-0.8:0.2:0.8,>contour):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-010]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x^3-3*x*y^2",-2,2,-2,2,>hue,>contour,n=80):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-011]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot2d("x^2+y^2",r=2,level=0.5:0.5:4,>contour):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-012]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Plot Implisit 3D}
+Untuk menggambar permukaan implisit $F(x,y,z) = 0$ dalam ruang 3D, gunakan parameter \texttt{>implicit} pada perintah \texttt{plot3d}:
+\begin{lstlisting}
+>plot3d("x^2+y^2+z^2-1",r=1.2,>implicit):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-013]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("(x^2+y^2+z^2)^2-4*(x^2+y^2)",r=2.2,>implicit,n=40):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-014]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x^2+y^2-z^2-0.2",r=2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-015]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x^2+y^2-z^2+0.2",r=2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-016]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x^3+y^3+z^3-3*x*y*z-1",r=2,>implicit,n=40):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-017]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Memplot Data Matriks 3D}
+Permukaan 3D dapat dibentuk langsung dari matriks koordinat $X, Y, Z$ yang dibangkitkan melalui fungsi \texttt{field(x,y)}:
+\begin{lstlisting}
+>x=-1:0.1:1; y=x';
+>Z=x^2-y^2;
+>plot3d(x,y,Z):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-018]}\vspace{1.2cm}}}
+\end{center}
+
+Menggunakan \texttt{field} untuk membangun grid dua dimensi secara langsung:
+\begin{lstlisting}
+>{X,Y}=field(-2:0.1:2,-2:0.1:2);
+>Z=sin(X^2+Y^2);
+>plot3d(X,Y,Z,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-019]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Permukaan Parametrik}
+Suatu permukaan parametrik didefinisikan oleh tiga fungsi koordinat $x(u,v)$, $y(u,v)$, dan $z(u,v)$. Misalnya untuk menggambar bola, torus, atau pita M\"obius:
+\begin{lstlisting}
+>{u,v}=field(0:0.1:2*pi,0:0.1:pi);
+>X=cos(u)*sin(v); Y=sin(u)*sin(v); Z=cos(v);
+>plot3d(X,Y,Z,>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-020]}\vspace{1.2cm}}}
+\end{center}
+
+Menggambar torus (donat 3D) dengan jari-jari utama $R=2$ dan jari-jari penampang $r=0.7$:
+\begin{lstlisting}
+>{u,v}=field(0:0.1:2*pi,0:0.1:2*pi);
+>R=2; r=0.7;
+>X=(R+r*cos(v))*cos(u); Y=(R+r*cos(v))*sin(u); Z=r*sin(v);
+>plot3d(X,Y,Z,>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-021]}\vspace{1.2cm}}}
+\end{center}
+
+Menggambar pita M\"obius:
+\begin{lstlisting}
+>{u,v}=field(0:0.1:2*pi,-0.5:0.1:0.5);
+>X=(1+v*cos(u/2))*cos(u); Y=(1+v*cos(u/2))*sin(u); Z=v*sin(u/2);
+>plot3d(X,Y,Z,>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-022]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>{u,v}=field(-2:0.1:2,-2:0.1:2);
+>X=u; Y=v; Z=u*v;
+>plot3d(X,Y,Z,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-023]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>{u,v}=field(0:0.1:4*pi,0:0.1:2*pi);
+>X=(2+cos(v))*cos(u); Y=(2+cos(v))*sin(u); Z=u/2+sin(v);
+>plot3d(X,Y,Z,>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-024]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Anaglyph 3D (Kacamata Merah-Cyan)}
+EMT mendukung tampilan stereoskopik \textit{anaglyph} menggunakan parameter \texttt{>anaglyph} yang dapat dilihat dengan kacamata 3D merah-cyan:
+\begin{lstlisting}
+>plot3d("x^2-y^2",-2,2,-2,2,>anaglyph):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-025]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi,>anaglyph,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-026]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("exp(-(x^2+y^2))*cos(3*x)",-2,2,-2,2,>anaglyph,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-027]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Menggambar Kurva dan Titik dalam Ruang 3D}
+Untuk menggambar kurva ruang $(x(t), y(t), z(t))$ maupun sekumpulan titik diskrit dalam koordinat 3D, gunakan parameter \texttt{>wire} atau \texttt{>points}:
+\begin{lstlisting}
+>t=0:0.05:6*pi;
+>x=cos(t); y=sin(t); z=t/(2*pi);
+>plot3d(x,y,z,>wire,linewidth=2,color=blue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-028]}\vspace{1.2cm}}}
+\end{center}
+
+Menggambar kurva simpul \textit{trefoil} dalam ruang 3D:
+\begin{lstlisting}
+>t=0:0.02:2*pi;
+>x=sin(t)+2*sin(2*t); y=cos(t)-2*cos(2*t); z=-sin(3*t);
+>plot3d(x,y,z,>wire,linewidth=3,color=red):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-029]}\vspace{1.2cm}}}
+\end{center}
+
+Menggambar sebaran titik acak 3D menggunakan \texttt{>points}:
+\begin{lstlisting}
+>P=normal(3,200);
+>plot3d(P[1],P[2],P[3],>points,style="o"):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-030]}\vspace{1.2cm}}}
+\end{center}
+
+Menggabungkan permukaan dengan kurva 3D menggunakan opsi \texttt{>add}:
+\begin{lstlisting}
+>plot3d("x^2+y^2",-1.5,1.5,-1.5,1.5,>hue); ...
+ t=0:0.05:2*pi; ...
+ plot3d(cos(t),sin(t),cos(t)^2+sin(t)^2,>wire,linewidth=3,color=red,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-031]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi,>hue); ...
+ t=-pi:0.05:pi; ...
+ plot3d(t,t,sin(t)*cos(t),>wire,linewidth=3,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-032]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Warna, Pencahayaan, dan Bayangan}
+Kita dapat mengatur arah sumber cahaya dengan vektor \texttt{light=[lx,ly,lz]}, warna permukaan, serta gaya jaring:
+\begin{lstlisting}
+>plot3d("exp(-(x^2+y^2))",-2,2,-2,2,>hue,light=[1,0,1],color=green):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-033]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("exp(-(x^2+y^2))",-2,2,-2,2,>hue,light=[-1,1,0.5],color=yellow):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-034]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("sin(x^2+y^2)/(x^2+y^2+0.1)",-3,3,-3,3,>hue,>spectral,n=80):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-035]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("cos(x)*cos(y)",-pi,pi,-pi,pi,color=cyan,fcolor=orange):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-036]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x^2-y^2",-2,2,-2,2,>hue,>transparent):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-037]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Kotak Sumbu, Label, dan Judul}
+Menambahkan judul grafik (\texttt{title}), label sumbu (\texttt{xl}, \texttt{yl}, \texttt{zl}), serta mengatur tampilan kotak pembatas (\texttt{>frame}, \texttt{>axis}):
+\begin{lstlisting}
+>plot3d("x^2+y^2",-2,2,-2,2,>hue,title="Paraboloid",xl="Sumbu X",yl="Sumbu Y",zl="Sumbu Z"):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-038]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("sin(x)+cos(y)",-pi,pi,-pi,pi,>hue,<frame,>axis):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-039]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x*y",-2,2,-2,2,>hue,grid=5,>box):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-040]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Menggambar Beberapa Permukaan Sekaligus}
+Dua atau lebih permukaan 3D dapat digabungkan dalam satu kanvas koordinat menggunakan parameter \texttt{>add}:
+\begin{lstlisting}
+>plot3d("x^2+y^2",-1.5,1.5,-1.5,1.5,color=blue); ...
+ plot3d("2-x^2-y^2",-1.5,1.5,-1.5,1.5,color=red,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-041]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>plot3d("x+y",-2,2,-2,2,color=green); ...
+ plot3d("x^2-y^2",-2,2,-2,2,>hue,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-042]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>{u,v}=field(0:0.1:2*pi,0:0.1:pi); ...
+ plot3d(cos(u)*sin(v),sin(u)*sin(v),cos(v),color=cyan,scale=1.5); ...
+ plot3d(1.5+0.8*cos(u)*sin(v),0.8*sin(u)*sin(v),0.8*cos(v),color=yellow,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-043]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Rendering Fotorealistik dengan POV-Ray}
+Euler Math Toolbox terintegrasi dengan \textbf{POV-Ray} untuk menghasilkan visualisasi 3D fotorealistik dengan bayangan tajam, pantulan cahaya, dan tekstur permukaan. Fungsi tingkat tinggi \texttt{pov3d} memiliki sintaks yang mirip dengan \texttt{plot3d}:
+\begin{lstlisting}
+>pov3d("x^2+y^2",xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=0,zmax=2,zoom=3):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-044]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>pov3d("sin(x)*cos(y)",-pi,pi,-pi,pi,zoom=3.5,angle=40°,height=30°):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-045]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>pov3d("exp(-(x^2+y^2))*cos(2*x)*cos(2*y)",-2,2,-2,2,n=80,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-046]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>pov3d("x^2-y^2",-1.5,1.5,-1.5,1.5,look=povlook(red,0.3),zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-047]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>pov3d("x*y*exp(-x^2-y^2)",-2,2,-2,2,>spectral,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-048]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>{u,v}=field(0:0.1:2*pi,0:0.1:2*pi); ...
+ X=(2+0.7*cos(v))*cos(u); Y=(2+0.7*cos(v))*sin(u); Z=0.7*sin(v); ...
+ pov3d(X,Y,Z,look=povlook(gold,0.2),zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-049]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>pov3d("x^2+y^2+z^2-1",r=1.2,>implicit,look=povlook(blue,0.4),zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-050]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Pemrograman Objek Kustom di POV-Ray}
+Selain menggunakan \texttt{pov3d}, kita dapat menyusun adegan POV-Ray secara langsung dengan blok \texttt{povstart()} hingga \texttt{povend()}:
+\begin{lstlisting}
+>povstart(angle=45°,height=30°,zoom=3.5); ...
+ writeln(povsphere([0,0,0],1,povlook(red,0.2))); ...
+ writeln(povcylinder([-1.5,0,0],[1.5,0,0],0.3,povlook(blue,0.2))); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-051]}\vspace{1.2cm}}}
+\end{center}
+
+Menggambar kotak, kerucut, dan bidang pantul di POV-Ray:
+\begin{lstlisting}
+>povstart(angle=50°,height=25°,zoom=4); ...
+ writeln(povbox([-1,-1,0],[1,1,1],povlook(green,0.3))); ...
+ writeln(povcone([0,0,1],0.8,[0,0,2.2],0,povlook(yellow,0.2))); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-052]}\vspace{1.2cm}}}
+\end{center}
+
+Permukaan isosurface dan operasi himpunan (CSG) pada POV-Ray:
+\begin{lstlisting}
+>povstart(angle=70°,height=50°,zoom=4); ...
+ writeln(povsurface("(pow(x*x+y*y-0.01,2)+pow(z*z-1,2))*(pow(y*y+z*z-0.01,2)+pow(x*x-1,2))*(pow(z*z+x*x-0.01,2)+pow(y*y-1,2))-0.1",povlook(red))); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-053]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>povstart(angle=40°,height=35°,zoom=4); ...
+ s1=povsphere([0,0,0],1.2); ...
+ b1=povbox([-0.9,-0.9,-0.9],[0.9,0.9,0.9]); ...
+ writeln(povintersection([s1,b1],povlook(cyan,0.3))); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-054]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>povstart(angle=40°,height=35°,zoom=4); ...
+ s1=povsphere([0,0,0],1.2); ...
+ c1=povcylinder([0,0,-1.5],[0,0,1.5],0.6); ...
+ writeln(povdifference(s1,c1,povlook(orange,0.3))); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-055]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+>povstart(angle=45°,height=30°,zoom=4); ...
+ writeln(povtorus([0,0,0],[0,0,1],1.2,0.4,povlook(magenta,0.3))); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-056]}\vspace{1.2cm}}}
+\end{center}
+
+Membuat objek \textit{mesh} segitiga dengan \texttt{povtriangles} dan irisan bidang untuk visualisasi optimasi berkendala $xy$ dengan syarat $x+y=1$:
+\begin{lstlisting}
+>povstart(angle=-10°,center=[0.5,0.5,0.5],zoom=7);
+>x=0:0.02:1; y=x'; z=x*y; vx=-y; vy=-x; vz=1;
+>mesh=povtriangles(x,y,z,"",vx,vy,vz);
+>cl=povdisc([0.5,0.5,0],[1,1,0],2); ...
+ ll=povdisc([0,0,1/4],[0,0,1],2);
+>writeln(povdifference(mesh,povunion([cl,ll]),povlook(green)));
+>writeln(povintersection([mesh,cl],povlook(red))); ...
+ writeln(povintersection([mesh,ll],povlook(gray)));
+>writeln(povpoint([1/2,1/2,1/4],povlook(gray),size=2*defaultpointsize));
+>writeAxes(0,1,0,1,0,1,d=0.015); ...
+ povend();
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-057]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Eksplorasi dan Variasi Grafik 3D Lanjutan}
+Berikut adalah rangkaian visualisasi lanjutan untuk berbagai variasi fungsi permukaan, kontur, proyeksi, kurva parametrik ruang, bidang singgung, serta pemodelan objek 3D pada Euler Math Toolbox:
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-58
+>plot3d("cos(sqrt(x^2+y^2))",-6,6,-6,6,>hue,n=80):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-058]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-59
+>plot3d("sin(x)*sin(y)",-pi,pi,-pi,pi,>hue,>levels):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-059]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-60
+>plot3d("x^4+y^4-4*x*y",-1.5,1.5,-1.5,1.5,>hue,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-060]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-61
+>plot3d("(x^2+3*y^2)*exp(-x^2-y^2)",-2.5,2.5,-2.5,2.5,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-061]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-62
+>plot3d("atan(x*y)",-3,3,-3,3,>hue,>spectral):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-062]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-63
+>plot3d("x^2/(x^2+y^2+0.2)",-2,2,-2,2,>hue,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-063]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-64
+>plot3d("log(x^2+y^2+0.5)",-2,2,-2,2,>hue,>contour):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-064]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-65
+>plot3d("abs(x)+abs(y)",-2,2,-2,2,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-065]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-66
+>plot3d("max(abs(x),abs(y))",-2,2,-2,2,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-066]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-67
+>plot3d("sin(x+y)*cos(x-y)",-pi,pi,-pi,pi,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-067]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-68
+>plot3d("exp(-0.5*(x^2+y^2))*sin(4*sqrt(x^2+y^2))",-3,3,-3,3,>hue,n=80):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-068]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-69
+>plot3d("x*y*(x^2-y^2)/(x^2+y^2+0.01)",-2,2,-2,2,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-069]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-70
+>plot3d("cos(x)+cos(y)+cos(x+y)",-pi,pi,-pi,pi,>hue,>spectral):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-070]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-71
+>plot3d("sqrt(max(0,4-x^2-y^2))",-2.2,2.2,-2.2,2.2,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-071]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-72
+>plot3d("sqrt(x^2+y^2)",-2,2,-2,2,>hue,>levels):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-072]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-73
+>plot3d("1/(1+x^2+y^2)",-3,3,-3,3,>hue,>contour):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-073]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-74
+>plot3d("x^3-3*x*y^2",-1.5,1.5,-1.5,1.5,>hue,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-074]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-75
+>plot3d("x^4-6*x^2*y^2+y^4",-1.5,1.5,-1.5,1.5,>hue,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-075]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-76
+>{u,v}=field(0:0.1:2*pi,-1:0.1:1);
+>plot3d(cos(u),sin(u),v,>hue,scale=1.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-076]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-77
+>{u,v}=field(0:0.1:2*pi,0:0.1:2);
+>plot3d(v*cos(u),v*sin(u),v,>hue,scale=1.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-077]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-78
+>{u,v}=field(-pi:0.15:pi,-pi:0.15:pi);
+>plot3d(u-sin(u)*cosh(v),1-cos(u)*cosh(v),4*sin(u/2)*sinh(v/2),>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-078]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-79
+>{u,v}=field(0:0.1:2*pi,-1.5:0.1:1.5);
+>plot3d(cosh(v)*cos(u),cosh(v)*sin(u),sinh(v),>hue,scale=2):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-079]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-80
+>{u,v}=field(-2:0.1:2,-2:0.1:2);
+>plot3d(u-u^3/3+u*v^2,v-v^3/3+v*u^2,u^2-v^2,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-080]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-81
+>plot3d("x^2+y^2-z^2",r=2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-081]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-82
+>plot3d("x^2/4+y^2/2+z^2-1",r=2.2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-082]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-83
+>plot3d("cos(x)+cos(y)+cos(z)",r=pi,>implicit,n=35):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-083]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-84
+>plot3d("sin(x)*cos(y)+sin(y)*cos(z)+sin(z)*cos(x)",r=pi,>implicit,n=35):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-084]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-85
+>plot3d("(x^2+9/4*y^2+z^2-1)^3-x^2*z^3-9/80*y^2*z^3",r=1.5,>implicit,n=40):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-085]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-86
+>t=0:0.02:4*pi;
+>plot3d(t*cos(t),t*sin(t),t,>wire,linewidth=2):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-086]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-87
+>t=0:0.01:2*pi;
+>plot3d(cos(3*t),sin(4*t),sin(5*t),>wire,linewidth=2,color=blue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-087]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-88
+>t=0:0.02:10*pi;
+>plot3d((2+cos(1.5*t))*cos(t),(2+cos(1.5*t))*sin(t),sin(1.5*t),>wire,linewidth=2):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-088]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-89
+>plot3d("sin(2*x)*cos(2*y)",-pi/2,pi/2,-pi/2,pi/2,>hue,>contour):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-089]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-90
+>plot3d("exp(-x^2-y^2)*(x^2-y^2)",-2,2,-2,2,>hue,>spectral):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-090]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-91
+>plot3d("sin(x^2-y^2)",-2,2,-2,2,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-091]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-92
+>plot3d("cos(x*y)",-2.5,2.5,-2.5,2.5,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-092]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-93
+>plot3d("x*exp(-x^2-y^2)",-2.5,2.5,-2.5,2.5,>hue,>levels):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-093]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-94
+>plot3d("y*exp(-x^2-y^2)",-2.5,2.5,-2.5,2.5,>hue,>levels):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-094]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-95
+>plot3d("(x^2-y^2)/(x^2+y^2+0.1)",-2,2,-2,2,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-095]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-96
+>plot3d("2*x*y/(x^2+y^2+0.1)",-2,2,-2,2,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-096]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-97
+>plot3d("sin(x)+sin(y)",-2*pi,2*pi,-2*pi,2*pi,>hue,n=80):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-097]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-98
+>plot3d("cos(x)-cos(y)",-2*pi,2*pi,-2*pi,2*pi,>hue,>spectral):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-098]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-99
+>plot3d("x^2+2*x*y+y^2",-2,2,-2,2,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-099]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-100
+>plot3d("x^2-2*x*y+y^2",-2,2,-2,2,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-100]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-101
+>plot3d("x^3+y^3-3*x*y",-1.5,1.5,-1.5,1.5,>hue,n=60):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-101]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-102
+>plot3d("exp(-0.2*(x^2+y^2))*cos(2*x+2*y)",-3,3,-3,3,>hue,n=70):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-102]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-103
+>plot3d("sin(sqrt(x^2+y^2))/(sqrt(x^2+y^2)+0.01)",-8,8,-8,8,>hue,n=90):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-103]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-104
+>plot3d("tanh(x*y)",-2.5,2.5,-2.5,2.5,>hue,>contour):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-104]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-105
+>plot3d("sinh(x)*cos(y)",-1.5,1.5,-pi,pi,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-105]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-106
+>plot3d("cosh(x)*cos(y)",-1.5,1.5,-pi,pi,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-106]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-107
+>{u,v}=field(0:0.1:2*pi,0:0.1:2*pi);
+>plot3d((3+cos(v))*cos(u),(3+cos(v))*sin(u),sin(v),>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-107]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-108
+>{u,v}=field(0:0.1:2*pi,0:0.1:2*pi);
+>plot3d((2+sin(2*u)*cos(v))*cos(u),(2+sin(2*u)*cos(v))*sin(u),sin(v),>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-108]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-109
+>{u,v}=field(-pi:0.1:pi,-1:0.1:1);
+>plot3d(cos(u)*(2+v*cos(u)),sin(u)*(2+v*cos(u)),v*sin(u),>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-109]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-110
+>{u,v}=field(0:0.1:2*pi,0:0.1:pi);
+>plot3d(2*cos(u)*sin(v),1.5*sin(u)*sin(v),cos(v),>hue,scale=1):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-110]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-111
+>plot3d("x^2+y^2-z",r=2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-111]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-112
+>plot3d("x^2-y^2-z",r=2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-112]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-113
+>plot3d("x*y-z",r=2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-113]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-114
+>plot3d("x^2+y^2+z^2-4",r=2.2,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-114]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-115
+>plot3d("x^4+y^4+z^4-1",r=1.3,>implicit,>hue):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-115]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-116
+>t=0:0.02:6*pi;
+>plot3d(exp(-0.1*t)*cos(t),exp(-0.1*t)*sin(t),0.2*t,>wire,linewidth=2):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-116]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-117
+>t=0:0.02:4*pi;
+>plot3d(sin(t),cos(t),sin(2*t),>wire,linewidth=2):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-117]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-118
+>t=-2:0.02:2;
+>plot3d(t,t^2,t^3,>wire,linewidth=2):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-118]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-119
+>plot3d("x^2+y^2",-1,1,-1,1,>hue); ...
+ plot3d("2*x+2*y-2",-1,1,-1,1,color=yellow,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-119]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-120
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi,>hue); ...
+ plot3d("0.5",-pi,pi,-pi,pi,color=cyan,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-120]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-121
+>plot3d("exp(-(x^2+y^2))",-2,2,-2,2,>hue); ...
+ plot3d("0.3*x+0.4",-2,2,-2,2,color=green,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-121]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-122
+>plot3d("x^2-y^2",-1.5,1.5,-1.5,1.5,>hue); ...
+ plot3d("0",-1.5,1.5,-1.5,1.5,color=gray,>add):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-122]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-123
+>pov3d("cos(sqrt(x^2+y^2))",-5,5,-5,5,n=80,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-123]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-124
+>pov3d("x^2+y^2-z^2-0.2",r=2,>implicit,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-124]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-125
+>pov3d("(x^2+y^2+z^2)^2-4*(x^2+y^2)",r=2.2,>implicit,n=40,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-125]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-126
+>pov3d("sin(x)+cos(y)",-pi,pi,-pi,pi,>spectral,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-126]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-127
+>pov3d("x^3-3*x*y^2",-1.5,1.5,-1.5,1.5,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-127]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-128
+>pov3d("(x^2+3*y^2)*exp(-x^2-y^2)",-2.5,2.5,-2.5,2.5,n=70,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-128]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-129
+>pov3d("x^3-3*x*y^2",-1.5,1.5,-1.5,1.5,angle=60°,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-129]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-130
+>pov3d("exp(-(x^2+y^2))*cos(3*x)",-2,2,-2,2,n=70,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-130]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-131
+>pov3d("x^3-3*x*y^2",-1.5,1.5,-1.5,1.5,height=45°,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-131]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-132
+>pov3d("sin(x)*sin(y)",-pi,pi,-pi,pi,n=70,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-132]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-133
+>pov3d("cos(x)*cos(y)",-pi,pi,-pi,pi,n=70,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-133]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-134
+>pov3d("x*y",-1.5,1.5,-1.5,1.5,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-134]}\vspace{1.2cm}}}
+\end{center}
+
+\begin{lstlisting}
+// Variasi Plot 3D ke-135
+>pov3d("cos(x)*cos(y)",-pi,pi,-pi,pi,angle=30°,n=70,zoom=3.5):
+\end{lstlisting}
+\begin{center}
+\framebox{\parbox{0.72\textwidth}{\centering\vspace{1.2cm}\textit{[Output Grafik 3D: Plot 3D-135]}\vspace{1.2cm}}}
+\end{center}
+
+\section{Daftar Pustaka}
+\begin{itemize}
+    \item Grothmann, R. (2024). \textit{Euler Math Toolbox (EMT) Documentation and Tutorials: 3D Plots and POV-Ray Interface}. Tersedia di: \url{https://euler.rene-grothmann.de/}
+    \item Persistence of Vision Pty. Ltd. (2023). \textit{POV-Ray (Persistence of Vision Raytracer) User Documentation}. Tersedia di: \url{https://www.povray.org/}
+\end{itemize}
+
+\end{document}
